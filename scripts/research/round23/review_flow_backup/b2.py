@@ -1,0 +1,22 @@
+"""Attacks on the Backup Book (repaired tables, panel with all coins)."""
+from bb import *
+z = np.load(D / "data/bb_rep.npz"); bad = z["bad"]; P = {q[2:]: z[q].astype(float) for q in z.files if q[:2] == "P_"}; R = pd.read_pickle(D / "data/bb_R_rep.pkl"); W0 = z["W"].astype(float); x0 = tell("base", W0); print("without 2025", stat(x0[x0.index.year != 2025])["cagr"], "2x without 2025", stat((q := lib.account(W0, .0005, 2.)[S0:E0])[q.index.year != 2025])["cagr"])
+# Gate 101-200: a coin counts only once it has been in a monthly top 100 on or before the day
+g = np.load(D.parent / "flow_backup/data/gate.npz"); G = place(g["W_J_101"], g["idx"], g["cols"]); been = wide(np.maximum.accumulate(M0, 0).astype(float)) > 0; i = days >= "2024-01-01"; out = np.abs(np.where(been, 0, G))[i].sum(1) / np.maximum(np.abs(G[i]).sum(1), 1e-9); print("Gate 101-200, share of positions in coins not yet ever in a top 100:", pd.Series(out, days[i]).groupby(days[i].year).mean().round(3).to_dict())
+def legs(w): L, S = w.clip(0), w.clip(max=0); a, b = np.abs(G.clip(0)).sum(1, keepdims=True), np.abs(G.clip(max=0)).sum(1, keepdims=True); return L * a / np.maximum(L.sum(1, keepdims=True), 1e-9) + S * b / np.maximum(-S.sum(1, keepdims=True), 1e-9)
+for nm, w in (("only known coins", legs(np.where(been, G, 0))), ("only coins not yet known", legs(np.where(been, 0, G)))): q = on_ret(ban(w, bad)).dropna(); print("  Gate 101-200,", nm, stat(q["2024-01-01":E0])); H = w if nm == "only known coins" else H
+P2 = P | {"gate101": ban(H, bad)}; R2 = R.assign(gate101=on_ret(P2["gate101"])); W1 = target(combine(P2, R2)[0]); x1 = tell("Gate 101-200 on known coins only", W1); np.save(D / "data/bb_final_w.npy", W1.astype("float32")); full = lib.account(W1, .0005)["2022-06-01":]; save(full, "returns_backup_book_repaired"); print("   to 22 December", stat(full)); F0 = {f: [q for q in ks if q != "gate101"] for f, ks in FAMS.items()}; P3 = {q: v for q, v in P.items() if q != "gate101"}; tell("Gate 101-200 out", target(combine(P3, R[list(P3)], F0)[0]))
+print("green d/w/m", [round(100 * float((((1 + x1).resample(f).prod() - 1) > 0).mean())) for f in ("D", "W", "ME")], "worst day", round(100 * x1.min(), 1), "worst month", round(100 * float(((1 + x1).resample("ME").prod() - 1).min()), 1), "2x no 2025", stat((q := lib.account(W1, .0005, 2.)[S0:E0])[q.index.year != 2025])["cagr"], "no 2025", stat(x1[x1.index.year != 2025])["cagr"])
+for a in range(1, 6): tell(f"  choice in months {a + 1} and {a + 7}", target(combine(P2, R2, months=(a + 1, a + 7 if a + 7 <= 12 else a - 5))[0]), False)
+for f in FAMS: F1 = {a: b for a, b in FAMS.items() if a != f}; tell(f"  without {f}", target(combine(P2, R2, F1)[0]), False)
+sh1 = lambda W: np.vstack([np.zeros((1, KW)), W[:-1]]); tell("  a day late", sh1(W1), False); tell("  20% swings, gross 2", target(combine(P2, R2)[0], .2, 2.)); tell("  no swings target", combine(P2, R2)[0])
+_, tn, gr, pc = lib.account(W1, .0005, detail=True); t = (days >= S0) & (days <= E0); s = pc[t].sum(0); o = np.argsort(-s); print("gross", round(gr[S0:E0].mean(), 2), "turnover a day", round(tn[S0:E0].mean(), 3), "names", int((np.abs(W1[t]) > 1e-4).sum(1).mean()), "best", {CW[j]: round(100 * s[j], 1) for j in o[:8]}, "sum", round(100 * s.sum()))
+for m_ in (5, 10, 20): w = W1.copy(); w[:, o[:m_]] = 0; tell(f"  without its {m_} best coins", w, False)
+for f, ks in FAMS.items(): pass
+rng = np.random.default_rng(11); nl = []; base = SR(lib.account(W1, .0005, 0.)[S0:E0]); live = np.abs(W1) > 0
+for _ in range(20):
+    w = np.zeros_like(W1)
+    for q in pd.period_range("2022-01", "2026-12", freq="Q"): u = (days >= q.start_time) & (days <= q.end_time); c = np.flatnonzero(live[u].any(0)); w[np.ix_(u, rng.permutation(c))] = W1[np.ix_(u, c)] if len(c) else 0
+    nl.append(SR(lib.account(w, .0005, 0.)[S0:E0]))
+print("same weights on other coins, before costs: median", round(np.median(nl), 2), "best", round(max(nl), 2), "book", round(base, 2))
+L = pd.read_csv(D / "data/mine_lean_live.csv", index_col=0, parse_dates=True).iloc[:, 0]; l1x = pd.read_pickle(D / "data/l1.pkl")["live", .001]; print("v Lean two (band 0.1%) at equal swings from Nov 2023", gain(l1x["2023-11-01":E0], x1["2023-11-01":]), "corr", round(l1x.corr(x1), 2)); mk = pd.Series((lib.R1 * wide((M0 & CAN0) / np.maximum((M0 & CAN0).sum(1, keepdims=True), 1.))).sum(1), days).reindex(x1.index); print("beta to the average coin", round(x1.cov(mk) / mk.var(), 3), "to bitcoin", round(x1.cov(b := pd.Series(lib.R1[:, CW.index("BTCUSDT")], days).reindex(x1.index)) / b.var(), 3))

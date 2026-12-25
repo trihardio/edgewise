@@ -74,10 +74,24 @@ def _dicts(node: Any) -> Any:
             yield from _dicts(v)
 
 
+def _last_price(name: str, day: pd.Timestamp) -> float | None:
+    """The regular session's last price from Yahoo's quote, when that quote is of this day."""
+    import yfinance as yf
+
+    try:
+        q = yf.Ticker(name).get_history_metadata()
+        when = pd.Timestamp(q["regularMarketTime"], unit="s", tz="UTC").tz_convert(VENUE["us"]["tz"])
+        return float(q["regularMarketPrice"]) if when.date() == day.date() else None
+    except Exception as e:  # noqa: BLE001 - the hourly price stays
+        log.warning("no last price of %s: %s", name, e)
+        return None
+
+
 def _lost_days(raw: pd.DataFrame, download: Callable[..., pd.DataFrame]) -> pd.DataFrame:
     """Yahoo sometimes gives a finished day without its close, or not at all (22 December 2026: ^JKSE and every US name, first the one,
     then the other). The hourly bars rebuild it: their last price is a median of 0.05% and at most 0.4% from the official close, over 70
-    names and days. A day without hourly bars was a holiday, or the name did not trade: it stays out."""
+    names and days. A day without hourly bars was a holiday, or the name did not trade: it stays out.
+    On 24 December 2026 the last hour was missing too and SOXL's price before it was 2.9% off: a US day like that closes at Yahoo's quote."""
     end = raw.index.max()
     week = pd.bdate_range(end - pd.Timedelta(days=10), end)
     names = raw.columns.get_level_values(0).unique()
@@ -96,10 +110,17 @@ def _lost_days(raw: pd.DataFrame, download: Callable[..., pd.DataFrame]) -> pd.D
         h = hours[n].reindex(columns=list(how)).dropna(subset=["Close"])  # a name without hourly bars comes with fewer columns
         if h.empty:
             continue
-        tz = VENUE["idx" if n.endswith((".JK", "JKSE")) else "us"]["tz"]
-        day = h.groupby(h.index.tz_convert(tz).tz_localize(None).normalize()).agg(how)
+        us = not n.endswith((".JK", "JKSE"))
+        clocks = h.index.tz_convert(VENUE["us" if us else "idx"]["tz"]).tz_localize(None)
+        day = h.groupby(clocks.normalize()).agg(how)
+        hour_of_last = pd.Series(clocks, clocks.normalize()).groupby(level=0).max()
         for d in holes[n].intersection(day.index):
             keep = raw.loc[d, n].reindex(list(how))  # what the day itself says comes first
+            until = hour_of_last[d]
+            # shortcut: the quote knows the newest session only, an older day keeps its hourly price
+            if us and pd.isna(keep["Close"]) and until + pd.Timedelta(hours=1) < pd.Timestamp.combine(d.date(), closing("us", d.date())):
+                day.loc[d, "Close"] = _last_price(n, d) or day.loc[d, "Close"]
+                day.loc[d, "High"], day.loc[d, "Low"] = max(day.loc[d, ["High", "Close"]]), min(day.loc[d, ["Low", "Close"]])
             raw.loc[d, [(n, k) for k in how]] = keep.fillna(day.loc[d]).to_numpy()
             fixed += 1
     if fixed:
@@ -123,6 +144,10 @@ def yahoo(syms: list[str], start: pd.Timestamp) -> Bars:
         if len(d):
             d = d.rename(columns={"Dividends": "div", "Stock Splits": "split"}).rename(columns=str.lower)
             d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
+            if "adj close" in d:  # hourly bars have none, so a rebuilt day takes the next day's ratio, less a dividend paid that day
+                ratio = d["adj close"] / d["close"]
+                after = ratio.shift(-1) * (1 - d["div"].shift(-1) / d["close"])
+                d["adj close"] = d["adj close"].fillna(d["close"] * after.fillna(1.0))
             out[s] = d.assign(prev=d["close"].shift(1))
     return out
 
@@ -201,7 +226,8 @@ def _fill(b: Book, L: dict[str, Any], bars: dict[str, pd.Series], at: str, day: 
         px = float(bar[at]) if bar is not None else math.nan
         if "to" in o and np.isfinite(px):
             gap = o["to"] * worth - held * px
-            o = o | ({"buy": gap / eq} if gap > 0 else {"sell": min(1.0, -gap / (held * px)) if held else 0.0})
+            o = {k: v for k, v in o.items() if k not in ("buy", "sell")}  # a waiting order still carries the size of its first day
+            o |= ({"buy": gap / eq} if gap > 0 else {"sell": min(1.0, -gap / (held * px)) if held else 0.0})
         jobs.append((o, bar, px, held))
     for o, bar, px, held in jobs:
         if "sell" not in o or not held:
@@ -232,7 +258,8 @@ def impossible(b: Book, bar: pd.Series, day: str) -> bool:
     """An IDX close under the lower price limit cannot be traded: Yahoo missed a rights issue or a split, or has a bad bar."""
     if b.venue != "idx" or not np.isfinite(bar["prev"]) or bar.get("split", 0) > 0:
         return False
-    return bar["close"] < 0.98 * idx_limits(float(bar["prev"]), _idx_cfg(), day)["arb"]
+    prev = float(bar["prev"])
+    return bar["close"] < min(0.98 * idx_limits(prev, _idx_cfg(), day)["arb"], 0.895 * prev)  # watch-board stocks may fall 10%
 
 
 def play(b: Book, L: dict[str, Any], bars: dict[str, pd.Series], day: str) -> None:

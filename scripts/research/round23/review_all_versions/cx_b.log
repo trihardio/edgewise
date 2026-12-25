@@ -1,0 +1,27 @@
+0 (np.float64(17.12), np.float64(5.33), np.float64(3.43))
+1 (np.float64(15.6), np.float64(4.68), np.float64(4.5))
+2 (np.float64(17.1), np.float64(4.98), np.float64(5.01))
+3 (np.float64(15.71), np.float64(5.08), np.float64(4.35))
+4 (np.float64(15.13), np.float64(5.34), np.float64(3.4))
+5 (np.float64(15.7), np.float64(4.71), np.float64(3.89))
+6 (np.float64(16.82), np.float64(5.62), np.float64(3.79))
+7 (np.float64(15.88), np.float64(5.62), np.float64(3.34))
+8 (np.float64(15.58), np.float64(4.91), np.float64(3.93))
+9 (np.float64(15.67), np.float64(5.03), np.float64(4.65))
+10 (np.float64(15.77), np.float64(5.41), np.float64(3.92))
+11 (np.float64(16.12), np.float64(5.04), np.float64(4.4))
+random five, middle [15.74   5.06   3.925]
+the 72 alone {'count': 72.0, 'mean': 14.91, 'std': 0.98, 'min': 13.16, '25%': 14.04, '50%': 15.07, '75%': 15.76, 'max': 16.76}
+where the picks finished in their own year (share of the 72 they beat):
+2021 single 0.96 five [np.float64(0.96), np.float64(0.93), np.float64(1.0), np.float64(0.99), np.float64(0.85)] middle 0.94
+2022 single 0.46 five [np.float64(0.46), np.float64(0.62), np.float64(0.94), np.float64(0.94), np.float64(0.6)] middle 0.71
+2023 single 0.86 five [np.float64(0.86), np.float64(0.99), np.float64(0.82), np.float64(0.89), np.float64(0.76)] middle 0.86
+2024 single 0.58 five [np.float64(0.58), np.float64(0.89), np.float64(0.94), np.float64(0.81), np.float64(0.53)] middle 0.75
+2025 single 0.64 five [np.float64(0.64), np.float64(0.18), np.float64(0.19), np.float64(0.86), np.float64(0.83)] middle 0.54
+2026 single 0.36 five [np.float64(0.36), np.float64(0.62), np.float64(0.69), np.float64(0.68), np.float64(0.54)] middle 0.58
+2021 rank corr past to this year 0.72
+2022 rank corr past to this year 0.34
+2023 rank corr past to this year 0.65
+2024 rank corr past to this year 0.57
+2025 rank corr past to this year -0.12
+2026 rank corr past to this year 0.08

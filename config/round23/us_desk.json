@@ -1,0 +1,8 @@
+{
+ "source": "scripts/research/round23/wire_us_desk.py hedge",
+ "hedge": {
+  "2026": 0,
+  "2027": 126
+ },
+ "note": "sessions over which IWM must trail SPY; 0 is always on. 2026 is the lab's own form"
+}

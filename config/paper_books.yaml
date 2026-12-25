@@ -1014,3 +1014,184 @@ us-filing-drift-fresh-hedged:
     2024: 35.8
     2025: 30.8
     2026: 43.1
+
+# Round 23: vault/30-Research/2026-12-25 Strategies round 23.md
+crypto-coin-desk:
+  name: Coin Desk
+  round: 23
+  review: HOLDS
+  what: Two coin books in one account. Flow Book v2 gets 56% and the big-trader lean gets 44%, added up coin by coin, so a coin one buys and the other sells is not traded twice. Trades once a day and skips changes too small to be worth the fee. Half of the money stays off the exchanges in US Treasury bills and earns interest.
+  warning: Plan on 12 to 25% a year, not the tested 62%. The test covers only 2.4 years, the mix was chosen after seeing them, and a few coins made much of it. In a stricter version of the test, 24% a year was left without the best ten coins and 12% without the best twenty. The yearly figures start in July 2024 and leave out the interest on the bills, about 2 points a year. It is the same bet as Flow Book v2 and the lean accounts, so do not add them up. December 2026 made nothing.
+  years:
+    2024: 23.3
+    2025: 67.7
+    2026: 60.7
+
+idx-vote-book-band:
+  name: IDX Vote Book, Wide Band
+  round: 23
+  review: HOLDS
+  what: The same stock-picking votes as the IDX Vote Book, One Session Sooner, but it leaves a stock alone until it is 2.5% of the account away from its target, and then trades only back to that edge. Fewer and smaller trades, so less is lost to costs.
+  warning: Plan on about 17% a year, half of what the test made without interest on idle cash (34%). Without its two best years, 2021 and 2025, the test made 22%. It is nearly the same bet as the One Session Sooner account (0.97 correlation), so do not count it as a second one. The wide band made the ride calmer, it did not earn more. At real opening prices it made about 1 point a year less than the One Session Sooner rules in the same test. About half of the gain in calm is simply trading less. One stock can grow past 12% of the account before it is trimmed.
+  years:
+    2011: 23.0
+    2012: 45.0
+    2013: 23.3
+    2014: 15.5
+    2015: -2.5
+    2016: 72.2
+    2017: 18.4
+    2018: 1.7
+    2019: 12.9
+    2020: 18.9
+    2021: 101.5
+    2022: 20.2
+    2023: 12.0
+    2024: 30.3
+    2025: 200.2
+    2026: 39.3
+
+idx-neural-six:
+  name: Neural Three, Average of Six
+  round: 23
+  review: HOLDS
+  what: The same neural ranking as Neural Three, but it holds the average of six ways to follow it (three, four or five stocks, checked every 5 or 10 sessions, on every start day). It trades a stock it already holds only when it is more than 4% of the account off target.
+  warning: Plan on about 20% a year, not the tested 43%. Without its two best years the test made 31%, and 2025 alone made 239%. It is a calmer and cheaper Neural Three, not a richer one, and largely the same bet, so do not add the two up. Single stocks have no stop, and one can reach 37% of the account. The worst fall in the test was 25%. Tested for an account of Rp 100 million.
+  years:
+    2011: 30.4
+    2012: 49.5
+    2013: 77.3
+    2014: 26.5
+    2015: 6.1
+    2016: 95.5
+    2017: 13.5
+    2018: -9.9
+    2019: 50.4
+    2020: 8.6
+    2021: 51.8
+    2022: 47.4
+    2023: 28.7
+    2024: 22.7
+    2025: 239.0
+    2026: 59.0
+idx-recovery-all:
+  name: Recovery Leaders, Average of 128
+  round: 23
+  review: HOLDS
+  what: Waits in cash until a weak Jakarta market turns up, then buys the stocks that reach new highs first. 128 versions of the rule each keep a wish list and the account holds their average.
+  warning: Plan on about 8% a year, with long waits in cash. The test made 12% without interest, the way this account runs. On average only a fifth of the money is invested, and idle rupiah earns nothing here. A few recoveries made most of it, 2021 and 2025 above all. It falls about half as far as the single rule it averages, but that rule earned 2 to 3 points a year more.
+  years:
+    2013: -1.4
+    2014: 8.3
+    2015: -1.4
+    2016: 30.8
+    2017: 0.0
+    2018: 7.3
+    2019: 5.7
+    2020: 12.3
+    2021: 53.2
+    2022: -5.7
+    2023: 20.4
+    2024: 5.8
+    2025: 46.5
+    2026: 0.3
+us-nasdaq-day-half:
+  name: Nasdaq Day Half
+  round: 23
+  review: HOLDS
+  what: Trades QQQ, the big Nasdaq fund, during the day only. It follows a strong move away from the opening price, up or down, and after a big fall the day before it bets the other way or stays out. Everything is closed by the end of the day. Results are worked out after the New York close from that day's real prices, so it needs no live price.
+  warning: Plan on about 5% a year, not the tested 10.8%. 2026 made only 2.6%, and 2022 alone made 26%. A little under half of its trading days are green. It was tested as an extra on top of other US accounts, using money they leave free by day; here it runs on its own 13,500 dollars.
+  years:
+    2020: 12.6
+    2021: 7.9
+    2022: 25.7
+    2023: 6.9
+    2024: 9.6
+    2025: 11.0
+    2026: 2.6
+us-nasdaq-day-shares:
+  name: Nasdaq Day Book in Shares
+  round: 23
+  review: HOLDS
+  what: The Nasdaq Day Book for a small account, in shares of QQQ instead of futures. By day it follows a strong move away from the opening price. After a weak last hour or two it buys at the close and sells at the next morning's open. Results are worked out after the New York close from that day's real prices, so it needs no live price.
+  warning: This is mostly the same bet as the Nasdaq Day Book, so do not count it as a second one. What it gains is a smaller account, not a higher return. The test made 23.5% a year with 25,000 dollars and 20.9% with the 10,000 it starts with here. Plan on about 12 to 15%, because 2020 alone made 49%. The night half is mostly just owning the Nasdaq overnight and can be hit by bad news while New York is closed.
+  years:
+    2020: 49.1
+    2021: 16.3
+    2022: 26.1
+    2023: 14.1
+    2024: 27.4
+    2025: 19.8
+    2026: 14.6
+
+fx-fix-clock:
+  name: Fix Clock
+  round: 23
+  review: HOLDS
+  what: Trades currencies around two daily price-setting moments. On Japanese pay days it buys dollars against the yen in the morning, turns round just before the 09:55 Tokyo price is set and is out by 10:20. When Tokyo's banks are shut it bets against the dollar that morning. On the last two weekdays of the month it does the same kind of trade around the 16:00 London price, with the side set by how US stocks did that month. It holds nothing overnight.
+  warning: Plan on 2% a year at most, on top of what idle cash earns. At double the trading costs it earns about nothing (-0.1% a year), so the real spread decides everything. On five measured pay days buying at 08:00 Tokyo cost about 2 hundredths of a percent more than the test assumed, so in 2027 it buys at 08:30 instead. Being one minute late loses much of the pay-day profit. Costs before 2015 are assumed, not quoted. It never uses more than its own money.
+  years:
+    2009: 1.5
+    2010: 2.8
+    2011: -0.3
+    2012: -0.8
+    2013: 2.0
+    2014: 1.0
+    2015: -0.8
+    2016: 5.1
+    2017: 3.7
+    2018: 0.3
+    2019: 2.4
+    2020: 4.5
+    2021: 0.2
+    2022: 3.2
+    2023: 3.8
+    2024: 2.8
+    2025: 2.5
+    2026: 3.7
+
+us-desk:
+  name: US Desk
+  round: 23
+  review: HOLDS
+  what: Buys American companies that just filed a report with very strong accounts. Small ones are held two to nine weeks with a fund that gains when small companies fall; large ones are bought at the open and sold at the close of the same day, or held for one night.
+  warning: Plan on about 15% a year, not the tested 34.5%. At double costs the test made 24.5%. The gain depends on the opening price and fades within minutes. It is mostly the same bet as the Filing Drift accounts, so do not count it as a second one. A larger account earns less, and the one-night trades made about nothing in 2025 and 2026.
+  years:
+    2016: 26
+    2017: 42
+    2018: 44
+    2019: 46
+    2020: 29
+    2021: 13
+    2022: 48
+    2023: 34
+    2024: 33
+    2025: 28
+    2026: 40
+
+crypto-small-coin-carry-five:
+  name: Small Coin Carry, best five
+  round: 23
+  review: HOLDS
+  what: Collects the fee that traders of small coins pay to hold their bets, with an equal opposite position so the price hardly matters. It runs the five best settings side by side instead of one.
+  warning: Plan on 5 to 11% a year, not the tested 17.8%. Without 2021 it made 12.5% a year, and December 2026 lost 4.5%. It is the same bet as Small-Coin Carry and perhaps 1 point a year better, not a second bet. If an exchange fails, the money there can be lost, and no tested number includes that.
+  years:
+    2021: 48.3
+    2022: 2.0
+    2023: 10.6
+    2024: 23.5
+    2025: 15.1
+    2026: 11.8
+
+whole-plan:
+  name: The Whole Plan
+  round: 23
+  review: WEAKER
+  what: Shows what the pieces of the round 23 plan make together. It places no orders. Each day it adds up the results of Coin Desk, IDX Vote Book Wide Band, Neural Three Average of Six, Leveraged Engine A, US Desk and Nasdaq Day Half, each with its share in the plan. Coins are 35% of the money and count double, Indonesian stocks are 28% and US stocks 37%. The shares stay the same every day.
+  warning: Plan on 21.7% a year at best, and 10.2% if the pieces earn half of what we expect. Do not expect the tested 66.3%. A fall of 30% within three years can happen, about 1 time in 20. These are the same bets as the accounts it adds up, so never count it as one more. It leaves out the cost of moving money, tax, what the broker asks you to keep as a deposit, and the rise or fall of the rupiah against the dollar.
+  years:
+    2022: 36.3
+    2023: 41.0
+    2024: 52.2
+    2025: 141.1
+    2026: 72.8

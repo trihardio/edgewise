@@ -1,0 +1,5 @@
+"""The frozen test on March to December 2026: auction prices and closes nobody had downloaded before. Needs auct.py new and mins.py new."""
+from rdlib import *
+a = pd.read_parquet(H / "data/auct_new.parquet"); print("reports", len(a), "with a close from the minutes", a.cl.notna().sum()); g = a[a.cl.notna()].copy(); g["net"] = g.cl / g.auc - 1 - .0025; f = pd.read_parquet(H / "data/fetch.parquet").set_index("row"); g["day"] = f.day.reindex(g.index)
+for n, q in (("whole list (z over .95, or s or g over .98)", g), ("z over .95", g[g.z > .95]), ("August on", g[g.day >= "2026-08-01"]), ("October on (after round 22's reviewer looked)", g[g.day >= "2026-10-01"])): x = q.net; by = x.groupby(q.day).mean(); print(f"{n}: auction to close after 25 bps {100 * x.mean():+.2f}% (median {100 * x.median():+.2f}, win {100 * (x > 0).mean():.0f}%, n {len(x)}, days {len(by)}, by day t {by.mean() / by.std() * len(by) ** .5:.1f}) | the table's opening to close, same names {100 * q.r1.mean():+.2f}% before costs | slip {1e4 * q.slip.mean():+.1f} bps")
+print((100 * g.net.groupby(g.day.dt.month).agg(["mean", "size"])).round(2).T.to_string()); print("last day", g.day.max())

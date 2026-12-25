@@ -6,7 +6,7 @@ tools: [vault.read, research.concepts]
 knowledge:
   method: ["CISD", "Inducement", "Point of Interest", "Power of Three", "Harmonic Patterns", "Elliott Wave", "Chart Patterns", "Untested Area After Breakout", "Cross-Sectional Momentum", "Mean Reversion Extremes", "Triple Barrier and Meta-Labeling", "Fundamental Law of Active Management", "Variance Ratio and Hurst"]
   context: ["IDX", "US", "Crypto", "Forex", "Commodities", "52-Week High Anchoring", "Short-Term Reversal", "Time-Series Momentum", "Idiosyncratic Volatility Puzzle", "Stop-Loss Placement and Width", "Breakout Entry Timing and Failed Breakouts", "Profit Taking and Exit Types", "Combining Signals and Confluence", "Statistical Arbitrage", "Convertible Arbitrage", "Index Rebalancing Effect", "Merger Arbitrage"]
-  evidence: ["Market Theories", "Strategy Grades", "2026-11-27 Quant anomalies on IDX", "2026-12-05 IDX strategies round 7, trade anatomy", "2026-12-05 Strategies round 8, new sources and structure", "2026-12-10 IDX strategies round 12", "2026-12-11 Strategies round 13"]
+  evidence: ["Market Theories", "Strategy Grades", "2026-11-27 Quant anomalies on IDX", "2026-12-05 IDX strategies round 7, trade anatomy", "2026-12-05 Strategies round 8, new sources and structure", "2026-12-10 IDX strategies round 12", "2026-12-11 Strategies round 13", "2026-12-25 Strategies round 23"]
 ---
 # Strategy Designer
 

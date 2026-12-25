@@ -1,0 +1,164 @@
+step,account,name,plan,bad,plan2,t_yr,t_dd
+p1 0,steady,round 22 as published,13.18,24.62,7.14,44.3,7.8
+p1 0,steady,six as they run,13.56,24.08,5.66,43.5,6.8
+p1 0,steady,"Flow and Lean netted, gap 0.05",13.96,23.78,7.6,44.2,7.1
+p1 0,steady,"gap 0.05, two accounts",13.8,24.0,7.18,43.9,7.1
+p1 0,steady,"netted, Lean with both crowds",14.14,23.76,7.8,44.7,7.1
+p1 0,steady,Vote Book to the edge,13.56,23.6,5.88,43.2,6.7
+p1 0,steady,Neural Three averaged,13.64,23.74,6.1,42.8,6.3
+p1 0,steady,"Filing Drift, auction and TWM",13.8,23.8,6.5,44.0,6.8
+p1 0,steady,US Desk plain,14.94,24.2,6.3,46.9,6.8
+p1 0,steady,US Desk with auction and TWM,15.04,23.96,7.02,47.1,6.7
+p1 0,steady,US Desk without Session Reports,14.98,23.82,7.08,47.1,6.7
+p1 0,steady,day half on top,15.7,22.88,6.74,49.2,6.5
+p1 0,steady,"same six, crash netted",13.8,23.14,5.82,43.5,6.8
+p1 0,steady,"bills, crash netted, against netted",14.82,20.66,6.76,44.3,6.8
+p1 0,steady,"ALL changes, round 22 reading",17.28,22.36,10.5,52.8,6.1
+p1 0,steady,"ALL changes, no bills, netted, against netted",17.44,21.66,10.68,52.8,6.1
+p1 0,steady,"ALL changes + bills, netted, against netted",18.52,18.98,11.72,53.6,6.1
+p1 0,steady,"ALL changes + bills, against six as they run",18.52,18.98,11.72,53.6,6.1
+p1 0,steady,"ALL, Filing Drift in place of the desk",16.18,21.86,10.08,49.5,6.0
+p1 0,steady,"ALL, without day half",15.34,23.52,9.6,46.7,6.2
+p1 0,steady,"ALL, coins as they run",17.02,22.4,8.68,52.1,6.1
+p1 0,steady,"ALL, IDX as it runs",17.42,22.66,10.0,53.9,6.6
+p1 0,steady,"ALL, both crowds",17.44,22.28,10.72,53.3,6.1
+p1 0,aggressive,round 22 as published,18.0,34.68,9.94,61.1,9.6
+p1 0,aggressive,six as they run,18.68,33.84,7.02,62.3,7.9
+p1 0,aggressive,"Flow and Lean netted, gap 0.05",19.54,33.66,11.14,64.8,8.3
+p1 0,aggressive,"gap 0.05, two accounts",19.24,33.8,10.16,63.9,8.3
+p1 0,aggressive,"netted, Lean with both crowds",19.86,33.64,11.46,66.3,8.3
+p1 0,aggressive,Vote Book to the edge,18.58,33.36,7.24,61.6,7.8
+p1 0,aggressive,Neural Three averaged,18.64,33.38,7.46,61.0,7.5
+p1 0,aggressive,"Filing Drift, auction and TWM",18.88,33.56,7.84,62.7,7.8
+p1 0,aggressive,US Desk plain,20.14,34.28,7.66,66.1,7.5
+p1 0,aggressive,US Desk with auction and TWM,20.24,34.0,8.4,66.3,7.4
+p1 0,aggressive,US Desk without Session Reports,20.08,33.82,8.36,66.3,7.4
+p1 0,aggressive,day half on top,20.76,32.38,8.02,68.3,7.1
+p1 0,aggressive,"same six, crash netted",19.16,31.32,7.36,62.3,7.9
+p1 0,aggressive,"bills, crash netted, against netted",20.1,30.72,8.16,63.2,7.9
+p1 0,aggressive,"ALL changes, round 22 reading",22.7,32.22,13.92,73.3,6.7
+p1 0,aggressive,"ALL changes, no bills, netted, against netted",23.22,29.52,14.4,73.3,6.7
+p1 0,aggressive,"ALL changes + bills, netted, against netted",24.22,29.0,15.34,74.3,6.7
+p1 0,aggressive,"ALL changes + bills, against six as they run",24.22,29.0,15.34,74.3,6.7
+p1 0,aggressive,"ALL, Filing Drift in place of the desk",21.46,31.14,13.36,69.4,6.6
+p1 0,aggressive,"ALL, without day half",20.92,33.6,13.08,67.0,6.9
+p1 0,aggressive,"ALL, coins as they run",22.04,32.1,9.94,70.7,6.7
+p1 0,aggressive,"ALL, IDX as it runs",22.94,32.74,13.44,75.3,7.2
+p1 0,aggressive,"ALL, both crowds",23.2,32.04,14.38,74.9,6.7
+p1 1,steady,six as they run,14.16,23.8,7.66,44.9,6.8
+p1 1,steady,"Flow and Lean netted, gap 0.05",14.2,23.72,8.46,44.7,7.0
+p1 1,steady,"gap 0.05, two accounts",14.1,23.88,8.16,44.5,7.0
+p1 1,steady,"netted, Lean with both crowds",14.36,23.7,8.64,45.2,7.0
+p1 1,steady,Vote Book to the edge,14.16,23.4,7.86,44.6,6.6
+p1 1,steady,Neural Three averaged,14.26,23.52,8.06,44.1,6.3
+p1 1,steady,"Filing Drift, auction and TWM",14.4,23.58,8.54,45.4,6.7
+p1 1,steady,US Desk plain,15.54,24.0,8.36,48.3,6.8
+p1 1,steady,US Desk with auction and TWM,15.7,23.76,9.12,48.6,6.7
+p1 1,steady,US Desk without Session Reports,15.58,23.58,9.1,48.5,6.7
+p1 1,steady,day half on top,16.34,22.7,8.78,50.6,6.5
+p1 1,steady,"same six, crash netted",14.42,22.94,7.86,44.9,6.8
+p1 1,steady,"bills, crash netted, against netted",15.42,20.4,8.84,45.8,6.7
+p1 1,steady,"ALL changes, round 22 reading",17.48,22.3,11.32,53.3,6.1
+p1 1,steady,"ALL changes, no bills, netted, against netted",17.68,21.6,11.54,53.3,6.1
+p1 1,steady,"ALL changes + bills, netted, against netted",18.74,18.92,12.54,54.2,6.1
+p1 1,steady,"ALL changes + bills, against six as they run",18.74,18.92,12.54,54.2,6.1
+p1 1,steady,"ALL, Filing Drift in place of the desk",16.4,21.78,10.86,49.9,6.0
+p1 1,steady,"ALL, without day half",15.6,23.48,10.44,47.2,6.2
+p1 1,steady,"ALL, coins as they run",17.64,22.28,10.7,53.5,6.1
+p1 1,steady,"ALL, IDX as it runs",17.66,22.64,10.84,54.4,6.6
+p1 1,steady,"ALL, both crowds",17.66,22.24,11.54,53.8,6.1
+p1 1,aggressive,six as they run,20.1,33.7,11.32,66.4,7.8
+p1 1,aggressive,"Flow and Lean netted, gap 0.05",20.08,33.66,12.96,66.2,8.1
+p1 1,aggressive,"gap 0.05, two accounts",19.84,33.78,12.34,65.5,8.1
+p1 1,aggressive,"netted, Lean with both crowds",20.38,33.62,13.26,67.7,8.1
+p1 1,aggressive,Vote Book to the edge,19.94,33.2,11.44,65.6,7.7
+p1 1,aggressive,Neural Three averaged,19.96,33.22,11.66,65.1,7.4
+p1 1,aggressive,"Filing Drift, auction and TWM",20.24,33.5,12.12,66.8,7.7
+p1 1,aggressive,US Desk plain,21.54,34.1,12.1,70.4,7.4
+p1 1,aggressive,US Desk with auction and TWM,21.66,33.88,12.82,70.5,7.4
+p1 1,aggressive,US Desk without Session Reports,21.48,33.66,12.76,70.5,7.3
+p1 1,aggressive,day half on top,22.18,32.24,12.34,72.5,7.1
+p1 1,aggressive,"same six, crash netted",20.52,31.02,11.72,66.4,7.8
+p1 1,aggressive,"bills, crash netted, against netted",21.56,30.44,12.68,67.4,7.8
+p1 1,aggressive,"ALL changes, round 22 reading",23.22,32.22,15.68,74.7,6.7
+p1 1,aggressive,"ALL changes, no bills, netted, against netted",23.76,29.54,16.2,74.7,6.7
+p1 1,aggressive,"ALL changes + bills, netted, against netted",24.74,29.0,17.12,75.7,6.7
+p1 1,aggressive,"ALL changes + bills, against six as they run",24.74,29.0,17.12,75.7,6.7
+p1 1,aggressive,"ALL, Filing Drift in place of the desk",21.9,31.2,15.02,70.7,6.6
+p1 1,aggressive,"ALL, without day half",21.48,33.58,14.92,68.3,6.9
+p1 1,aggressive,"ALL, coins as they run",23.4,31.98,14.22,74.9,6.7
+p1 1,aggressive,"ALL, IDX as it runs",23.48,32.68,15.26,76.7,7.2
+p1 1,aggressive,"ALL, both crowds",23.76,32.04,16.18,76.3,6.7
+p4,steady,round 22 as published,13.28,24.82,7.28,44.3,7.8
+p4,steady,six as they run,13.7,24.0,5.72,43.5,6.8
+p4,steady,"new, round 22 reading, no bills",17.48,22.18,10.72,52.8,6.1
+p4,steady,"NEW: netted, bills",18.7,18.86,11.88,53.6,6.1
+p4,steady,"new, small companies only",17.46,18.38,11.3,50.3,6.0
+p4,steady,"new, small companies only, round 22 reading",16.32,21.66,10.18,49.5,6.0
+p4,aggressive,round 22 as published,18.14,34.64,10.06,61.1,9.6
+p4,aggressive,six as they run,18.72,33.82,7.04,62.3,7.9
+p4,aggressive,"new, round 22 reading, no bills",23.12,31.92,14.3,73.3,6.7
+p4,aggressive,"NEW: netted, bills",24.54,28.78,15.62,74.3,6.7
+p4,aggressive,"new, small companies only",23.1,27.92,14.9,70.4,6.6
+p4,aggressive,"new, small companies only, round 22 reading",21.74,30.98,13.64,69.4,6.6
+p4,moonshot,round 22 as published,20.02,38.28,10.9,69.6,9.4
+p4,moonshot,six as they run,20.74,37.54,7.3,70.6,7.7
+p4,moonshot,"new, round 22 reading, no bills",25.48,35.78,15.44,83.4,7.2
+p4,moonshot,"NEW: netted, bills",26.76,32.36,16.58,84.2,7.2
+p4,moonshot,"new, small companies only",25.06,31.34,15.8,79.3,7.1
+p4,moonshot,"new, small companies only, round 22 reading",23.84,34.74,14.68,78.5,7.1
+p4,steady,six as they run,14.3,23.78,7.82,44.9,6.8
+p4,steady,"new, round 22 reading, no bills",17.7,22.14,11.54,53.3,6.1
+p4,steady,"NEW: netted, bills",18.92,18.82,12.72,54.2,6.1
+p4,steady,"new, small companies only",17.68,18.38,12.1,50.8,6.0
+p4,steady,"new, small companies only, round 22 reading",16.56,21.62,10.98,49.9,6.0
+p4,aggressive,six as they run,20.16,33.58,11.38,66.4,7.8
+p4,aggressive,"new, round 22 reading, no bills",23.64,31.94,16.08,74.7,6.7
+p4,aggressive,"NEW: netted, bills",25.08,28.76,17.42,75.7,6.7
+p4,aggressive,"new, small companies only",23.62,27.9,16.66,71.7,6.6
+p4,aggressive,"new, small companies only, round 22 reading",22.22,31.0,15.34,70.7,6.6
+p4,moonshot,six as they run,22.32,37.38,12.28,75.7,7.7
+p4,moonshot,"new, round 22 reading, no bills",26.06,35.78,17.48,85.1,7.2
+p4,moonshot,"NEW: netted, bills",27.38,32.38,18.66,86.0,7.2
+p4,moonshot,"new, small companies only",25.62,31.34,17.82,81.0,7.1
+p4,moonshot,"new, small companies only, round 22 reading",24.36,34.76,16.64,80.1,7.1
+p3 moon,coins,1.0 US 1.0 kept on exchanges 0.5 total 1.00,18.52,18.98,11.72,53.6,6.5
+p3 moon,coins,1.0 US 1.25 kept on exchanges 0.5 total 1.09,19.5,20.12,12.06,57.3,6.9
+p3 moon,coins,1.5 US 1.0 kept on exchanges 0.5 total 1.17,21.48,23.74,13.66,63.2,6.6
+p3 moon,coins,1.5 US 1.25 kept on exchanges 0.5 total 1.27,22.5,24.7,14.06,66.9,7.0
+p3 moon,coins,2.0 US 1.0 kept on exchanges 0.6 total 1.35,24.22,29.0,15.34,74.3,6.7
+p3 moon,coins,2.0 US 1.25 kept on exchanges 0.6 total 1.44,25.26,29.92,15.72,78.1,7.2
+p3 moon,coins,2.25 US 1.0 kept on exchanges 0.7 total 1.43,25.44,31.76,15.96,80.5,6.8
+p3 moon,coins,2.25 US 1.25 kept on exchanges 0.7 total 1.53,26.42,32.62,16.28,84.2,7.2
+p3 moon,coins,2.5 US 1.0 kept on exchanges 0.75 total 1.52,26.74,34.62,16.64,87.3,7.1
+p3 moon,coins,2.5 US 1.25 kept on exchanges 0.75 total 1.61,27.74,35.44,17.08,91.1,7.3
+p3 moon,coins,3.0 US 1.0 kept on exchanges 0.9 total 1.69,29.1,40.7,17.82,102.5,8.6
+p3 moon,coins,3.0 US 1.25 kept on exchanges 0.9 total 1.78,30.14,41.36,18.24,106.3,8.7
+p3 moon,coins,4.0 US 1.0 kept on exchanges 1.0 total 2.04,34.04,51.76,20.2,141.2,12.0
+p3 moon,coins,4.0 US 1.25 kept on exchanges 1.0 total 2.13,35.08,52.22,20.62,145.1,12.0
+p3 extra,steady,,18.52,18.98,11.72,53.6,6.1
+p3 extra,steady,Recovery Leaders as a third IDX book,16.44,18.46,10.34,46.8,5.4
+p3 extra,steady,Recovery for Three,15.74,17.96,9.94,43.9,5.1
+p3 extra,steady,"Fix Clock on margin, 1x the US money (plan 0.93% a year of its size)",19.14,18.56,11.4,55.6,6.0
+p3 extra,steady,"Fix Clock on margin, 2x the US money (plan 0.93% a year of its size)",19.58,18.22,10.86,57.6,6.2
+p3 extra,steady,Session Reports left out,18.42,18.86,11.7,53.6,6.1
+p3 extra,aggressive,,24.22,29.0,15.34,74.3,6.7
+p3 extra,aggressive,Recovery Leaders as a third IDX book,20.9,27.18,13.14,64.1,5.9
+p3 extra,aggressive,Recovery for Three,20.74,27.32,13.06,61.7,5.7
+p3 extra,aggressive,"Fix Clock on margin, 1x the US money (plan 0.93% a year of its size)",24.92,28.44,15.02,76.3,6.6
+p3 extra,aggressive,"Fix Clock on margin, 2x the US money (plan 0.93% a year of its size)",25.42,28.06,14.58,78.3,6.8
+p3 extra,aggressive,Session Reports left out,24.12,28.82,15.3,74.3,6.7
+p6,steady,x_machine as one more book,16.7,22.54,9.44,51.5,6.1
+p6,steady,x_carry as one more book,15.54,20.52,9.06,45.9,5.2
+p6,steady,x_miner as one more book,16.06,22.62,8.5,49.9,6.1
+p6,steady,drugown as one more book,15.18,20.9,8.66,46.4,5.8
+p6,steady,Lean with both crowds,17.44,22.28,10.72,53.3,6.1
+p6,steady,"Drug News Short on margin, 0.5x the US money (plan 1.6%)",17.82,22.52,9.98,55.0,5.8
+p6,steady,"Drug News Short on margin, 1.0x the US money (plan 1.6%)",18.16,23.18,9.26,57.3,6.1
+p6,aggressive,x_machine as one more book,21.74,36.48,11.46,72.9,6.7
+p6,aggressive,x_carry as one more book,19.42,29.74,11.12,60.2,4.9
+p6,aggressive,x_miner as one more book,20.28,37.38,9.2,69.4,6.7
+p6,aggressive,drugown as one more book,20.54,30.14,12.02,66.2,6.4
+p6,aggressive,Lean with both crowds,23.2,32.04,14.38,74.9,6.7
+p6,aggressive,"Drug News Short on margin, 0.5x the US money (plan 1.6%)",23.42,32.18,13.5,75.6,6.4
+p6,aggressive,"Drug News Short on margin, 1.0x the US money (plan 1.6%)",23.8,32.7,12.86,77.9,6.7

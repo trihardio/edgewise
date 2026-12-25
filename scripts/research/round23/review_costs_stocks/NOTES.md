@@ -1,0 +1,2 @@
+- 08:28 Vote rebuilt: exact 36.0/2.55/17.2 HOLDS. Neural rebuilt own slot books 42.8/1.85/25.2 HOLDS. Next: filing drift (us*.py)
+- 08:38 all three done, report.md written. Filing Drift WEAKER (order size v auction).

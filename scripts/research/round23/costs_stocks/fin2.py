@@ -1,0 +1,8 @@
+"""Filing Drift: returns file of the cheaper form, green days, picks after costs."""
+from usfd import *
+z = np.load(MY / "data/us3.npz"); m = yr >= 2016; d = pd.DatetimeIndex(days[m]); a = {k: z[f"blend|{k}|1"][m] for k in ("as it runs", "quarter lost + TWM", "auction sale + TWM", "TWM for the short")}
+pd.DataFrame(dict(date=d.date, ret=a["quarter lost + TWM"])).to_csv(MY / "returns_filing_drift_cheaper.csv", index=False, float_format="%.8f")
+for k, x in a.items(): r = pd.Series(x, d); q = lambda f: (1 + r).resample(f).prod() - 1; y = r.groupby(r.index.year).apply(lambda v: (1 + v).prod() - 1); print(k, "a year %.1f" % (100 * ((1 + r).prod() ** (252 / len(r)) - 1)), "2022-26 %.1f" % (100 * ((1 + r["2022":]).prod() ** (252 / len(r["2022":])) - 1)), "without two best years %.1f" % (100 * (np.prod(1 + np.sort(y.values)[:-2]) ** (1 / (len(y) - 2)) - 1)), "green days %.1f weeks %.1f months %.1f" % (100 * (r > 0).mean(), 100 * (q("W") > 0).mean(), 100 * (q("ME") > 0).mean()), "worst day %.1f" % (100 * r.min()), r.idxmin().date())
+p = np.load(MY / "data/us_picks.npz"); f = (p["sc"] > .98) & (p["mc"] < 3e8) & (((p["age"] >= 0) & (p["age"] < 3)) | (p["age"] == -1)) & (yr[p["i"]] >= 2016); hs = p["hc"][f] - .0005; c = p["C"][f, 21]
+for nm, cost in (("half-spread twice", .001 + 2 * hs), ("quarter lost at the sale", .001 + 1.25 * hs)): n = c - cost; n = n[np.isfinite(n)]; print(nm, "picks", len(n), "days", len(np.unique(p["i"][f])), "won over IWM %.0f%%" % (100 * (n > 0).mean()), "mean %+.1f%%" % (100 * n.mean()), "cost %.2f%%" % (100 * cost.mean()))
+o = np.load(MY / "data/fd_orders_1.npy"); E_i = None; print("orders of the blend", len(o))

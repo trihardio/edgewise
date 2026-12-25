@@ -88,6 +88,13 @@ def _loop() -> None:
                 log.info("IHSG shadow calls logged: %s", ", ".join(got))
         except Exception:
             log.exception("IHSG shadow log failed")
+        try:  # round 23: the warning beside Jakarta stocks with a weak quarter, once a day
+            from lemma.data import weak_quarter
+
+            if got := weak_quarter.daily():
+                log.info("weak quarters: %d stocks flagged at the close of %s", len(got["flagged"]), got["as_of"])
+        except Exception:
+            log.exception("weak quarter refresh failed")
         time.sleep(20 * 60)
 
 

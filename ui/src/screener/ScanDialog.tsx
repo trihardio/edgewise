@@ -4,6 +4,7 @@ import { ChartCandlestick, ChevronRight, Play, X } from 'lucide-react'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { api, ApiError, useQuery, type Grade, type Meta, type MoverRow, type ScanJob, type ScanKind, type ScanRow, type ScanToday, type ScreenerGroup, type SizeTest, type TodayRow } from '../api'
 import { Dialog } from '../chart/Dialog'
+import { DoNotHold } from '../components/DoNotHold'
 import { Collapse, Info, Notice, Segmented, Term } from '../components/ui'
 import { fmtNum, fmtPrice, tickerOf } from '../lib/format'
 import { pickRank } from '../lib/pickrank'
@@ -122,6 +123,7 @@ function Row({ r, ranked, onChart, onLimitChart, focused, paper, jobId, tz }: {
           {r.fired ? <b className="scn-fired">Entry fired</b> : <span>Setting up</span>} <span className="mute num">{r.met} of {r.total} rules</span>
           {r.missing.length ? <span className="scn-sub" title={r.missing.join('; ')}>needs {r.missing[0]}</span> : null}
           {r.watch_only ? <span className="scn-tag">{WATCH}</span> : null}
+          {r.avoid ? <span className="scn-tag">Weak quarter</span> : null}
           <SizeNote t={r.size_test} />
         </td>
         <td className="num">
@@ -147,6 +149,7 @@ function Row({ r, ranked, onChart, onLimitChart, focused, paper, jobId, tz }: {
       <tr className="scn-detail">
         <td colSpan={ranked ? 11 : 10}>
           <Collapse open={open}>
+            {r.avoid ? <DoNotHold d={r.avoid} /> : null}
             <div className="scn-why selectable">
               <section>
                 <h4>What lines up</h4>
@@ -230,6 +233,7 @@ function TodayView({ data, error, meta, onChart, day, paper }: {
                     <span className="scn-strat">{r.strategy}</span>
                     <span className="scn-sub num">{r.tf}, strategy grade {r.strategy_grade ?? 'none'}</span>
                     {r.watch_only ? <span className="scn-tag">{WATCH}</span> : null}
+                    {r.avoid ? <span className="scn-tag">Weak quarter</span> : null}
                     <SizeNote t={r.size_test} />
                   </td>
                   <td className="scn-left">

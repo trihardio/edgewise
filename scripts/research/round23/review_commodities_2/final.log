@@ -1,0 +1,20 @@
+heavy: 2 jobs are running, waiting for a turn
+lab {'cagr': 4.53, 'sr': 0.53, 'vol': 9.1, 'dd': 27.9, 'nobest': 0.42} 05 -0 06 14 07 18 08 0 09 22 10 24 11 -4 12 -2 13 7 14 7 15 -2 16 5 17 -7 18 -17 19 0 20 31 21 3 22 -3 23 6 24 10 25 3 26 -2 | 2x {'cagr': 3.36, 'sr': 0.41, 'vol': 9.1, 'dd': 31.5, 'nobest': 0.29} | since 1995 {'cagr': 4.22, 'sr': 0.5, 'vol': 9.1, 'dd': 27.9, 'nobest': 0.42} | 10on 18on 22on [(0.37, 2.91), (0.36, 2.81), (0.32, 2.55)] | t 2.5
+   points {'CRUDE_W': -0.12, 'HEATOIL': 0.0, 'GASOILINE': 0.0, 'GAS_US': 0.7, 'GOLD': 0.89, 'COPPER': -0.09, 'CORN': 1.43, 'WHEAT': 0.29, 'SOYBEAN': 0.79, 'SOYMEAL': 0.78, 'SOYOIL': 1.43} without best three before costs 0.33
+mine {'cagr': 4.21, 'sr': 0.5, 'vol': 9.1, 'dd': 38.8, 'nobest': 0.41} 05 -3 06 13 07 19 08 6 09 11 10 19 11 -2 12 3 13 11 14 6 15 -1 16 -11 17 -8 18 -13 19 -1 20 25 21 6 22 0 23 9 24 10 25 -3 26 6 | 2x {'cagr': 2.93, 'sr': 0.36, 'vol': 9.1, 'dd': 42.5, 'nobest': 0.27} | since 1995 {'cagr': 4.47, 'sr': 0.53, 'vol': 9.0, 'dd': 38.8, 'nobest': 0.47} | 10on 18on 22on [(0.36, 2.84), (0.47, 3.81), (0.49, 4.24)] | t 2.4
+   points {'CRUDE_W': 0.18, 'HEATOIL': 0.0, 'GASOILINE': 0.0, 'GAS_US': 1.09, 'GOLD': 0.54, 'COPPER': -0.33, 'CORN': 2.67, 'WHEAT': -0.27, 'SOYBEAN': 1.58, 'SOYMEAL': -0.35, 'SOYOIL': 0.75} without best three before costs 0.1
+same as round 22's mix: lab $100k book day 0.74 week 0.76
+same as round 22's mix: lab $40k book day 0.68 week 0.71
+same as round 22's mix: corrected day 0.69 week 0.72
+crypto 1x claimed    own money   added -0.8 | tested gain -1.3 (-3.4 to 0.7) t -1.0
+crypto 1x claimed    on top 0.4  added +0.6 | tested gain -1.1 (-3.4 to 1.2) t -0.8
+crypto 1x corrected  own money   added -0.9 | tested gain -1.4 (-3.5 to 0.6) t -1.1
+crypto 1x corrected  on top 0.4  added +0.3 | tested gain -1.7 (-4.1 to 0.8) t -1.1
+crypto 1x other      own money   added -0.8 | tested gain -1.2 (-3.1 to 0.8) t -1.0
+crypto 1x other      on top 0.4  added +0.5 | tested gain -1.3 (-3.8 to 1.2) t -0.9
+crypto 2x claimed    own money   added -0.5 | tested gain -2.1 (-4.1 to -0.1) t -1.6
+crypto 2x claimed    on top 0.4  added +0.9 | tested gain -0.3 (-2.6 to 2.0) t -0.3
+crypto 2x corrected  own money   added -0.8 | tested gain -2.1 (-4.1 to -0.1) t -1.7
+crypto 2x corrected  on top 0.4  added +0.6 | tested gain -0.9 (-3.2 to 1.5) t -0.6
+crypto 2x other      own money   added -0.7 | tested gain -1.8 (-3.7 to 0.1) t -1.6
+crypto 2x other      on top 0.4  added +0.9 | tested gain -0.4 (-2.7 to 2.1) t -0.3

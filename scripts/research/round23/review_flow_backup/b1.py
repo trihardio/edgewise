@@ -1,0 +1,9 @@
+"""The claim with the lab's parts in my code, then with honest parts."""
+from bb import *
+lab = pd.read_csv(D.parent / "flow_backup/returns_backup_book.csv", index_col=0, parse_dates=True).iloc[:, 0]; print("lab's file", stat(lab), len(lab)); bad = lib.flags().any(0); print("flagged coin-days equal to round 22's", bool((bad[:, :k0] == np.load(D.parents[1] / "round22/review_coin_books_2/data/w.npz")["bad"]).all()))
+for lb in (True, False):
+    P = {q: ban(w, bad) for q, w in parts(lb).items()}; R = pd.DataFrame({q: on_ret(w) for q, w in P.items()}); print("\nLAB'S TABLES" if lb else "\nREPAIRED BYBIT, PICKER WITH DECEMBER"); [print("  ", q, "first", str(R[q].first_valid_index())[:10], stat(R[q].dropna()[S0:E0])["cagr"], round(SR(R[q].dropna()[S0:E0]), 2), "outside the old panel", round(float(np.abs(P[q][:, k0:]).sum() / np.abs(P[q]).sum()), 3)) for q in P]
+    W, on = combine(P, R); W = target(W); x = tell("choice, 15% swings", W); print("    corr with the lab", round(x.corr(lab), 4)); save(x, f"data/bb_{'lab' if lb else 'rep'}"); tell("no choice", target(combine(P, R, choose=False)[0]))
+    if lb: Q = {q: np.where(np.arange(KW) < k0, w, 0) for q, w in P.items()}; x = tell("coins of the old panel only", target(combine(Q, pd.DataFrame({q: on_ret(w) for q, w in Q.items()}))[0])); print("    corr with the lab", round(x.corr(lab), 4))
+    xx = lib.account(W, .0005); print("to 22 December", stat(xx["2022-06-01":]), "December", round(100 * float((1 + xx["2026-12-01":]).prod() - 1), 1)); print("parts in", {str(t)[:7]: " ".join(q for q in P if on.loc[t, q]) for t in pd.date_range("2022-07-01", "2026-07-01", freq="6MS")})
+    np.savez_compressed(D / f"data/bb_{'lab' if lb else 'rep'}.npz", W=W.astype("float32"), bad=bad, **{f"P_{q}": v.astype("float32") for q, v in P.items()}); R.to_pickle(D / f"data/bb_R_{'lab' if lb else 'rep'}.pkl")

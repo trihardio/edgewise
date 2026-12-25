@@ -24,7 +24,7 @@ The ideas come from the 127 untested leads in `scripts/research/round22/results/
 ## Themes
 | Round | Theme | What to explore |
 |---|---|---|
-| 23 | Keep more of what is earned | Skip tiny daily trades in Big Money Lean (29.5% to 40.6% a year at double costs). Put both lean accounts in one. Average the books that still use one pick. |
+| 23 (done, D-252: [[2026-12-25 Strategies round 23]]) | Keep more of what is earned | Skip tiny daily trades in Big Money Lean (29.5% to 40.6% a year at double costs). Put both lean accounts in one. Average the books that still use one pick. |
 | 24 | Different bets | Nasdaq Day Book with QQQ and SPY shares, since contracts need a $310,000 account. Its overnight trade on Nikkei, DAX and Hong Kong. Small drug companies after FDA approvals (2,142 dates saved). |
 | 25 | IDX | Something that earns in weak markets; so far cash is the only answer. Recovery Leaders, the least like the other books. Avoiding stocks removed from the sharia index (-3.8% in 20 sessions). The Report Vote Book is due before March 2027, whatever the round. |
 | 26 | Less reliance on Flow Book | If it earns nothing, the aggressive plan falls to 10.3%. Commodities where China moves first, and a replacement for Binance's broken long/short ratio. |

@@ -1,0 +1,23 @@
+2022 {'trend': np.float64(4.079), 'trend+vt': np.float64(4.023), 'none': np.float64(2.985), 'vt': np.float64(2.869)}
+2023 {'trend': np.float64(2.718), 'trend+vt': np.float64(2.655), 'none': np.float64(2.22), 'vt': np.float64(2.203)}
+2024 {'trend+vt': np.float64(2.521), 'trend': np.float64(2.479), 'none': np.float64(1.825), 'vt': np.float64(1.771)}
+2025 {'trend+vt': np.float64(2.501), 'trend': np.float64(2.456), 'none': np.float64(1.773), 'vt': np.float64(1.718)}
+2026 {'trend': np.float64(2.388), 'trend+vt': np.float64(2.366), 'none': np.float64(1.788), 'vt': np.float64(1.648)}
+2027 {'trend+vt': np.float64(2.3), 'trend': np.float64(2.285), 'none': np.float64(1.73), 'vt': np.float64(1.593)}
+live 1x                  {'cagr': np.float64(31.9), 'sharpe': np.float64(1.87), 'dd': np.float64(14.7), 'vol': np.float64(15.4), 'nobest': np.float64(28.0), 'years': '22:+5.0 23:+35.0 24:+43.0 25:+48.3 26:+29.8'} turn 0.106 gross 1.02
+two 1x                   {'cagr': np.float64(35.7), 'sharpe': np.float64(2.03), 'dd': np.float64(12.0), 'vol': np.float64(15.7), 'nobest': np.float64(30.9), 'years': '22:+10.0 23:+39.0 24:+47.0 25:+56.1 26:+27.9'} turn 0.107 gross 1.04
+live 2x                  {'cagr': np.float64(25.2), 'sharpe': np.float64(1.53), 'dd': np.float64(17.0), 'vol': np.float64(15.4), 'nobest': np.float64(21.3), 'years': '22:-1.0 23:+27.5 24:+37.5 25:+41.4 26:+22.8'} turn 0.106 gross 1.02
+two 2x                   {'cagr': np.float64(28.8), 'sharpe': np.float64(1.69), 'dd': np.float64(13.5), 'vol': np.float64(15.7), 'nobest': np.float64(24.2), 'years': '22:+4.2 23:+31.3 24:+40.2 25:+48.1 26:+22.0'} turn 0.107 gross 1.04
+always none              {'cagr': np.float64(29.3), 'sharpe': np.float64(1.57), 'dd': np.float64(15.2), 'vol': np.float64(17.4), 'nobest': np.float64(21.7), 'years': '22:+14.9 23:+11.5 24:+31.5 25:+64.1 26:+28.0'} turn 0.106 gross 0.97
+always trend             {'cagr': np.float64(36.2), 'sharpe': np.float64(1.92), 'dd': np.float64(14.7), 'vol': np.float64(16.9), 'nobest': np.float64(29.8), 'years': '22:+5.0 23:+35.0 24:+50.9 25:+64.3 26:+29.9'} turn 0.118 gross 1.07
+always vt                {'cagr': np.float64(25.3), 'sharpe': np.float64(1.53), 'dd': np.float64(16.6), 'vol': np.float64(15.5), 'nobest': np.float64(21.4), 'years': '22:+23.6 23:+12.2 24:+25.4 25:+41.6 26:+23.1'} turn 0.086 gross 0.93
+always trend+vt          {'cagr': np.float64(35.1), 'sharpe': np.float64(2.11), 'dd': np.float64(10.7), 'vol': np.float64(14.8), 'nobest': np.float64(32.0), 'years': '22:+15.3 23:+43.3 24:+42.7 25:+48.3 26:+25.8'} turn 0.097 gross 1.01
+two, band on the account {'cagr': np.float64(36.4), 'sharpe': np.float64(2.06), 'dd': np.float64(11.9), 'vol': np.float64(15.7), 'nobest': np.float64(31.2), 'years': '22:+10.8 23:+38.7 24:+47.0 25:+58.8 26:+28.2'} turn 0.098 gross 1.05
+two, no band             {'cagr': np.float64(35.6), 'sharpe': np.float64(2.02), 'dd': np.float64(12.3), 'vol': np.float64(15.7), 'nobest': np.float64(30.7), 'years': '22:+9.1 23:+40.0 24:+47.0 25:+56.7 26:+27.4'} turn 0.115 gross 1.04
+all four                 {'cagr': np.float64(31.6), 'sharpe': np.float64(1.87), 'dd': np.float64(12.3), 'vol': np.float64(15.3), 'nobest': np.float64(26.3), 'years': '22:+14.6 23:+24.9 24:+37.6 25:+54.5 26:+26.8'} turn 0.101 gross 0.99
+live a day late          {'cagr': np.float64(29.8), 'sharpe': np.float64(1.75), 'dd': np.float64(16.9), 'vol': np.float64(15.6), 'nobest': np.float64(25.2), 'years': '22:+1.7 23:+33.0 24:+42.6 25:+49.5 26:+25.0'} turn 0.107 gross 1.02
+two a day late           {'cagr': np.float64(33.3), 'sharpe': np.float64(1.9), 'dd': np.float64(13.5), 'vol': np.float64(15.8), 'nobest': np.float64(28.0), 'years': '22:+5.7 23:+37.2 24:+45.4 25:+56.3 26:+24.8'} turn 0.108 gross 1.04
+gain a year 2.87 weekly t 2.42 boot [0.5 5.4] by year {2022: 4.4, 2023: 3.0, 2024: 3.1, 2025: 5.2, 2026: -1.6}
+two against the mean of both layers -0.01
+gain at equal swings 2.41 2.06 [0.1 4.9]
+against the lab: corr 0.9999 lab sum 156.0 mine 156.2

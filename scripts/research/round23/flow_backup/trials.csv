@@ -1,0 +1,645 @@
+idea,version,cagr_pct,sharpe,max_dd_pct,note
+autopsy,v2 grid,34.5,1.9,13.5,22:1.4 23:1.4 24:1.6 25:2.8 26:2.2
+autopsy,trend,4.5,0.53,9.3,22:-1.3 23:1.7 24:1.2 25:-0.1 26:0.2
+autopsy,"v2+trend, no vt",41.7,2.31,13.6,22:0.8 23:2.6 24:2.4 25:3.3 26:2.5
+autopsy,"v2+trend, vt",41.9,2.44,10.4,22:1.3 23:2.9 24:2.6 25:2.9 26:2.5
+autopsy,group flow7,27.4,1.64,14.9,22:1.2 23:1.0 24:1.2 25:2.7 26:2.2
+autopsy,group flowM,34.3,1.86,13.5,22:1.5 23:1.2 24:1.3 25:3.1 26:2.2
+autopsy,group carry3,-4.4,-0.16,38.0,22:-1.4 23:-0.8 24:0.7 25:0.4 26:-0.6
+autopsy,group carryM,5.0,0.37,24.2,22:-0.3 23:0.1 24:1.1 25:1.1 26:-0.5
+autopsy,group flowOI,30.9,1.3,19.4,22:1.7 23:0.8 24:1.0 25:1.9 26:1.1
+autopsy,group crowd,12.5,0.92,14.2,22:1.0 23:1.0 24:0.8 25:0.8 26:1.0
+autopsy,group retail,9.1,0.65,26.3,22:-0.5 23:1.0 24:1.4 25:0.7 26:1.0
+autopsy,v2 without flow,15.9,1.1,14.7,22:0.7 23:1.0 24:1.4 25:1.7 26:0.4
+autopsy,v2 without carry,33.7,1.85,13.3,22:1.6 23:1.2 24:1.4 25:2.9 26:2.0
+autopsy,v2 without flowOI,31.9,1.85,14.0,22:1.2 23:1.4 24:1.7 25:2.8 26:2.2
+autopsy,v2 without crowd,35.0,1.87,12.9,22:1.3 23:1.3 24:1.6 25:2.9 26:2.2
+autopsy,fact tk3,22.9,1.64,12.4,22:1.2 23:0.8 24:1.2 25:2.7 26:2.3
+autopsy,fact tk7,27.4,1.64,14.9,22:1.2 23:1.0 24:1.2 25:2.7 26:2.2
+autopsy,fact tk14,34.6,1.82,15.0,22:1.3 23:0.8 24:1.5 25:3.2 26:2.0
+autopsy,fact tk28,32.4,1.64,16.3,22:1.1 23:1.1 24:1.1 25:3.3 26:1.5
+autopsy,fact fu1,-11.7,-0.49,48.3,22:-2.0 23:-1.0 24:0.5 25:-0.2 26:-0.5
+autopsy,fact fu3,-4.4,-0.16,38.0,22:-1.4 23:-0.8 24:0.7 25:0.4 26:-0.6
+autopsy,fact fu7,0.5,0.12,27.7,22:-0.7 23:-0.2 24:0.9 25:0.9 26:-0.8
+autopsy,fact fu14,2.2,0.21,26.4,22:-0.5 23:0.0 24:0.8 25:1.3 26:-0.9
+autopsy,fact flow_oi7,29.8,1.35,16.3,22:1.3 23:0.8 24:0.7 25:1.9 26:2.0
+autopsy,fact flow_oi28,30.4,1.25,18.7,22:1.7 23:0.9 24:1.1 25:1.8 26:0.7
+autopsy,fact ls7,8.5,0.55,24.1,22:-0.2 23:1.4 24:0.2 25:0.1 26:1.9
+autopsy,fact ls_chg,6.1,0.5,24.0,22:-0.4 23:0.1 24:1.7 25:0.7 26:0.7
+autopsy,fact oi7,-9.5,-0.92,48.4,22:0.6 23:-0.9 24:-1.0 25:-1.6 26:-1.3
+autopsy,fact oi30,6.1,0.49,24.5,22:0.5 23:-0.7 24:-0.4 25:1.3 26:1.3
+autopsy,fact tta7,4.9,0.33,40.0,22:-1.0 23:1.2 24:0.7 25:0.2 26:1.9
+autopsy2,v2 grid,34.5,1.9,13.5,22:1.4 23:1.4 24:1.6 25:2.8 26:2.2
+autopsy2,long leg,-0.5,0.14,46.2,22:-1.3 23:2.0 24:1.1 25:-0.3 26:-0.1
+autopsy2,short leg,21.4,0.69,47.9,22:1.6 23:-1.0 24:0.0 25:1.4 26:1.2
+autopsy2,without its 10 best coins,17.0,1.02,23.2,22:0.9 23:-0.3 24:0.8 25:2.1 26:1.4
+autopsy2,without its 20 best coins,8.4,0.62,26.0,22:0.5 23:-1.1 24:0.7 25:2.0 26:0.6
+autopsy2,"taker flow, ranks 1-20",20.5,0.92,31.5,22:-0.0 23:1.0 24:1.0 25:1.8 26:1.0
+autopsy2,"taker flow, ranks 21-50",30.9,1.36,19.6,22:1.6 23:0.6 24:1.0 25:2.5 26:1.0
+autopsy2,"taker flow, ranks 51-100",20.2,1.0,23.4,22:1.0 23:0.6 24:0.7 25:1.9 26:0.7
+autopsy2,"taker flow, ranks 101-150",7.0,0.45,32.5,22:-0.1 23:-0.5 24:0.9 25:0.9 26:0.9
+autopsy2,"taker flow, ranks 151-200",2.1,0.21,26.5,22:0.0 23:-0.6 24:0.2 25:-0.3 26:1.4
+autopsy2,"taker flow, ranks 201-300",-2.9,-0.2,29.9,22:0.0 23:0.4 24:-0.3 25:-0.8 26:0.1
+autopsy2,top 100 flow,27.4,1.59,13.5,22:1.5 23:0.9 24:1.1 25:3.3 26:1.1
+autopsy2,top 100 momentum 3-28d,1.5,0.17,28.7,22:-0.9 23:-0.5 24:0.2 25:1.4 26:0.0
+autopsy2,reversal,-18.5,-1.04,68.5,22:-0.1 23:-0.7 24:-1.0 25:-2.1 26:-1.0
+autopsy2,flow cleaned of momentum,27.0,1.78,12.9,22:2.2 23:1.2 24:1.4 25:3.0 26:1.1
+tilt,lean_two|three facts .5,85.1,2.7,19.1,2.7
+tilt,lean_two|strict .5,74.3,2.69,17.4,2.4
+tilt,lean_two|forced .5,81.1,2.75,16.2,3.4
+tilt,lean_two|per_head .5,62.3,2.34,21.3,-4.2
+tilt,lean_two|fade_crowd .5,84.9,2.37,19.8,-3.5
+tilt,lean_two|strict 1.0,85.0,2.43,22.2,-2.4
+tilt,lean_two|three facts 1.0,113.6,2.68,24.6,2.2
+tilt,miner|three facts .5,47.6,2.09,10.8,5.5
+tilt,miner|strict .5,34.8,1.79,9.5,0.7
+tilt,miner|forced .5,45.4,2.03,12.1,4.5
+tilt,miner|per_head .5,36.4,1.71,12.0,-0.6
+tilt,miner|fade_crowd .5,40.6,1.84,12.7,1.4
+tilt,miner|strict 1.0,34.3,1.53,15.9,-3.5
+tilt,miner|three facts 1.0,64.6,2.22,11.4,7.6
+tilt,picker_avg|three facts .5,61.7,2.46,11.4,4.5
+tilt,picker_avg|strict .5,54.8,2.25,15.8,0.7
+tilt,picker_avg|forced .5,60.1,2.38,11.8,3.0
+tilt,picker_avg|per_head .5,46.4,2.39,12.2,3.3
+tilt,picker_avg|fade_crowd .5,64.6,2.32,15.1,1.9
+tilt,picker_avg|strict 1.0,59.1,2.1,18.7,-2.1
+tilt,picker_avg|three facts 1.0,75.0,2.52,11.3,5.6
+tilt,flow|three facts .5,64.7,2.77,9.9,3.1
+tilt,flow|strict .5,47.2,2.45,9.0,-1.5
+tilt,flow|forced .5,59.9,2.72,8.7,2.4
+tilt,flow|per_head .5,55.1,2.22,12.4,-4.8
+tilt,flow|fade_crowd .5,53.1,2.11,13.6,-6.3
+tilt,flow|strict 1.0,45.3,1.73,14.4,-11.8
+tilt,flow|three facts 1.0,89.5,2.59,15.3,0.5
+tilt,flow_machine|three facts .5,55.8,2.35,13.5,4.0
+tilt,flow_machine|strict .5,36.3,1.86,14.9,-3.4
+tilt,flow_machine|forced .5,50.6,2.26,13.1,2.6
+tilt,flow_machine|per_head .5,46.8,1.86,17.9,-3.4
+tilt,flow_machine|fade_crowd .5,45.9,1.81,14.1,-4.2
+tilt,flow_machine|strict 1.0,33.8,1.3,23.2,-11.8
+tilt,flow_machine|three facts 1.0,77.2,2.24,20.7,2.3
+tilt,ml_book|three facts .5,13.7,1.65,7.7,4.8
+tilt,ml_book|strict .5,9.6,1.17,8.4,1.2
+tilt,ml_book|forced .5,13.0,1.58,7.8,4.3
+tilt,ml_book|per_head .5,9.0,1.3,9.7,2.1
+tilt,ml_book|fade_crowd .5,12.2,1.27,8.9,1.9
+tilt,ml_book|strict 1.0,9.7,1.02,11.4,0.0
+tilt,ml_book|three facts 1.0,18.9,1.83,8.0,6.2
+nonflow machine,5|0,8.55,0.57,26.43,
+nonflow machine,10|0,9.06,0.59,24.26,
+nonflow machine,15|0,11.94,0.72,22.91,
+nonflow machine,5|2,10.5,0.67,25.78,
+nonflow machine,10|2,14.72,0.9,22.07,
+nonflow machine,15|2,12.74,0.77,20.87,
+drop rule,0.0|90|-1.5,-0.17,,,
+drop rule,0.0|90|-1.0,-0.4,,,
+drop rule,0.0|90|-0.5,-0.67,,,
+drop rule,0.0|90|0.0,-0.94,,,
+drop rule,0.0|180|-1.5,-0.09,,,
+drop rule,0.0|180|-1.0,-0.24,,,
+drop rule,0.0|180|-0.5,-0.45,,,
+drop rule,0.0|180|0.0,-0.68,,,
+drop rule,0.0|365|-1.5,-0.03,,,
+drop rule,0.0|365|-1.0,-0.1,,,
+drop rule,0.0|365|-0.5,-0.22,,,
+drop rule,0.0|365|0.0,-0.37,,,
+drop rule,0.1|90|-1.5,0.25,,,
+drop rule,0.1|90|-1.0,0.31,,,
+drop rule,0.1|90|-0.5,0.27,,,
+drop rule,0.1|90|0.0,0.25,,,
+drop rule,0.1|180|-1.5,0.28,,,
+drop rule,0.1|180|-1.0,0.39,,,
+drop rule,0.1|180|-0.5,0.41,,,
+drop rule,0.1|180|0.0,0.38,,,
+drop rule,0.1|365|-1.5,0.25,,,
+drop rule,0.1|365|-1.0,0.38,,,
+drop rule,0.1|365|-0.5,0.49,,,
+drop rule,0.1|365|0.0,0.54,,,
+drop rule,0.25|90|-1.5,0.67,,,
+drop rule,0.25|90|-1.0,1.03,,,
+drop rule,0.25|90|-0.5,1.24,,,
+drop rule,0.25|90|0.0,1.44,,,
+drop rule,0.25|180|-1.5,0.67,,,
+drop rule,0.25|180|-1.0,1.06,,,
+drop rule,0.25|180|-0.5,1.3,,,
+drop rule,0.25|180|0.0,1.49,,,
+drop rule,0.25|365|-1.5,0.55,,,
+drop rule,0.25|365|-1.0,0.86,,,
+drop rule,0.25|365|-0.5,1.21,,,
+drop rule,0.25|365|0.0,1.51,,,
+bybit ratio,lean Binance,40.3,1.61,17.7,
+bybit ratio,"lean Binance tops, Bybit crowd",57.6,1.98,17.8,
+bybit ratio,"lean Binance tops, both crowds",49.3,1.77,16.8,
+bybit ratio,lean Gate,56.7,2.16,13.1,
+bybit ratio,fade Binance crowd,44.8,1.67,20.1,
+bybit ratio,fade Bybit crowd,73.0,2.1,16.1,
+bybit ratio,fade both,65.7,2.02,16.8,
+bybit ratio,fade three,74.6,2.17,16.7,
+bybit ratio,live: B+G and G on OKX,71.1,2.86,13.0,
+bybit ratio,"same, Bybit crowd for B",77.6,2.97,11.3,
+bybit ratio,"same, both crowds for B",77.3,2.98,11.9,
+bybit ratio,"same, plus fade both at a third",69.5,2.68,11.3,
+clean flow,as it is,42.8,2.49,9.9,
+clean flow,moves,47.0,2.7,14.3,
+clean flow,moves 3-28,48.2,2.75,12.5,
+clean flow,same window,46.2,2.67,12.2,
+clean flow,vol size beta,40.1,2.35,12.3,
+clean flow,moves vol size beta,41.7,2.42,15.2,
+clean flow,own 90-day habit,33.0,2.07,12.5,
+clean flow,moves + habit,35.7,2.22,14.3,
+clean flow,"moves, OI flow too",47.6,2.74,15.9,
+clean flow,"moves vol size beta, OI flow too",39.9,2.34,15.8,
+gate bands,top 100 (live account),32.1,1.78,11.8,
+gate bands,ranks 101-200,20.9,1.47,10.2,
+gate bands,one ranking over 1-200,24.9,1.86,9.2,
+gate bands,"half 1-100, half 101-200",27.4,2.01,7.9,
+lean two,old,59.0,2.66,13.03,
+lean two,bybit,79.63,3.08,11.55,
+lean two,both,77.41,3.02,11.73,
+lean two,chosen,79.52,3.07,11.55,
+plan,six|1.0,13.2,,24.8,0.0
+plan,flow same window|1.0,13.4,,24.6,0.3
+plan,flow moves 3-28|1.0,13.6,,24.6,0.5
+plan,"lean old, my rebuild|1.0",13.1,,25.5,-0.3
+plan,lean Bybit crowd|1.0,13.7,,25.1,0.4
+plan,both changes|1.0,14.0,,25.0,0.7
+plan,both + gate 1-200|1.0,11.9,,28.0,-2.2
+plan,+ gate 101-200|1.0,11.0,,28.0,-3.0
+plan,+ gate 1-200|1.0,11.2,,28.0,-2.8
+plan,gate 1-200 for lean|1.0,11.4,,26.0,-2.1
+plan,six|2.0,18.0,,34.4,0.0
+plan,flow same window|2.0,18.6,,34.2,0.7
+plan,flow moves 3-28|2.0,19.0,,34.2,1.1
+plan,"lean old, my rebuild|2.0",17.7,,35.2,-0.6
+plan,lean Bybit crowd|2.0,19.0,,35.0,0.7
+plan,both changes|2.0,19.6,,35.0,1.3
+plan,both + gate 1-200|2.0,16.3,,39.8,-3.4
+plan,+ gate 101-200|2.0,15.0,,39.1,-4.3
+plan,+ gate 1-200|2.0,15.4,,39.4,-4.0
+plan,gate 1-200 for lean|2.0,14.6,,36.6,-4.0
+clean breadth,1-40|3|0.1,,1.93,,1.52
+clean breadth,1-40|3|0.2,,1.35,,1.34
+clean breadth,1-40|3|0.3,,1.37,,1.25
+clean breadth,1-40|7|0.1,,1.45,,1.65
+clean breadth,1-40|7|0.2,,1.61,,1.7
+clean breadth,1-40|7|0.3,,1.58,,1.68
+clean breadth,1-40|14|0.1,,1.21,,2.39
+clean breadth,1-40|14|0.2,,1.61,,2.02
+clean breadth,1-40|14|0.3,,1.64,,1.74
+clean breadth,1-40|28|0.1,,0.78,,1.58
+clean breadth,1-40|28|0.2,,1.52,,1.75
+clean breadth,1-40|28|0.3,,1.37,,1.61
+clean breadth,1-80|3|0.1,,2.12,,1.69
+clean breadth,1-80|3|0.2,,1.52,,1.53
+clean breadth,1-80|3|0.3,,1.44,,1.37
+clean breadth,1-80|7|0.1,,2.03,,1.98
+clean breadth,1-80|7|0.2,,1.72,,1.57
+clean breadth,1-80|7|0.3,,1.36,,1.42
+clean breadth,1-80|14|0.1,,1.53,,2.35
+clean breadth,1-80|14|0.2,,1.58,,1.65
+clean breadth,1-80|14|0.3,,1.5,,1.42
+clean breadth,1-80|28|0.1,,1.36,,1.88
+clean breadth,1-80|28|0.2,,1.72,,1.65
+clean breadth,1-80|28|0.3,,1.58,,1.49
+clean breadth,1-150|3|0.1,,2.02,,1.76
+clean breadth,1-150|3|0.2,,1.64,,1.4
+clean breadth,1-150|3|0.3,,1.38,,1.35
+clean breadth,1-150|7|0.1,,1.81,,1.77
+clean breadth,1-150|7|0.2,,1.58,,1.47
+clean breadth,1-150|7|0.3,,1.25,,1.26
+clean breadth,1-150|14|0.1,,0.96,,2.03
+clean breadth,1-150|14|0.2,,1.34,,1.48
+clean breadth,1-150|14|0.3,,1.34,,1.31
+clean breadth,1-150|28|0.1,,1.16,,1.81
+clean breadth,1-150|28|0.2,,1.92,,1.82
+clean breadth,1-150|28|0.3,,1.69,,1.59
+clean breadth,101-200|3|0.1,,0.64,,0.89
+clean breadth,101-200|3|0.2,,0.62,,0.68
+clean breadth,101-200|3|0.3,,0.56,,0.6
+clean breadth,101-200|7|0.1,,0.34,,0.81
+clean breadth,101-200|7|0.2,,0.64,,0.93
+clean breadth,101-200|7|0.3,,0.53,,0.71
+clean breadth,101-200|14|0.1,,0.13,,0.98
+clean breadth,101-200|14|0.2,,0.43,,0.86
+clean breadth,101-200|14|0.3,,0.35,,0.73
+clean breadth,101-200|28|0.1,,1.16,,1.19
+clean breadth,101-200|28|0.2,,0.91,,1.13
+clean breadth,101-200|28|0.3,,0.71,,0.96
+flow cap,1.0,18.0,4.07,34.4,10.4
+flow cap,0.15,17.3,4.07,33.2,11.5
+flow cap,0.1,16.6,4.0,32.8,12.7
+flow cap,0.05,16.0,3.82,32.8,14.0
+flow cap,0.0,15.4,3.52,33.6,15.4
+backup book,0.15|1.5,54.1,2.73,11.0,
+backup book,0.15|2.0,54.9,2.66,13.2,
+backup book,0.2|2.0,76.4,2.72,15.0,
+backup book,0.25|2.5,101.4,2.71,18.5,
+market timing,best 5,1.1,0.22,11.6,240
+market timing,best 10,0.2,0.07,10.7,240
+market timing,best 20,-0.5,-0.12,11.7,240
+market timing version,btc|taker|3|level|1,,0.89,,
+market timing version,btc|taker|3|level|-1,,-1.4,,
+market timing version,btc|taker|3|change|1,,0.25,,
+market timing version,btc|taker|3|change|-1,,-0.83,,
+market timing version,btc|taker|7|level|1,,0.8,,
+market timing version,btc|taker|7|level|-1,,-1.1,,
+market timing version,btc|taker|7|change|1,,0.44,,
+market timing version,btc|taker|7|change|-1,,-0.78,,
+market timing version,btc|taker|21|level|1,,0.62,,
+market timing version,btc|taker|21|level|-1,,-0.78,,
+market timing version,btc|taker|21|change|1,,0.75,,
+market timing version,btc|taker|21|change|-1,,-0.94,,
+market timing version,btc|taker middle coin|3|level|1,,0.26,,
+market timing version,btc|taker middle coin|3|level|-1,,-0.74,,
+market timing version,btc|taker middle coin|3|change|1,,-0.46,,
+market timing version,btc|taker middle coin|3|change|-1,,-0.06,,
+market timing version,btc|taker middle coin|7|level|1,,0.55,,
+market timing version,btc|taker middle coin|7|level|-1,,-0.83,,
+market timing version,btc|taker middle coin|7|change|1,,-0.09,,
+market timing version,btc|taker middle coin|7|change|-1,,-0.22,,
+market timing version,btc|taker middle coin|21|level|1,,0.45,,
+market timing version,btc|taker middle coin|21|level|-1,,-0.59,,
+market timing version,btc|taker middle coin|21|change|1,,0.08,,
+market timing version,btc|taker middle coin|21|change|-1,,-0.23,,
+market timing version,btc|taker btc|3|level|1,,1.02,,
+market timing version,btc|taker btc|3|level|-1,,-1.59,,
+market timing version,btc|taker btc|3|change|1,,0.19,,
+market timing version,btc|taker btc|3|change|-1,,-0.79,,
+market timing version,btc|taker btc|7|level|1,,0.7,,
+market timing version,btc|taker btc|7|level|-1,,-1.05,,
+market timing version,btc|taker btc|7|change|1,,-0.01,,
+market timing version,btc|taker btc|7|change|-1,,-0.37,,
+market timing version,btc|taker btc|21|level|1,,0.8,,
+market timing version,btc|taker btc|21|level|-1,,-0.99,,
+market timing version,btc|taker btc|21|change|1,,0.57,,
+market timing version,btc|taker btc|21|change|-1,,-0.81,,
+market timing version,btc|crowd|3|level|1,,-0.39,,
+market timing version,btc|crowd|3|level|-1,,0.26,,
+market timing version,btc|crowd|3|change|1,,-0.14,,
+market timing version,btc|crowd|3|change|-1,,-0.06,,
+market timing version,btc|crowd|7|level|1,,-0.13,,
+market timing version,btc|crowd|7|level|-1,,0.04,,
+market timing version,btc|crowd|7|change|1,,-0.17,,
+market timing version,btc|crowd|7|change|-1,,0.04,,
+market timing version,btc|crowd|21|level|1,,0.1,,
+market timing version,btc|crowd|21|level|-1,,-0.15,,
+market timing version,btc|crowd|21|change|1,,-0.23,,
+market timing version,btc|crowd|21|change|-1,,0.15,,
+market timing version,btc|tops|3|level|1,,0.01,,
+market timing version,btc|tops|3|level|-1,,-0.14,,
+market timing version,btc|tops|3|change|1,,0.09,,
+market timing version,btc|tops|3|change|-1,,-0.29,,
+market timing version,btc|tops|7|level|1,,0.12,,
+market timing version,btc|tops|7|level|-1,,-0.21,,
+market timing version,btc|tops|7|change|1,,0.0,,
+market timing version,btc|tops|7|change|-1,,-0.13,,
+market timing version,btc|tops|21|level|1,,0.31,,
+market timing version,btc|tops|21|level|-1,,-0.36,,
+market timing version,btc|tops|21|change|1,,-0.05,,
+market timing version,btc|tops|21|change|-1,,-0.03,,
+market timing version,btc|funding|3|level|1,,-0.05,,
+market timing version,btc|funding|3|level|-1,,-0.16,,
+market timing version,btc|funding|3|change|1,,0.26,,
+market timing version,btc|funding|3|change|-1,,-0.55,,
+market timing version,btc|funding|7|level|1,,0.11,,
+market timing version,btc|funding|7|level|-1,,-0.22,,
+market timing version,btc|funding|7|change|1,,0.41,,
+market timing version,btc|funding|7|change|-1,,-0.58,,
+market timing version,btc|funding|21|level|1,,0.06,,
+market timing version,btc|funding|21|level|-1,,-0.12,,
+market timing version,btc|funding|21|change|1,,0.3,,
+market timing version,btc|funding|21|change|-1,,-0.4,,
+market timing version,btc|premium|3|level|1,,0.13,,
+market timing version,btc|premium|3|level|-1,,-0.35,,
+market timing version,btc|premium|3|change|1,,0.23,,
+market timing version,btc|premium|3|change|-1,,-0.51,,
+market timing version,btc|premium|7|level|1,,0.24,,
+market timing version,btc|premium|7|level|-1,,-0.36,,
+market timing version,btc|premium|7|change|1,,0.24,,
+market timing version,btc|premium|7|change|-1,,-0.4,,
+market timing version,btc|premium|21|level|1,,0.37,,
+market timing version,btc|premium|21|level|-1,,-0.44,,
+market timing version,btc|premium|21|change|1,,0.47,,
+market timing version,btc|premium|21|change|-1,,-0.56,,
+market timing version,btc|open interest|3|level|1,,0.52,,
+market timing version,btc|open interest|3|level|-1,,-0.62,,
+market timing version,btc|open interest|3|change|1,,0.58,,
+market timing version,btc|open interest|3|change|-1,,-0.72,,
+market timing version,btc|open interest|7|level|1,,0.53,,
+market timing version,btc|open interest|7|level|-1,,-0.61,,
+market timing version,btc|open interest|7|change|1,,0.56,,
+market timing version,btc|open interest|7|change|-1,,-0.67,,
+market timing version,btc|open interest|21|level|1,,0.5,,
+market timing version,btc|open interest|21|level|-1,,-0.55,,
+market timing version,btc|open interest|21|change|1,,0.56,,
+market timing version,btc|open interest|21|change|-1,,-0.64,,
+market timing version,btc|breadth|3|level|1,,0.38,,
+market timing version,btc|breadth|3|level|-1,,-0.51,,
+market timing version,btc|breadth|3|change|1,,0.34,,
+market timing version,btc|breadth|3|change|-1,,-0.49,,
+market timing version,btc|breadth|7|level|1,,0.22,,
+market timing version,btc|breadth|7|level|-1,,-0.32,,
+market timing version,btc|breadth|7|change|1,,0.36,,
+market timing version,btc|breadth|7|change|-1,,-0.46,,
+market timing version,btc|breadth|21|level|1,,-0.07,,
+market timing version,btc|breadth|21|level|-1,,0.0,,
+market timing version,btc|breadth|21|change|1,,0.04,,
+market timing version,btc|breadth|21|change|-1,,-0.12,,
+market timing version,btc|volume|3|level|1,,-0.13,,
+market timing version,btc|volume|3|level|-1,,-0.24,,
+market timing version,btc|volume|3|change|1,,-0.31,,
+market timing version,btc|volume|3|change|-1,,-0.17,,
+market timing version,btc|volume|7|level|1,,-0.05,,
+market timing version,btc|volume|7|level|-1,,-0.1,,
+market timing version,btc|volume|7|change|1,,0.09,,
+market timing version,btc|volume|7|change|-1,,-0.27,,
+market timing version,btc|volume|21|level|1,,0.11,,
+market timing version,btc|volume|21|level|-1,,-0.19,,
+market timing version,btc|volume|21|change|1,,-0.1,,
+market timing version,btc|volume|21|change|-1,,-0.0,,
+market timing version,alts|taker|3|level|1,,0.34,,
+market timing version,alts|taker|3|level|-1,,-1.16,,
+market timing version,alts|taker|3|change|1,,-0.4,,
+market timing version,alts|taker|3|change|-1,,-0.52,,
+market timing version,alts|taker|7|level|1,,0.55,,
+market timing version,alts|taker|7|level|-1,,-1.03,,
+market timing version,alts|taker|7|change|1,,-0.1,,
+market timing version,alts|taker|7|change|-1,,-0.45,,
+market timing version,alts|taker|21|level|1,,0.45,,
+market timing version,alts|taker|21|level|-1,,-0.69,,
+market timing version,alts|taker|21|change|1,,-0.01,,
+market timing version,alts|taker|21|change|-1,,-0.31,,
+market timing version,alts|taker middle coin|3|level|1,,0.19,,
+market timing version,alts|taker middle coin|3|level|-1,,-0.93,,
+market timing version,alts|taker middle coin|3|change|1,,-0.56,,
+market timing version,alts|taker middle coin|3|change|-1,,-0.24,,
+market timing version,alts|taker middle coin|7|level|1,,0.49,,
+market timing version,alts|taker middle coin|7|level|-1,,-0.92,,
+market timing version,alts|taker middle coin|7|change|1,,-0.31,,
+market timing version,alts|taker middle coin|7|change|-1,,-0.16,,
+market timing version,alts|taker middle coin|21|level|1,,0.46,,
+market timing version,alts|taker middle coin|21|level|-1,,-0.67,,
+market timing version,alts|taker middle coin|21|change|1,,-0.09,,
+market timing version,alts|taker middle coin|21|change|-1,,-0.14,,
+market timing version,alts|taker btc|3|level|1,,0.38,,
+market timing version,alts|taker btc|3|level|-1,,-1.3,,
+market timing version,alts|taker btc|3|change|1,,-0.48,,
+market timing version,alts|taker btc|3|change|-1,,-0.48,,
+market timing version,alts|taker btc|7|level|1,,0.4,,
+market timing version,alts|taker btc|7|level|-1,,-0.97,,
+market timing version,alts|taker btc|7|change|1,,-0.3,,
+market timing version,alts|taker btc|7|change|-1,,-0.33,,
+market timing version,alts|taker btc|21|level|1,,0.57,,
+market timing version,alts|taker btc|21|level|-1,,-0.88,,
+market timing version,alts|taker btc|21|change|1,,0.06,,
+market timing version,alts|taker btc|21|change|-1,,-0.43,,
+market timing version,alts|crowd|3|level|1,,-1.07,,
+market timing version,alts|crowd|3|level|-1,,0.86,,
+market timing version,alts|crowd|3|change|1,,-0.46,,
+market timing version,alts|crowd|3|change|-1,,0.15,,
+market timing version,alts|crowd|7|level|1,,-0.84,,
+market timing version,alts|crowd|7|level|-1,,0.7,,
+market timing version,alts|crowd|7|change|1,,-0.45,,
+market timing version,alts|crowd|7|change|-1,,0.24,,
+market timing version,alts|crowd|21|level|1,,-0.59,,
+market timing version,alts|crowd|21|level|-1,,0.51,,
+market timing version,alts|crowd|21|change|1,,-0.52,,
+market timing version,alts|crowd|21|change|-1,,0.4,,
+market timing version,alts|tops|3|level|1,,-0.87,,
+market timing version,alts|tops|3|level|-1,,0.66,,
+market timing version,alts|tops|3|change|1,,-0.22,,
+market timing version,alts|tops|3|change|-1,,-0.08,,
+market timing version,alts|tops|7|level|1,,-0.74,,
+market timing version,alts|tops|7|level|-1,,0.6,,
+market timing version,alts|tops|7|change|1,,-0.23,,
+market timing version,alts|tops|7|change|-1,,0.04,,
+market timing version,alts|tops|21|level|1,,-0.36,,
+market timing version,alts|tops|21|level|-1,,0.28,,
+market timing version,alts|tops|21|change|1,,-0.39,,
+market timing version,alts|tops|21|change|-1,,0.27,,
+market timing version,alts|funding|3|level|1,,-0.54,,
+market timing version,alts|funding|3|level|-1,,0.21,,
+market timing version,alts|funding|3|change|1,,0.1,,
+market timing version,alts|funding|3|change|-1,,-0.56,,
+market timing version,alts|funding|7|level|1,,-0.21,,
+market timing version,alts|funding|7|level|-1,,0.02,,
+market timing version,alts|funding|7|change|1,,0.39,,
+market timing version,alts|funding|7|change|-1,,-0.65,,
+market timing version,alts|funding|21|level|1,,-0.22,,
+market timing version,alts|funding|21|level|-1,,0.12,,
+market timing version,alts|funding|21|change|1,,0.22,,
+market timing version,alts|funding|21|change|-1,,-0.36,,
+market timing version,alts|premium|3|level|1,,-0.32,,
+market timing version,alts|premium|3|level|-1,,-0.03,,
+market timing version,alts|premium|3|change|1,,0.2,,
+market timing version,alts|premium|3|change|-1,,-0.62,,
+market timing version,alts|premium|7|level|1,,-0.05,,
+market timing version,alts|premium|7|level|-1,,-0.14,,
+market timing version,alts|premium|7|change|1,,0.27,,
+market timing version,alts|premium|7|change|-1,,-0.52,,
+market timing version,alts|premium|21|level|1,,0.09,,
+market timing version,alts|premium|21|level|-1,,-0.19,,
+market timing version,alts|premium|21|change|1,,0.37,,
+market timing version,alts|premium|21|change|-1,,-0.51,,
+market timing version,alts|open interest|3|level|1,,-0.0,,
+market timing version,alts|open interest|3|level|-1,,-0.15,,
+market timing version,alts|open interest|3|change|1,,-0.09,,
+market timing version,alts|open interest|3|change|-1,,-0.13,,
+market timing version,alts|open interest|7|level|1,,0.24,,
+market timing version,alts|open interest|7|level|-1,,-0.35,,
+market timing version,alts|open interest|7|change|1,,0.11,,
+market timing version,alts|open interest|7|change|-1,,-0.27,,
+market timing version,alts|open interest|21|level|1,,0.38,,
+market timing version,alts|open interest|21|level|-1,,-0.46,,
+market timing version,alts|open interest|21|change|1,,0.23,,
+market timing version,alts|open interest|21|change|-1,,-0.36,,
+market timing version,alts|breadth|3|level|1,,0.27,,
+market timing version,alts|breadth|3|level|-1,,-0.48,,
+market timing version,alts|breadth|3|change|1,,0.33,,
+market timing version,alts|breadth|3|change|-1,,-0.57,,
+market timing version,alts|breadth|7|level|1,,0.25,,
+market timing version,alts|breadth|7|level|-1,,-0.39,,
+market timing version,alts|breadth|7|change|1,,0.44,,
+market timing version,alts|breadth|7|change|-1,,-0.6,,
+market timing version,alts|breadth|21|level|1,,0.02,,
+market timing version,alts|breadth|21|level|-1,,-0.13,,
+market timing version,alts|breadth|21|change|1,,0.19,,
+market timing version,alts|breadth|21|change|-1,,-0.31,,
+market timing version,alts|volume|3|level|1,,0.18,,
+market timing version,alts|volume|3|level|-1,,-0.76,,
+market timing version,alts|volume|3|change|1,,0.46,,
+market timing version,alts|volume|3|change|-1,,-1.21,,
+market timing version,alts|volume|7|level|1,,-0.08,,
+market timing version,alts|volume|7|level|-1,,-0.16,,
+market timing version,alts|volume|7|change|1,,0.43,,
+market timing version,alts|volume|7|change|-1,,-0.71,,
+market timing version,alts|volume|21|level|1,,-0.05,,
+market timing version,alts|volume|21|level|-1,,-0.08,,
+market timing version,alts|volume|21|change|1,,0.36,,
+market timing version,alts|volume|21|change|-1,,-0.52,,
+plan,six|1.0,13.2,,24.8,0.0
+plan,bk15 for lean|1.0,13.6,,25.1,0.3
+plan,bk20 for lean|1.0,14.3,,25.5,0.8
+plan,bk20 for flow|1.0,13.5,,26.8,-0.4
+plan,bk20 beside both|1.0,13.6,,27.0,-0.4
+plan,bk20 for both|1.0,14.3,,27.6,0.1
+plan,one20 for both|1.0,14.4,,28.1,-0.0
+plan,one25 for both|1.0,15.3,,30.2,0.1
+plan,no crypto|1.0,10.8,,22.6,-1.7
+plan,six|2.0,18.0,,34.4,0.0
+plan,bk15 for lean|2.0,19.0,,35.8,0.4
+plan,bk20 for lean|2.0,20.0,,37.7,0.6
+plan,bk20 for flow|2.0,17.7,,38.3,-1.7
+plan,bk20 beside both|2.0,19.5,,40.0,-0.7
+plan,bk20 for both|2.0,18.0,,37.2,-1.1
+plan,one20 for both|2.0,18.3,,40.7,-1.9
+plan,one25 for both|2.0,20.2,,43.8,-1.3
+plan,no crypto|2.0,10.8,,22.6,-3.6
+backup attack,the five parts,78.2,2.74,15.1,
+backup attack,  without lean,71.7,2.62,21.5,
+backup attack,  without fade,76.0,2.78,12.0,
+backup attack,  without gate,75.3,2.7,12.6,
+backup attack,  without miner,69.0,2.49,26.0,
+backup attack,  without picker,60.1,2.25,16.1,
+backup attack,"crowd parts only (lean, fade, gate)",53.0,1.98,29.5,
+backup attack,"all eleven parts, no choice",87.6,3.11,13.3,
+backup attack,"half-year choice from eleven, above 0",73.5,2.76,12.2,
+backup attack,"half-year choice from eleven, best half",60.3,2.34,17.2,
+backup attack,"half-year choice from five, above 0",71.4,2.52,15.6,
+backup attack,"half-year choice from five, best half",67.3,2.46,20.6,
+backup attack,  a day late,69.9,2.58,14.3,
+backup attack,"  gross 1.5 at most, 15% swings",55.2,2.76,11.5,
+backup attack,  without its 5 best coins,55.0,2.31,14.0,
+backup attack,  without its 10 best coins,43.8,1.98,15.8,
+backup attack,  without its 20 best coins,28.4,1.47,16.0,
+backup final,five_15,55.2,2.76,11.5,
+backup final,five_20,78.2,2.74,15.1,
+backup final,chain11_15,52.1,2.77,9.1,
+backup final,chain11_20,73.5,2.76,12.2,
+backup final,nine_15,52.7,2.68,10.8,
+backup final,nine_20,73.5,2.65,14.3,
+backup final,"no Miner, no ML_15",48.7,2.52,12.9,
+backup final,"no Miner, no ML_20",68.1,2.5,16.3,
+plan,six|1.0,13.2,,24.8,0.0
+plan,five_15 for lean|1.0,13.6,,25.2,0.2
+plan,five_20 for lean|1.0,14.4,,25.6,0.9
+plan,chain11_15 for lean|1.0,13.2,,26.2,-0.5
+plan,chain11_15 for both|1.0,12.8,,27.2,-1.2
+plan,chain11_20 for lean|1.0,13.9,,26.9,-0.1
+plan,chain11_20 for both|1.0,13.6,,29.5,-1.1
+plan,nine_15 for lean|1.0,13.4,,25.2,0.1
+plan,nine_20 for lean|1.0,14.1,,25.5,0.6
+plan,"no Miner, no ML_15 for lean|1.0",13.4,,24.8,0.2
+plan,"no Miner, no ML_15 for both|1.0",12.9,,25.5,-0.5
+plan,"no Miner, no ML_20 for lean|1.0",14.0,,25.0,0.7
+plan,"no Miner, no ML_20 for both|1.0",13.8,,27.4,-0.3
+plan,six|2.0,18.0,,34.4,0.0
+plan,five_15 for lean|2.0,19.0,,36.4,0.2
+plan,five_20 for lean|2.0,20.0,,38.1,0.4
+plan,chain11_15 for lean|2.0,18.1,,39.0,-1.6
+plan,chain11_15 for both|2.0,15.5,,37.3,-3.4
+plan,chain11_20 for lean|2.0,19.0,,41.0,-1.4
+plan,chain11_20 for both|2.0,16.5,,42.2,-3.8
+plan,nine_15 for lean|2.0,18.4,,35.8,-0.2
+plan,nine_20 for lean|2.0,19.3,,37.7,-0.0
+plan,"no Miner, no ML_15 for lean|2.0",18.2,,34.2,0.3
+plan,"no Miner, no ML_15 for both|2.0",16.0,,32.0,-1.1
+plan,"no Miner, no ML_20 for lean|2.0",19.1,,35.8,0.5
+plan,"no Miner, no ML_20 for both|2.0",17.3,,35.4,-1.1
+backup final,five_15,55.2,2.76,11.5,
+backup final,five_20,78.2,2.74,15.1,
+backup final,chain9_15,47.0,2.45,10.5,
+backup final,chain9_20,64.3,2.41,14.2,
+backup final,chain5_15,51.6,2.58,11.8,
+backup final,chain5_20,71.4,2.52,15.6,
+backup final,chain8 no Miner_15,43.2,2.31,13.1,
+backup final,chain8 no Miner_20,59.6,2.27,16.3,
+plan,six|1.0,13.2,,24.8,0.0
+plan,five_15 for lean|1.0,13.6,,25.2,0.2
+plan,five_20 for lean|1.0,14.4,,25.6,0.9
+plan,chain9_15 for lean|1.0,13.2,,25.1,-0.1
+plan,chain9_15 for both|1.0,12.6,,25.8,-0.9
+plan,chain9_20 for lean|1.0,13.8,,25.5,0.3
+plan,chain9_20 for both|1.0,13.6,,27.8,-0.6
+plan,chain5_15 for lean|1.0,13.4,,25.4,-0.0
+plan,chain5_20 for lean|1.0,14.1,,25.6,0.6
+plan,chain8 no Miner_15 for lean|1.0,13.0,,24.8,-0.2
+plan,chain8 no Miner_20 for lean|1.0,13.7,,25.0,0.4
+plan,six|2.0,18.0,,34.4,0.0
+plan,five_15 for lean|2.0,19.0,,36.4,0.2
+plan,five_20 for lean|2.0,20.0,,38.1,0.4
+plan,chain9_15 for lean|2.0,18.0,,35.5,-0.4
+plan,chain9_15 for both|2.0,15.3,,33.1,-2.3
+plan,chain9_20 for lean|2.0,18.7,,37.2,-0.4
+plan,chain9_20 for both|2.0,16.2,,36.8,-2.6
+plan,chain5_15 for lean|2.0,18.6,,36.3,-0.2
+plan,chain5_20 for lean|2.0,19.5,,38.0,0.0
+plan,chain8 no Miner_15 for lean|2.0,17.8,,34.2,-0.1
+plan,chain8 no Miner_20 for lean|2.0,18.5,,35.8,-0.1
+backup attack,"families, 15% swings (the claim)",48.2,2.6,10.2,
+backup attack,"families, 20% swings",67.9,2.59,13.6,
+backup attack,  no choice: all nine parts,54.1,2.84,9.6,
+backup attack,"  plain gross, no swings target",28.0,2.84,5.0,
+backup attack,  without crowds,41.0,2.36,16.1,
+backup attack,  without gate,45.4,2.53,10.2,
+backup attack,  without miner,43.2,2.4,12.4,
+backup attack,  without picker,38.0,2.16,14.8,
+backup attack,  without facts,52.1,2.71,8.4,
+backup attack,  a day late,45.0,2.5,13.4,
+backup attack,  two days late,42.3,2.4,15.7,
+backup attack,  without its 5 best coins,37.0,2.12,12.2,
+backup attack,  without its 10 best coins,29.3,1.78,14.4,
+backup attack,  without its 20 best coins,19.8,1.4,15.1,
+mix with backup,Flow + Lean (today)|1.0,13.2,4.12,24.8,9.6
+mix with backup,half Flow + Lean|1.0,13.0,3.91,24.8,11.2
+mix with backup,Flow + Backup 15|1.0,13.2,4.24,25.8,9.8
+mix with backup,half Flow + Backup 15|1.0,13.0,4.17,25.3,11.2
+mix with backup,Flow + Backup 20|1.0,14.0,4.28,26.2,10.4
+mix with backup,half Flow + Backup 20|1.0,14.0,4.2,26.6,12.0
+mix with backup,Lean alone|1.0,12.8,3.71,26.6,12.8
+mix with backup,Backup 15 alone|1.0,12.8,4.03,26.2,12.8
+mix with backup,Backup 20 alone|1.0,13.7,4.07,28.2,13.7
+mix with backup,no coins|1.0,10.8,3.42,22.6,10.8
+mix with backup,Flow + Lean (today)|2.0,18.0,4.07,34.4,10.4
+mix with backup,half Flow + Lean|2.0,16.6,4.0,32.8,12.7
+mix with backup,Flow + Backup 15|2.0,18.0,4.12,37.5,10.9
+mix with backup,half Flow + Backup 15|2.0,17.0,4.27,35.4,13.0
+mix with backup,Flow + Backup 20|2.0,19.0,4.12,39.3,11.4
+mix with backup,half Flow + Backup 20|2.0,18.0,4.23,38.3,14.0
+mix with backup,Lean alone|2.0,15.4,3.52,33.6,15.4
+mix with backup,Backup 15 alone|2.0,15.5,4.09,35.4,15.5
+mix with backup,Backup 20 alone|2.0,16.6,4.0,39.3,16.6
+mix with backup,no coins|2.0,10.8,3.42,22.6,10.8
+mix with backup,Flow + Lean (today)|1.0,13.2,4.12,24.8,9.6
+mix with backup,half Flow + Lean|1.0,13.0,3.91,24.8,11.2
+mix with backup,Flow + Backup 15|1.0,13.2,4.24,25.8,9.8
+mix with backup,half Flow + Backup 15|1.0,13.0,4.17,25.3,11.2
+mix with backup,Flow + Backup 20|1.0,14.0,4.28,26.2,10.4
+mix with backup,half Flow + Backup 20|1.0,14.0,4.2,26.6,12.0
+mix with backup,Lean alone|1.0,12.8,3.71,26.6,12.8
+mix with backup,Backup 15 alone|1.0,12.8,4.03,26.2,12.8
+mix with backup,Backup 20 alone|1.0,13.7,4.07,28.2,13.7
+mix with backup,no coins|1.0,10.8,3.42,22.6,10.8
+mix with backup,Flow + Lean (today)|2.0,18.0,4.07,34.4,10.4
+mix with backup,half Flow + Lean|2.0,16.6,4.0,32.8,12.7
+mix with backup,Flow + Backup 15|2.0,18.0,4.12,37.5,10.9
+mix with backup,half Flow + Backup 15|2.0,17.0,4.27,35.4,13.0
+mix with backup,Flow + Backup 20|2.0,19.0,4.12,39.3,11.4
+mix with backup,half Flow + Backup 20|2.0,18.0,4.23,38.3,14.0
+mix with backup,Lean alone|2.0,15.4,3.52,33.6,15.4
+mix with backup,Backup 15 alone|2.0,15.5,4.09,35.4,15.5
+mix with backup,Backup 20 alone|2.0,16.6,4.0,39.3,16.6
+mix with backup,no coins|2.0,10.8,3.42,22.6,10.8
+plan,six|1.0,13.2,,24.8,0.0
+plan,old_roll|1.0,13.2,,25.2,-0.1
+plan,both_roll|1.0,13.7,,24.8,0.5
+plan,old_one|1.0,13.6,,24.6,0.5
+plan,both_one|1.0,13.7,,24.6,0.6
+plan,six|2.0,18.0,,34.4,0.0
+plan,old_roll|2.0,17.9,,34.6,-0.2
+plan,both_roll|2.0,18.8,,34.0,1.0
+plan,old_one|2.0,18.5,,34.3,0.5
+plan,both_one|2.0,18.8,,34.2,0.9
+not listed one by one,"84 single fact books of the 42-fact machine, both signs",,,,daily returns in data/n1_facts.parquet
+not listed one by one,"102 further versions of the Gate resize (8 scores x 3 strengths x 6 books, 42 listed)",,,,

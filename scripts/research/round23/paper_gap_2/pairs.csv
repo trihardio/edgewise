@@ -1,0 +1,17 @@
+new,old,since,corr,more_a_year,swings,t,years_if_half_is_true
+crypto-flow-book-v2-ban,crypto-flow-book-v2,2022-01-01,1.0,0.65,1.04,1.38,89.15
+crypto-big-money-lean-ban,crypto-big-money-lean,2024-07-01,0.97,4.52,6.06,1.17,61.9
+crypto-winner-picker-ban,crypto-winner-picker,2024-01-01,0.89,3.66,7.29,0.86,136.62
+crypto-lean-all-exchanges,crypto-big-money-lean,2024-07-01,0.81,6.75,9.93,1.07,74.23
+crypto-lean-okx,crypto-big-money-lean,2025-01-01,0.62,6.24,17.67,0.5,275.24
+crypto-venue-fade-all,crypto-venue-fade,2022-01-06,0.54,9.4,10.07,2.07,39.39
+crypto-crash-net-all,crypto-crash-net,2022-01-01,0.55,1.51,7.03,0.47,749.1
+idx-vote-early,idx-vote-book,2022-01-03,0.84,8.68,7.65,2.53,26.67
+idx-nine-do-not-hold,idx-nine-books,2022-01-03,0.84,12.05,7.6,3.53,13.66
+us-filing-drift-fast-hedged,us-filing-drift-fast,2022-01-01,0.8,4.94,7.52,1.47,79.49
+us-filing-drift-fresh-hedged,us-filing-drift-fast-hedged,2022-01-01,0.83,2.09,5.87,0.79,271.01
+us-filing-drift-fast,us-filing-drift,2022-01-01,0.86,9.14,7.7,2.65,24.33
+tw-sales-publication,tw-sales-main,2022-01-03,0.8,4.86,13.88,0.78,279.68
+crypto-weekend-snapback-late,crypto-weekend-snapback,2026-07-04,0.28,13.27,11.05,0.82,23.81
+crypto-flow-machine,crypto-flow-book-v2,2022-01-01,0.9,-4.73,6.83,-1.54,inf
+us-snapback-shield,us-discount-snapback,2022-01-03,0.78,-0.38,6.71,-0.13,inf

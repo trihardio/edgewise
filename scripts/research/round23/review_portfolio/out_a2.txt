@@ -1,0 +1,19 @@
+ROUND 23, all builders and checkers (09:15): the scratch folder is shared. Keep your files in your own subfolder, stop only your own process ids, never pkill by file name. A run of live.py there around 09:11 may have been stopped or its files replaced: run it again if you used it.
+heavy: 2 jobs are running, waiting for a turn
+      r22_flow1  r22_flowc  r19_rolling  r19_fixed  r23_old_1pct  r23_old_015  r23_net
+2021       76.9        0.0          0.0        0.0           0.0          0.0      0.0
+2022       14.0        8.6          8.6       19.1          16.8         18.2     17.6
+2023        7.5       26.6         26.6       57.8          58.6         61.7     56.2
+2024       37.6       42.9         40.3       44.5          39.8         44.8     44.9
+2025       37.3       63.0         62.3       61.1          57.4         65.4     58.9
+2026       18.6       38.7         36.1       34.9          33.2         37.4     31.2
+              r22_flow1  r22_flowc  r19_rolling  r19_fixed  r23_old_1pct  r23_old_015  r23_net
+r22_flow1          1.00       0.77         0.77       0.74          0.61         0.61     0.59
+r22_flowc          0.77       1.00         1.00       0.92          0.74         0.74     0.74
+r19_rolling        0.77       1.00         1.00       0.92          0.74         0.74     0.73
+r19_fixed          0.74       0.92         0.92       1.00          0.80         0.80     0.79
+r23_old_1pct       0.61       0.74         0.74       0.80          1.00         1.00     0.99
+r23_old_015        0.61       0.74         0.74       0.80          1.00         1.00     0.99
+r23_net            0.59       0.74         0.73       0.79          0.99         0.99     1.00
+a year since 2022 {'r22_flow1': 22.8, 'r22_flowc': 35.4, 'r19_rolling': 34.3, 'r19_fixed': 43.5, 'r23_old_1pct': 41.1, 'r23_old_015': 45.3, 'r23_net': 41.7} days 1795
+a year since July 2024 {'r22_flow1': 37.9, 'r22_flowc': 56.1, 'r19_rolling': 54.0, 'r19_fixed': 55.6, 'r23_old_1pct': 51.6, 'r23_old_015': 58.4, 'r23_net': 52.8}

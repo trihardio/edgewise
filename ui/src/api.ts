@@ -46,6 +46,9 @@ export interface Quote {
 /** A small US company on the dated do-not-hold list (src/lemma/data/do_not_hold.py). `fell` of 100 companies with this many reasons
  *  fell in the next half year, the middle one by `middle_pct`; without that count, `worse` of 100 trailed the small-company fund. */
 export interface DoNotHold { as_of: string; known: string; reasons: string[]; fell: number | null; middle_pct: number | null; worse: number | null }
+/** A Jakarta stock whose latest quarter is a loss or dear (src/lemma/data/weak_quarter.py). `known`: the day the report went up; `yield_pct`:
+ *  quarter profit times four, in percent of the market value that day; `as_of`: the last session it was worked out on. */
+export interface WeakQuarter { as_of: string; known: string; report: string; yield_pct: number }
 /** Prices it closed above about 99 times in 100 (src/lemma/brief/floors.py). `broke`: spans whose promise failed in the test, so no floor
  *  is given; `why`: why there is none at all. `when_wrong` is the average result, in percent, of the times it closed lower. */
 export interface PriceFloor {
@@ -53,7 +56,7 @@ export interface PriceFloor {
   broke: { label: string; held: number }[]; tested_on: string | null; made: string; why: string | null
 }
 export interface SymbolDetailsData {
-  avoid?: DoNotHold | null; floor?: PriceFloor | null // US stocks only
+  avoid?: DoNotHold | WeakQuarter | null; floor?: PriceFloor | null // floor: US stocks only
   symbol: string; kind: 'stock' | 'crypto' | 'macro'; ticker: string; name: string | null; exchange: string | null; type_label: string
   sector: string | null; industry: string | null; currency: string | null; logo: string | null; etf?: boolean; base?: string
   stats: Record<string, number | null>
@@ -94,6 +97,17 @@ export interface CodedStrategy {
   halt_pct: number | null; closed: number | null; n_positions: number; n_orders: number
   positions: { symbol: string | null; side: Side; weight: number | null }[]
   green: GreenDays
+  plan: PlanCheck | null // null: no rules written for it
+  split: { on_exchanges: number; in_bills: number; bill_rate_pct: number; top_up: number; interest: number } | null // Coin Desk only
+}
+/** Where an account stands against its pass and drop rules (src/lemma/forwardtest/paper_rules.py). It only reports. `result_pct` is the account's
+ *  result less `beta` x its market, and less Treasury bills when `less_bills`; `enough`: [so far, needed]. */
+export interface PlanCheck {
+  state: 'early' | 'waiting' | 'on_plan' | 'below' | 'ended'; why: 'fall' | 'check' | null; result_pct: number | null; line_pct: number | null
+  enough: { days: [number, number]; trades?: [number, number]; weekends?: [number, number] }
+  checks: { day: string; ends_pct: number; keeps_pct: number; result_pct: number | null; verdict: 'ended' | 'kept' | 'open' | 'early' | null }[]
+  planned_pct: number; fall_pct: number; market: 'SPY' | '^JKSE' | '^TWII' | 'BTC-USD' | null; beta: number | null; less_bills: boolean
+  note: string | null; luck_passes_pct: number; years_alone: number
 }
 /** [green, all] days, weeks and months on which the account moved, and the share to plan on in percent. `early`: under `need` days. */
 export interface GreenDays {
@@ -698,6 +712,7 @@ export interface StockRank { grade: Grade | null; day: string; why: string[]; pl
 export interface CoinRank { grade: Grade; place: number; of: number; wins: number; beats: number; why: string[]; against: string[] }
 export interface PickOrder { day: string | null; of: number; error: string | null; note: string }
 export interface ScanRow {
+  avoid?: WeakQuarter | null // IDX: the warning as it stands now
   stock_rank?: StockRank | null; coin_rank?: CoinRank | null // IDX swing and crypto scans from 2026-12-25
   size_test?: SizeTest | null
   symbol: string; name: string; side: 'long' | 'short'; strategy: string; spec: string; strategy_grade: Grade | null
@@ -848,6 +863,7 @@ export interface MoverRow {
 export interface Movers { as_of: string; venue: VenueScope; rows: MoverRow[]; rules: string }
 /** The scan popup's Today view (src/lemma/screener/today.py): today's scans and every setup they matched. */
 export interface TodayRow {
+  avoid?: WeakQuarter | null // IDX: the warning as it stands now
   stock_rank?: StockRank | null; coin_rank?: CoinRank | null
   size_test?: SizeTest | null
   symbol: string
@@ -945,7 +961,7 @@ export interface ScreenTable {
 export interface IdxLimits { ref: number; ara: number; arb: number; tick: number; valid_until: string; stale: boolean; provisional?: boolean } // provisional: the rule set is not yet confirmed by BEI (the 2027 symmetric bands)
 export interface Level { price: number; label: string; dist_pct: number }
 export interface Snapshot {
-  avoid: DoNotHold | null
+  avoid: DoNotHold | WeakQuarter | null
   symbol: string; market: Market; t: number
   last: number; prev_close: number; change: number; change_pct: number | null
   stats: {
@@ -980,6 +996,7 @@ export interface BriefStrategyRow extends BriefPickStrategy {
   today?: { scanned: number; fired: number; rule: string | null; pass: number | null }
 }
 export interface BriefPick {
+  avoid?: WeakQuarter | null // IDX: the warning as it stands now
   symbol: string; ticker: string; name: string; kind: BriefKind; plan: BriefPlan; hold: string
   lots: number | null; position_value: number | null; loss_at_stop: number | null
   risk_ok: boolean; risk_checks: { label: string; pass: boolean }[]
@@ -1150,6 +1167,7 @@ export type HorizonGroup = 'idx' | 'crypto' | 'world'
 export interface HorizonsAnswer { group: HorizonGroup; made_at: string | number; items: Horizons[] }
 
 export interface StockAnalysis {
+  avoid?: WeakQuarter | null // IDX: the warning as it stands now
   horizons?: Horizons | null // absent on analyses saved before 2026-12-24
   symbol: string; ticker: string; name: string; as_of: string; built_at: string; stale: boolean; errors: string[]; sources: string[]
   /** the concept library read on the last closed bar (absent on analyses saved before 2026-12-05) */
@@ -1195,7 +1213,7 @@ export type PackTone = 'good' | 'bad' | 'warn' | 'neutral'
 export interface PackLevel { key: string; label: string; price: number; low?: number | null; pct: number; kind: 'entry' | 'stop' | 'target' | 'level' }
 export interface PackFlowSession { date: string; value: number; net: number; large_net: number; tiers: Record<'large' | 'medium' | 'small', { in: number; out: number }> }
 export interface ResearchPack {
-  avoid?: DoNotHold | null // absent on packs saved before 2026-12-25
+  avoid?: DoNotHold | WeakQuarter | null // absent on packs saved before 2026-12-25
   symbol: string; name: string; market: Market; currency: string; as_of: string; built_at: string
   price: { close: number; prev_close: number; change_pct: number; volume: number; avg_volume_20: number; rvol: number | null
     lot_size: number; value: number; ma20: number; ma50: number; vs_ma20_pct: number; vs_ma50_pct: number }

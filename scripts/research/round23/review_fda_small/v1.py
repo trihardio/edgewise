@@ -1,0 +1,9 @@
+"""How much hangs on the choices the lab made after seeing the sample (part A) and on part B's seen years."""
+from sim import *
+K = pd.read_parquet(U / "k8.parquet", columns=["j", "am", "et", "items"]); K = K[DRUG[K.j.values] & ~K.am]; K["k"] = clock(K.et); K = K[(K.k > 25) & (K.k < T)]; K["items"] = K["items"].fillna(""); K = K[K.et.values >= days[K.k.values - 1].astype("datetime64[m]") + np.timedelta64(960, "m")]
+g = facts(K.groupby(["j", "k"]).agg(et=("et", "max"), items=("items", ",".join)).reset_index()); g = g[(g.gap <= -.1) & (g.op >= 1) & (g.p0 >= 1) & (g.dv >= 3e5) & ~(g.fee > .5)].copy(); g["size"] = .0125 * sum((g.gap <= -x).astype(int) for x in (.1, .15, .2, .3)); I = g["items"]; band = g.mc.between(2e7, 2e9); H = lambda *c: I.str.contains("|".join(x.replace(".", r"\.") for x in c)); news = H("8.01", "7.01")
+def two(nm, e): a = show(nm, run(e)); b = stat(*[run(e, mult=2, feemult=2)[i] for i in (0, 2)]); print(f"      2x {b['cagr']:.1f}%")
+two("claim A", g[band & news & ~H("2.02", "1.01", "3.02")]); two("any 8-K", g[band]); two("8.01/7.01, sales and deals in", g[band & news & ~H("2.02")]); two("earnings only 2.02", g[band & H("2.02")]); two("no 8.01/7.01, no 2.02", g[band & ~news & ~H("2.02")]); two("claim, cap to 5bn", g[g.mc.between(2e7, 5e9) & news & ~H("2.02", "1.01", "3.02")])
+e = g[band & news & ~H("2.02", "1.01", "3.02")].copy(); e["size"] = .05; two("claim A flat 5%", e)
+b = pd.read_parquet(ME / "data/tr_w.parquet"); b = b[b.part == "B"]; c = np.searchsorted(days, np.datetime64("2019-11-01")); mo = days[b.k].astype("datetime64[M]").astype(int)
+for nm, m in (("B before Nov 2019", b.k < c), ("B since", b.k >= c)): x = b.ret[m]; mu = x.mean(); s = pd.Series((x - mu).values).groupby(mo[m]).sum(); print(nm, len(x), f"{100*mu:.1f}% t {mu/(np.sqrt((s**2).sum())/len(x)):.1f}")

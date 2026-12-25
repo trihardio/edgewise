@@ -1,0 +1,17 @@
+idea,market,versions,result,verdict
+"Refusals (complete response letters), exact wording",US drug $20m-2bn,8,"+3.5% over XBI in 21 sessions (t 1.4, 156 cases); after an opening 10%+ lower +9% in 10 (t 1.8, 36 cases)",dead as a short
+"Failed trials by wording (4 phrase sets, 5 gap groups, 7 holding times)",US drug $20m-2bn,45,"-5.2% in the first 5 sessions; new wordings alone -3.7% in 5 (t -3.0), -3.5% in 21 (t -1.6)",kept inside bad-news short only when the opening is 10%+ lower
+"Trial stopped, clinical hold, futility",US drug $20m-2bn,12,"-1.6% (t -0.8), -4.7% (t -2.2), -4.4% (t -2.1) in 21",weak
+"One-day fall of 20-50% bought or sold from the next opening",US drug $20m-2bn,9,"-3.4% in 21 (t -2.8) after 30-50% falls",weak
+"Openings 13%+ lower or higher, with and without an 8-K",US drug $20m-2bn,12,"lower with 8-K -3 to -8% in 5; lower without +3.3% on day 1 (partly bad opening prints)",led to the bad-news short
+"BAD-NEWS SHORT, 60 versions (4 gaps, 5 holds, 3 fee caps)",US drug $20m-2bn,60,"0 to 11% a year, Sharpe to 0.95",survivor (part A)
+"The same: 12 opening and 12 first-close versions, hedges, fees, stop",US drug $20m-2bn,34,"opening 5.4% a year, first close 1.7%; a 50% stop costs 1 point",survivor (part A)
+"The same outside drugs",US other industries,8,"-2.4% in 21 (t -0.8, 204 cases) after an opening 20%+ lower",dead
+"The same over $2bn, foreign 6-K filers, $5-20m",US drug,9,"+2.5% / -3.4% (t -1.2) / -5.0% (t -1.1) in 21",dead over $2bn; the rest too thin
+"Ridge ranking of every bad morning, refitted each January",US drug $20m-2bn,5,"worst fifth -12.4% in 21 (t -7.6); book 7.5% a year against 9.2% for the plain rule since 2014",no gain
+"APPROVAL FADE",US drug $20m-2bn,14,"-9.1% in 21 seen half, -4.0% (t -2.4) unseen half; book 2.7% a year at 5% a name, Sharpe 0.97",survivor (part B)
+"Any approval wording",US drug $20m-2bn,12,"-2.9% in 21 (t -3.2); $20-300m book 1.4% a year, loses at 2x costs",lead
+"Shorting share sales: 424B5, 424B3, S-1",US drug $20m-2bn,16,"-17 to 2.5% a year",dead
+"Share-sale and bad-news flags on Filing Drift's purchases",US $50m-2bn,18,"424B5 in 63 sessions +5.3% v +4.0% unflagged",dead
+"Fading openings 15-80%+ higher",US drug $20m-2bn,12,"-6.8 to 1.3% a year; 80%+ without a filing +20.9% a trade on 48 cases, worst -247%",dead
+"Both events in one account, robustness",US drug $20m-2bn,18,"8.2% a year, Sharpe 1.12, fall 15%, 3.8% at 2x costs",WIN

@@ -1,4 +1,5 @@
 import time
+from types import SimpleNamespace
 
 import pandas as pd
 import pytest
@@ -57,6 +58,17 @@ def test_book_fetches_only_missing_candles(monkeypatch):
     b.build()
     b.build()
     assert asked[0] == crypto.BARS and asked[1] <= 3 and len(b.bars["AUSDT"]) == crypto.BARS
+
+
+@pytest.mark.parametrize(("clock", "asks"), [("00:05", 0), ("04:14", 0), ("04:16", 1), ("23:59", 1)])
+def test_open_interest_waits_while_the_coin_accounts_trade(monkeypatch, clock, asks):
+    """25 December 2026: 515 requests at 00:20 UTC left too few for Flow v2 and Flow Machine, which traded 20 minutes late."""
+    asked = []
+    api = SimpleNamespace(source="fake", perps=lambda: ["AUSDT"], candles=lambda sym, n: [], open_interest=lambda sym: asked.append(sym) or (1.0, 0.0),
+                          tickers=lambda: {"AUSDT": {"last": 1.0, "chg_1d": 0.0, "vol_1d": 1.0, "oi": None, "funding_h": 0.0}})
+    monkeypatch.setattr(crypto.time, "time", lambda: pd.Timestamp(f"2026-12-25 {clock}", tz="UTC").timestamp())
+    crypto.Book(api).build()
+    assert len(asked) == asks
 
 
 def test_stock_row():

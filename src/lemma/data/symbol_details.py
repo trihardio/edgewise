@@ -317,7 +317,9 @@ def build(symbol: str) -> dict[str, Any]:
         kind, body = "crypto", _crypto(symbol)
     elif prefix == "IDX" or prefix in {"US", "NASDAQ", "NYSE", "AMEX", "ARCA", "BATS"}:
         kind, body = "stock", _stock(symbol)
-        if prefix != "IDX" and not body["etf"]:
+        if prefix == "IDX":
+            body = {**body, "avoid": do_not_hold.lookup(symbol)}
+        elif not body["etf"]:
             body = {**body, "avoid": do_not_hold.lookup(symbol), "floor": _floor(symbol)}
     elif prefix in instruments.MARKET_OF_PREFIX:
         kind, body = "macro", _macro(symbol)

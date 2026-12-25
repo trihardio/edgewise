@@ -1,0 +1,8 @@
+memecoins 65 of 657
+best 5                         {'cagr': np.float64(16.41), 'sharpe': np.float64(4.37), 'dd': np.float64(5.67), 'nobest': np.float64(11.0), 'years': '21:+47.8 22:+1.7 23:+10.3 24:+21.2 25:+11.9 26:+10.2'} orders 5.9
+live                           {'cagr': np.float64(14.9), 'sharpe': np.float64(3.61), 'dd': np.float64(5.59), 'nobest': np.float64(9.3), 'years': '21:+47.6 22:+1.4 23:+9.4 24:+21.4 25:+5.5 26:+9.2'} orders 2.3
+  ranked with the cost: a year +1.31, weekly t 2.91, boot [0.4 2.4], without 2021 +1.54 (t 2.91) {2021: 0.2, 2022: 0.3, 2023: 0.8, 2024: -0.2, 2025: 5.9, 2026: 0.8}
+best 5, old ranking            {'cagr': np.float64(16.55), 'sharpe': np.float64(4.41), 'dd': np.float64(5.6), 'nobest': np.float64(11.1), 'years': '21:+47.9 22:+2.0 23:+10.3 24:+20.9 25:+12.0 26:+10.7'} orders 5.9
+live, old ranking              {'cagr': np.float64(14.78), 'sharpe': np.float64(2.93), 'dd': np.float64(5.65), 'nobest': np.float64(9.1), 'years': '21:+47.6 22:+1.4 23:+9.6 24:+21.4 25:+5.5 26:+8.4'} orders 2.4
+  old ranking: a year +1.50, weekly t 2.32, boot [0.5 2.6], without 2021 +1.75 (t 2.28) {2021: 0.2, 2022: 0.6, 2023: 0.7, 2024: -0.4, 2025: 6.0, 2026: 1.9}
+2027 [(14, 10, 20, 0.0, True), (14, 10, 20, 0.5, True), (7, 20, 20, 0.0, True), (7, 10, 20, 0.0, True), (14, 20, 20, 0.5, True)]

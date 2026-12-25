@@ -1,0 +1,5 @@
+import pandas as pd, sys; from pathlib import Path
+L = Path(__file__).parent; b = pd.read_parquet(L / "data/yh/QQQ_1d.parquet")
+for n in ("r_day_13500", "r_day_13500_x2", "r_both_25000", "r_both_25000_x2"):
+    x = pd.read_csv(L / f"data/{n}.csv", index_col=0, parse_dates=True).ret; e = (1 + x).cumprod(); y = (x.index[-1] - x.index[0]).days / 365.25; a = x[x != 0]; k = x.groupby(x.index.year).apply(lambda r: (1 + r).prod() - 1); nb = x[x.index.year != k.idxmax()]; w = lambda z: 100 * ((1 + x).resample(z).prod() > 1).mean()
+    print(n, "cagr %.1f sharpe %.2f dd %.1f" % (100 * (e.iloc[-1] ** (1 / y) - 1), x.mean() / x.std() * 252 ** .5, 100 * (e / e.cummax() - 1).min()), "traded", len(a), "of", len(x), "green %.0f%% w %.0f m %.0f" % (100 * (a > 0).mean(), w("W"), w("ME")), "worst %.2f %s" % (100 * x.min(), x.idxmin().date()), "without best year %.1f" % (100 * ((1 + nb).prod() ** (252 / len(nb)) - 1)), "without best 10 days %.1f" % (100 * ((1 + x.sort_values()[:-10]).prod() ** (1 / y) - 1)), "last 250 days %.1f" % (100 * ((1 + x[-250:]).prod() - 1)), "2027 mean bp %.2f sd %.2f" % (x.mean() * 1e4, x.std() * 1e4))

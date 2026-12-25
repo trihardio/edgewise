@@ -1,0 +1,8 @@
+"""Luck for the 11-goods mix: signals years late and dealt to wrong goods."""
+import io, contextlib
+with contextlib.redirect_stdout(io.StringIO()): from micro2 import *
+v = scale(q[SMALL].reindex(columns=q.columns).fillna(0), r, cost)["1995":]; real = sr(run(v, r, cost)["2005":]); rng = np.random.default_rng(3); k = v[SMALL]
+a = [sr(run(k.shift(int(rng.integers(250, 2500))).fillna(0).reindex(columns=q.columns).fillna(0), r, cost)["2005":]) for _ in range(200)]; b = [sr(run(pd.DataFrame(k.to_numpy()[:, rng.permutation(len(SMALL))], k.index, SMALL).reindex(columns=q.columns).fillna(0), r, cost)["2005":]) for _ in range(200)]
+r14 = sr(run(v, r, cost)["2014":]); hold = (1 / vol(r)[SMALL]).reindex(columns=q.columns).fillna(0); hold = scale(hold * .01, r, cost)
+print(f"real 2005 on {real:.2f}, 2014 on {r14:.2f} | late signals, 2005 on: mean {np.mean(a):.2f} 95% {np.percentile(a,95):.2f} as good {np.mean(np.array(a)>=real):.1%} | wrong goods, 2005 on: mean {np.mean(b):.2f} 95% {np.percentile(b,95):.2f} as good {np.mean(np.array(b)>=real):.1%} | hold all 11: {sr(run(hold, r, cost)['2005':]):.2f}")
+y = pd.read_parquet(H / "data/small_40k.parquet").ret; print("40k book by year:", yearly(y)); s = y["2010":]; print("green days/weeks/months 2010 on", [round(100 * float((x[x != 0] > 0).mean())) for x in (s, (1 + s).resample("W").prod() - 1, (1 + s).resample("ME").prod() - 1)], "worst day", round(100 * float(y.min()), 1)); b_ = y.groupby(y.index.year).sum().idxmax(); print("no best year", b_, round(sr(y[y.index.year != b_]), 2)); y.rename("ret").rename_axis("date").to_csv(H / "returns_mix_small_contracts.csv")

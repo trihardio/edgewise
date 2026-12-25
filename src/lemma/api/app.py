@@ -47,7 +47,7 @@ from lemma.brief import daily as brief_daily
 from lemma.core import agent_files, claude_cli, memo, run_log, usage, voice
 from lemma.core.jsonsafe import sanitize
 from lemma.core.registry import Registry
-from lemma.data import heatmap, movers, news, snapshot, symbol_details, symbols
+from lemma.data import do_not_hold, heatmap, movers, news, snapshot, symbol_details, symbols
 from lemma.data import liquidations as liq
 from lemma.data.binance_budget import Busy
 from lemma.data.instruments import MARKET_OF_PREFIX
@@ -1128,12 +1128,15 @@ def forward_bot_settings(body: ForwardBotIn, market: Literal["crypto", "idx"] = 
 
 @app.get("/api/paper-books")
 def paper_books_route() -> JSONResponse:
-    """The paper strategies that are code, not YAML (round 19 on): letter, tested figures, live account, and its green days,
-    weeks and months beside the planned share (forwardtest/green_days.py)."""
-    from lemma.forwardtest import green_days
+    """The paper strategies that are code, not YAML (round 19 on): letter, tested figures, live account, its green days, weeks and
+    months beside the planned share (forwardtest/green_days.py), and where it stands against its pass and drop rules (paper_rules.py)."""
+    from lemma.forwardtest import green_days, paper_rules
 
-    days = {s["rule"]: s["days"] for s in paper_books.statuses()}
-    return JSONResponse(sanitize({"books": [{**b, "green": green_days.view(b["rule"], days[b["rule"]])} for b in paper_books.listing()]}))
+    split = ("on_exchanges", "in_bills", "bill_rate_pct", "top_up", "interest")  # Coin Desk only
+    live = {s["rule"]: s for s in paper_books.statuses()}
+    return JSONResponse(sanitize({"books": [
+        {**b, "green": green_days.view(b["rule"], s["days"]), "plan": paper_rules.view(s), "split": {k: s[k] for k in split} if "in_bills" in s else None}
+        for b in paper_books.listing() for s in [live[b["rule"]]]]}))
 
 
 # ── routes: bots ─────────────────────────────────────────────
@@ -1356,6 +1359,15 @@ def screener_route(group: str = "crypto", venue: str = "all") -> JSONResponse:
     return JSONResponse(sanitize({**data, "group": group, "quick_filters": filters}))
 
 
+def _warned(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Jakarta setups or picks with `avoid`, the warning of data/weak_quarter.py as it stands now. It removes and reorders nothing."""
+    return [r | {"avoid": do_not_hold.lookup(r["symbol"])} if r["symbol"].startswith("IDX:") else r for r in rows]
+
+
+def _warned_job(job: dict[str, Any] | None) -> dict[str, Any] | None:
+    return job | {"result": job["result"] | {"rows": _warned(job["result"]["rows"])}} if job and job.get("result") else job
+
+
 class ScanIn(BaseModel):
     market: str = Field(pattern="^(idx|us|crypto)$")
     kind: str = Field(pattern="^(intraday|swing)$")
@@ -1377,7 +1389,7 @@ def screener_scan_get(job_id: str) -> JSONResponse:
     job = screener_scan.get(job_id)
     if job is None:
         raise HTTPException(404, "No such scan. Run it again.")
-    return JSONResponse(job)
+    return JSONResponse(_warned_job(job))
 
 
 @app.get("/api/screener/movers")
@@ -1398,7 +1410,7 @@ def screener_scan_latest(market: str = Query(..., pattern="^(idx|us|crypto)$"),
                          kind: str = Query(..., pattern="^(intraday|swing)$"),
                          venue: str = Query("all", pattern="^(all|binance|bybit)$")) -> JSONResponse:
     """The newest scan of this market and kind (null when there is none), so the popup opens on the last result."""
-    return JSONResponse(screener_scan.latest(market, kind, venue if market == "crypto" else None))
+    return JSONResponse(_warned_job(screener_scan.latest(market, kind, venue if market == "crypto" else None)))
 
 
 @app.get("/api/screener/today")
@@ -1408,8 +1420,8 @@ def screener_today(market: str = Query(..., pattern="^(idx|us|crypto)$"),
                    days_ago: int = Query(0, ge=0, le=screener_today_log.KEEP_DAYS - 1)) -> JSONResponse:
     """Today's scans of this market and kind and every setup they matched (the popup's Today view; resets at
     midnight in the display timezone). `days_ago=1`: yesterday's (the Yesterday view)."""
-    return JSONResponse(sanitize(screener_today_log.summary(market, kind, venue if market == "crypto" else None,
-                                                            days_ago=days_ago)))
+    out = screener_today_log.summary(market, kind, venue if market == "crypto" else None, days_ago=days_ago)
+    return JSONResponse(sanitize(out | {"rows": _warned(out["rows"])}))
 
 
 # ── routes: Setup Watch (the notification bell's setups, screener/watch.py) ──
@@ -1537,7 +1549,8 @@ def stock_analysis_route(symbol: str, refresh: bool = False) -> JSONResponse:
     except DataError as e:
         raise HTTPException(422, str(e)) from e
     try:
-        return JSONResponse(_analysis(_stock_hits, key, refresh, lambda: stock.write(symbol), lambda: stock.saved(symbol)))
+        out = _analysis(_stock_hits, key, refresh, lambda: stock.write(symbol), lambda: stock.saved(symbol))
+        return JSONResponse(out | {"avoid": do_not_hold.lookup(f"IDX:{key}")})
     except HTTPException:
         raise
     except DataError as e:
@@ -1679,6 +1692,8 @@ def brief_route(date: str | None = None, refresh: bool = False) -> JSONResponse:
     if b.get("breadth"):  # read from the breadth table, so briefs saved before this existed have it too
         b["breadth"]["history"] = _breadth_history(b["date"])
     b["dates"] = sorted((p.stem for p in brief_build.BRIEFS.glob("20*.json")), reverse=True)[:60]
+    if b.get("picks") and b["date"] == b["dates"][0]:  # the warning is today's: an older brief's picks go without it
+        b["picks"] = {kind: _warned(rows) for kind, rows in b["picks"].items()}
     return JSONResponse(b)
 
 

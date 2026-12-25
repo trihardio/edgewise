@@ -1,0 +1,542 @@
+step,version,measure,value
+worth of a smaller crash loss,1.0 1.0,added,0.0
+worth of a smaller crash loss,1.0 0.75,added,0.7
+worth of a smaller crash loss,1.0 0.5,added,1.4
+worth of a smaller crash loss,1.0 0.25,added,2.0
+worth of a smaller crash loss,1.0 0.0,added,2.5
+worth of a smaller crash loss,2.0 1.0,added,0.0
+worth of a smaller crash loss,2.0 0.75,added,2.7
+worth of a smaller crash loss,2.0 0.5,added,5.2
+worth of a smaller crash loss,2.0 0.25,added,7.4
+worth of a smaller crash loss,2.0 0.0,added,8.8
+worth of a smaller crash loss,2.25 1.0,added,0.0
+worth of a smaller crash loss,2.25 0.75,added,3.2
+worth of a smaller crash loss,2.25 0.5,added,6.6
+worth of a smaller crash loss,2.25 0.25,added,9.5
+worth of a smaller crash loss,2.25 0.0,added,11.3
+weight rule,base,add,-0.2
+weight rule,cap 0.005 both,add,-13.3
+weight rule,cap 0.005 long,add,-11.0
+weight rule,cap 0.005 cash,add,-20.3
+weight rule,cap 0.0075 both,add,-8.6
+weight rule,cap 0.0075 long,add,-8.1
+weight rule,cap 0.0075 cash,add,-15.7
+weight rule,cap 0.01 both,add,-5.6
+weight rule,cap 0.01 long,add,-4.2
+weight rule,cap 0.01 cash,add,-12.5
+weight rule,cap 0.015 both,add,-2.6
+weight rule,cap 0.015 long,add,-2.0
+weight rule,cap 0.015 cash,add,-6.8
+weight rule,cap 0.02 both,add,-1.3
+weight rule,cap 0.02 long,add,-1.1
+weight rule,cap 0.02 cash,add,-4.6
+weight rule,cap 0.03 both,add,-0.8
+weight rule,cap 0.03 long,add,-0.8
+weight rule,cap 0.03 cash,add,-2.6
+weight rule,vol^0.5 both,add,-6.9
+weight rule,vol^0.5 both longs,add,-2.3
+weight rule,young^0.5 both,add,-2.6
+weight rule,young^0.5 both longs,add,0.2
+weight rule,vol^0.5 lean,add,-6.0
+weight rule,vol^0.5 lean longs,add,-2.1
+weight rule,young^0.5 lean,add,-2.2
+weight rule,young^0.5 lean longs,add,0.0
+weight rule,vol^1.0 both,add,-11.6
+weight rule,vol^1.0 both longs,add,-5.7
+weight rule,young^1.0 both,add,-6.0
+weight rule,young^1.0 both longs,add,-2.2
+weight rule,vol^1.0 lean,add,-10.5
+weight rule,vol^1.0 lean longs,add,-5.2
+weight rule,young^1.0 lean,add,-5.4
+weight rule,young^1.0 lean longs,add,-2.5
+weight rule,no longs under 60 days,add,0.8
+weight rule,no longs under 120 days,add,-0.1
+weight rule,no longs under 240 days,add,-6.8
+weight rule,no longs under rank 80,add,0.2
+weight rule,neither side under rank 80,add,0.3
+weight rule,no longs under rank 120,add,0.4
+weight rule,neither side under rank 120,add,0.5
+weight rule,no longs under rank 160,add,0.4
+weight rule,neither side under rank 160,add,0.5
+weight rule,longs x0.9,add,0.3
+weight rule,longs x0.8,add,-0.7
+weight rule,longs x0.7,add,-1.8
+weight rule,all x0.8,add,-6.1
+weight rule,all x0.6,add,-13.4
+smaller in a pre-crash state,funding 3d 0.5,add,-6.0
+smaller in a pre-crash state,funding 3d 0.0,add,-11.5
+smaller in a pre-crash state,funding 14d 0.5,add,-3.6
+smaller in a pre-crash state,funding 14d 0.0,add,-10.3
+smaller in a pre-crash state,OI over volume 0.5,add,-10.1
+smaller in a pre-crash state,OI over volume 0.0,add,-19.3
+smaller in a pre-crash state,alt share of OI 0.5,add,-3.7
+smaller in a pre-crash state,alt share of OI 0.0,add,-5.5
+smaller in a pre-crash state,OI growth 14d 0.5,add,-3.5
+smaller in a pre-crash state,OI growth 14d 0.0,add,-8.4
+smaller in a pre-crash state,alt run 14d 0.5,add,-4.1
+smaller in a pre-crash state,alt run 14d 0.0,add,-8.2
+smaller in a pre-crash state,vol 14d 0.5,add,-1.1
+smaller in a pre-crash state,vol 14d 0.0,add,-2.4
+smaller in a pre-crash state,calm (low vol 60d) 0.5,add,-8.5
+smaller in a pre-crash state,calm (low vol 60d) 0.0,add,-16.9
+smaller in a pre-crash state,after a fall (1d) 0.5,add,-7.2
+smaller in a pre-crash state,after a fall (1d) 0.0,add,-14.8
+smaller in a pre-crash state,volume growth 0.5,add,-3.0
+smaller in a pre-crash state,volume growth 0.0,add,-5.7
+smaller in a pre-crash state,dispersion 0.5,add,-3.2
+smaller in a pre-crash state,dispersion 0.0,add,-8.0
+smaller in a pre-crash state,OI/volume and dispersion 0.5,add,-5.3
+smaller in a pre-crash state,OI/volume and dispersion 0.0,add,-10.2
+smaller in a pre-crash state,OI/volume or dispersion 0.5,add,-12.4
+smaller in a pre-crash state,OI/volume or dispersion 0.0,add,-21.6
+net and keep,1.0 1.0 1.0,added,0.0
+net and keep,1.0 1.0 0.6,added,0.9591792656587458
+net and keep,1.0 1.0 0.5,added,1.1121475054229935
+net and keep,1.0 1.0 0.4,added,1.2349344978165926
+net and keep,1.0 0.8 1.0,added,0.5958333333333311
+net and keep,1.0 0.8 0.6,added,1.900923787528867
+net and keep,1.0 0.8 0.5,added,2.143661971830985
+net and keep,1.0 0.8 0.4,added,2.2882352941176456
+net and keep,1.0 0.5 1.0,added,1.524175824175822
+net and keep,1.0 0.5 0.6,added,3.486259541984734
+net and keep,1.0 0.5 0.5,added,3.816883116883113
+net and keep,1.0 0.5 0.4,added,4.121052631578946
+net and keep,1.0 0.3 1.0,added,1.966816143497757
+net and keep,1.0 0.3 0.6,added,4.544086021505373
+net and keep,1.0 0.3 0.5,added,4.88732782369146
+net and keep,1.0 0.3 0.4,added,5.306741573033709
+net and keep,2.0 1.0 1.0,added,0.0
+net and keep,2.0 1.0 0.6,added,0.612500000000006
+net and keep,2.0 1.0 0.5,added,1.1675226586102776
+net and keep,2.0 1.0 0.4,added,3.549662162162166
+net and keep,2.0 0.8 1.0,added,2.0942307692307742
+net and keep,2.0 0.8 0.6,added,2.8317733990147755
+net and keep,2.0 0.8 0.5,added,2.9722772277227745
+net and keep,2.0 0.8 0.4,added,3.549662162162166
+net and keep,2.0 0.5 1.0,added,5.312888482632545
+net and keep,2.0 0.5 0.6,added,6.891634241245137
+net and keep,2.0 0.5 0.5,added,7.082093933463799
+net and keep,2.0 0.5 0.4,added,7.232907662082513
+net and keep,2.0 0.3 1.0,added,7.077906976744189
+net and keep,2.0 0.3 0.6,added,9.738008565310494
+net and keep,2.0 0.3 0.5,added,10.249999999999998
+net and keep,2.0 0.3 0.4,added,10.560503282275713
+net and keep,2.25 1.0 1.0,added,0.0
+net and keep,2.25 1.0 0.6,added,0.5441292875989454
+net and keep,2.25 1.0 0.5,added,2.5939393939393973
+net and keep,2.25 1.0 0.4,added,5.257907348242821
+net and keep,2.25 0.8 1.0,added,2.560058309037906
+net and keep,2.25 0.8 0.6,added,3.1750000000000007
+net and keep,2.25 0.8 0.5,added,3.288798219584571
+net and keep,2.25 0.8 0.4,added,5.257907348242821
+net and keep,2.25 0.5 1.0,added,6.505564924114676
+net and keep,2.25 0.5 0.6,added,8.011022927689599
+net and keep,2.25 0.5 0.5,added,8.249733570159862
+net and keep,2.25 0.5 0.4,added,8.40454545454546
+net and keep,2.25 0.3 1.0,added,9.034990958408684
+net and keep,2.25 0.3 0.6,added,11.382198443579775
+net and keep,2.25 0.3 0.5,added,11.856594488188982
+net and keep,2.25 0.3 0.4,added,12.062820512820515
+account rule,round 22 1.0,add,0.0
+account rule,netted 1.0,add,0.4
+account rule,keep 0.6 1.0,add,1.0
+account rule,keep 0.5 1.0,add,1.1
+account rule,keep 0.4 1.0,add,1.2
+account rule,3 exchanges 1.0,add,0.3
+account rule,4 exchanges 1.0,add,0.6
+account rule,"netted, half off 1.0",add,1.8
+account rule,"netted, half off, bills 1.0",add,2.5
+account rule,"the same, 3 exchanges 1.0",add,2.4
+account rule,"round 22, all shorts lost 1.0",add,0.0
+account rule,"half off, bills, all shorts lost 1.0",add,2.3
+account rule,"round 22, half the shorts lost 1.0",add,0.0
+account rule,"half off, bills, half the shorts lost 1.0",add,3.3
+account rule,"round 22, same minute 1.0",add,0.0
+account rule,"half off, bills, same minute 1.0",add,3.8
+account rule,"round 22, crash every 5 y 1.0",add,0.0
+account rule,"rules, crash every 5 y 1.0",add,2.3
+account rule,round 22 2.0,add,0.0
+account rule,netted 2.0,add,1.4
+account rule,keep 0.6 2.0,add,0.6
+account rule,keep 0.5 2.0,add,1.2
+account rule,keep 0.4 2.0,add,3.5
+account rule,3 exchanges 2.0,add,0.1
+account rule,4 exchanges 2.0,add,0.2
+account rule,"netted, half off 2.0",add,2.1
+account rule,"netted, half off, bills 2.0",add,2.8
+account rule,"the same, 3 exchanges 2.0",add,2.8
+account rule,"round 22, all shorts lost 2.0",add,0.0
+account rule,"half off, bills, all shorts lost 2.0",add,1.4
+account rule,"round 22, half the shorts lost 2.0",add,0.0
+account rule,"half off, bills, half the shorts lost 2.0",add,2.8
+account rule,"round 22, same minute 2.0",add,0.0
+account rule,"half off, bills, same minute 2.0",add,3.6
+account rule,"round 22, crash every 5 y 2.0",add,0.0
+account rule,"rules, crash every 5 y 2.0",add,3.0
+account rule,round 22 2.25,add,0.0
+account rule,netted 2.25,add,1.7
+account rule,keep 0.6 2.25,add,0.5
+account rule,keep 0.5 2.25,add,2.6
+account rule,keep 0.4 2.25,add,5.3
+account rule,3 exchanges 2.25,add,0.0
+account rule,4 exchanges 2.25,add,0.2
+account rule,"netted, half off 2.25",add,2.6
+account rule,"netted, half off, bills 2.25",add,3.3
+account rule,"the same, 3 exchanges 2.25",add,3.2
+account rule,"round 22, all shorts lost 2.25",add,0.0
+account rule,"half off, bills, all shorts lost 2.25",add,1.2
+account rule,"round 22, half the shorts lost 2.25",add,0.0
+account rule,"half off, bills, half the shorts lost 2.25",add,2.5
+account rule,"round 22, same minute 2.25",add,0.0
+account rule,"half off, bills, same minute 2.25",add,3.2
+account rule,"round 22, crash every 5 y 2.25",add,0.0
+account rule,"rules, crash every 5 y 2.25",add,3.4
+account rule,"rules, bigger 2.2",add,0.0
+account rule,"rules, bigger 2.4",add,0.0
+account rule,"rules, bigger 2.6",add,0.0
+account rule,"rules, bigger 2.8",add,0.0
+idle half at work,round 22 1.0,add,0.0
+idle half at work,"A netted, half in bills 1.0",add,2.5
+idle half at work,B idle half works x0.4 1.0,add,2.6
+idle half at work,B idle half works x0.8 1.0,add,2.7
+idle half at work,"round 22, shorts lost, longs kept 1.0",add,0.0
+idle half at work,"A, shorts lost, longs kept 1.0",add,3.6
+idle half at work,"B x0.8, shorts lost, longs kept 1.0",add,3.3
+idle half at work,round 22 2.0,add,0.0
+idle half at work,"A netted, half in bills 2.0",add,2.8
+idle half at work,B idle half works x0.4 2.0,add,3.1
+idle half at work,B idle half works x0.8 2.0,add,3.4
+idle half at work,"round 22, shorts lost, longs kept 2.0",add,0.0
+idle half at work,"A, shorts lost, longs kept 2.0",add,2.8
+idle half at work,"B x0.8, shorts lost, longs kept 2.0",add,3.2
+idle half at work,round 22 2.25,add,0.0
+idle half at work,"A netted, half in bills 2.25",add,3.3
+idle half at work,B idle half works x0.4 2.25,add,3.6
+idle half at work,B idle half works x0.8 2.25,add,3.9
+idle half at work,"round 22, shorts lost, longs kept 2.25",add,0.0
+idle half at work,"A, shorts lost, longs kept 2.25",add,2.5
+idle half at work,"B x0.8, shorts lost, longs kept 2.25",add,2.8
+size,0.1 2.0 1.0,add,0.0
+size,0.1 2.0 0.6,add,2.5
+size,0.1 2.0 0.5,add,2.8
+size,0.1 2.25 1.0,add,-0.0
+size,0.1 2.25 0.6,add,2.5
+size,0.1 2.25 0.5,add,3.0
+size,0.1 2.5 1.0,add,-0.1
+size,0.1 2.5 0.6,add,2.4
+size,0.1 2.5 0.5,add,4.2
+size,0.1 2.8 1.0,add,-0.2
+size,0.1 2.8 0.6,add,3.0
+size,0.1 2.8 0.5,add,5.3
+size,0.1 3.0 1.0,add,-0.3
+size,0.1 3.0 0.6,add,3.7
+size,0.1 3.0 0.5,add,6.2
+size,0.2 2.0 1.0,add,0.0
+size,0.2 2.0 0.6,add,2.8
+size,0.2 2.0 0.5,add,3.0
+size,0.2 2.25 1.0,add,-0.1
+size,0.2 2.25 0.6,add,2.6
+size,0.2 2.25 0.5,add,3.2
+size,0.2 2.5 1.0,add,-0.2
+size,0.2 2.5 0.6,add,2.4
+size,0.2 2.5 0.5,add,4.4
+size,0.2 2.8 1.0,add,-0.5
+size,0.2 2.8 0.6,add,3.0
+size,0.2 2.8 0.5,add,5.9
+size,0.2 3.0 1.0,add,-0.7
+size,0.2 3.0 0.6,add,3.8
+size,0.2 3.0 0.5,add,6.8
+top-ups,1.0 1.0 1 2022,liquidated,0
+top-ups,1.0 1.0 1 2024,liquidated,0
+top-ups,1.0 1.0 3 2022,liquidated,0
+top-ups,1.0 1.0 3 2024,liquidated,0
+top-ups,1.0 1.0 5 2022,liquidated,0
+top-ups,1.0 1.0 5 2024,liquidated,0
+top-ups,1.0 0.6 1 2022,liquidated,0
+top-ups,1.0 0.6 1 2024,liquidated,0
+top-ups,1.0 0.6 3 2022,liquidated,0
+top-ups,1.0 0.6 3 2024,liquidated,0
+top-ups,1.0 0.6 5 2022,liquidated,0
+top-ups,1.0 0.6 5 2024,liquidated,0
+top-ups,1.0 0.5 1 2022,liquidated,0
+top-ups,1.0 0.5 1 2024,liquidated,0
+top-ups,1.0 0.5 3 2022,liquidated,0
+top-ups,1.0 0.5 3 2024,liquidated,0
+top-ups,1.0 0.5 5 2022,liquidated,0
+top-ups,1.0 0.5 5 2024,liquidated,0
+top-ups,1.0 0.4 1 2022,liquidated,0
+top-ups,1.0 0.4 1 2024,liquidated,0
+top-ups,1.0 0.4 3 2022,liquidated,0
+top-ups,1.0 0.4 3 2024,liquidated,0
+top-ups,1.0 0.4 5 2022,liquidated,0
+top-ups,1.0 0.4 5 2024,liquidated,0
+top-ups,1.0 0.35 1 2022,liquidated,0
+top-ups,1.0 0.35 1 2024,liquidated,0
+top-ups,1.0 0.35 3 2022,liquidated,0
+top-ups,1.0 0.35 3 2024,liquidated,0
+top-ups,1.0 0.35 5 2022,liquidated,0
+top-ups,1.0 0.35 5 2024,liquidated,0
+top-ups,1.0 0.3 1 2022,liquidated,0
+top-ups,1.0 0.3 1 2024,liquidated,0
+top-ups,1.0 0.3 3 2022,liquidated,0
+top-ups,1.0 0.3 3 2024,liquidated,0
+top-ups,1.0 0.3 5 2022,liquidated,0
+top-ups,1.0 0.3 5 2024,liquidated,0
+top-ups,1.0 0.25 1 2022,liquidated,0
+top-ups,1.0 0.25 1 2024,liquidated,0
+top-ups,1.0 0.25 3 2022,liquidated,0
+top-ups,1.0 0.25 3 2024,liquidated,0
+top-ups,1.0 0.25 5 2022,liquidated,0
+top-ups,1.0 0.25 5 2024,liquidated,0
+top-ups,2.0 1.0 1 2022,liquidated,0
+top-ups,2.0 1.0 1 2024,liquidated,0
+top-ups,2.0 1.0 3 2022,liquidated,0
+top-ups,2.0 1.0 3 2024,liquidated,0
+top-ups,2.0 1.0 5 2022,liquidated,0
+top-ups,2.0 1.0 5 2024,liquidated,0
+top-ups,2.0 0.6 1 2022,liquidated,0
+top-ups,2.0 0.6 1 2024,liquidated,0
+top-ups,2.0 0.6 3 2022,liquidated,0
+top-ups,2.0 0.6 3 2024,liquidated,0
+top-ups,2.0 0.6 5 2022,liquidated,0
+top-ups,2.0 0.6 5 2024,liquidated,0
+top-ups,2.0 0.5 1 2022,liquidated,0
+top-ups,2.0 0.5 1 2024,liquidated,0
+top-ups,2.0 0.5 3 2022,liquidated,0
+top-ups,2.0 0.5 3 2024,liquidated,0
+top-ups,2.0 0.5 5 2022,liquidated,0
+top-ups,2.0 0.5 5 2024,liquidated,0
+top-ups,2.0 0.4 1 2022,liquidated,0
+top-ups,2.0 0.4 1 2024,liquidated,0
+top-ups,2.0 0.4 3 2022,liquidated,0
+top-ups,2.0 0.4 3 2024,liquidated,0
+top-ups,2.0 0.4 5 2022,liquidated,0
+top-ups,2.0 0.4 5 2024,liquidated,0
+top-ups,2.0 0.35 1 2022,liquidated,0
+top-ups,2.0 0.35 1 2024,liquidated,0
+top-ups,2.0 0.35 3 2022,liquidated,0
+top-ups,2.0 0.35 3 2024,liquidated,0
+top-ups,2.0 0.35 5 2022,liquidated,0
+top-ups,2.0 0.35 5 2024,liquidated,0
+top-ups,2.0 0.3 1 2022,liquidated,1
+top-ups,2.0 0.3 1 2024,liquidated,0
+top-ups,2.0 0.3 3 2022,liquidated,3
+top-ups,2.0 0.3 3 2024,liquidated,0
+top-ups,2.0 0.3 5 2022,liquidated,5
+top-ups,2.0 0.3 5 2024,liquidated,0
+top-ups,2.0 0.25 1 2022,liquidated,2
+top-ups,2.0 0.25 1 2024,liquidated,1
+top-ups,2.0 0.25 3 2022,liquidated,6
+top-ups,2.0 0.25 3 2024,liquidated,3
+top-ups,2.0 0.25 5 2022,liquidated,10
+top-ups,2.0 0.25 5 2024,liquidated,5
+top-ups,2.25 1.0 1 2022,liquidated,0
+top-ups,2.25 1.0 1 2024,liquidated,0
+top-ups,2.25 1.0 3 2022,liquidated,0
+top-ups,2.25 1.0 3 2024,liquidated,0
+top-ups,2.25 1.0 5 2022,liquidated,0
+top-ups,2.25 1.0 5 2024,liquidated,0
+top-ups,2.25 0.6 1 2022,liquidated,0
+top-ups,2.25 0.6 1 2024,liquidated,0
+top-ups,2.25 0.6 3 2022,liquidated,0
+top-ups,2.25 0.6 3 2024,liquidated,0
+top-ups,2.25 0.6 5 2022,liquidated,0
+top-ups,2.25 0.6 5 2024,liquidated,0
+top-ups,2.25 0.5 1 2022,liquidated,0
+top-ups,2.25 0.5 1 2024,liquidated,0
+top-ups,2.25 0.5 3 2022,liquidated,0
+top-ups,2.25 0.5 3 2024,liquidated,0
+top-ups,2.25 0.5 5 2022,liquidated,0
+top-ups,2.25 0.5 5 2024,liquidated,0
+top-ups,2.25 0.4 1 2022,liquidated,0
+top-ups,2.25 0.4 1 2024,liquidated,0
+top-ups,2.25 0.4 3 2022,liquidated,0
+top-ups,2.25 0.4 3 2024,liquidated,0
+top-ups,2.25 0.4 5 2022,liquidated,0
+top-ups,2.25 0.4 5 2024,liquidated,0
+top-ups,2.25 0.35 1 2022,liquidated,0
+top-ups,2.25 0.35 1 2024,liquidated,0
+top-ups,2.25 0.35 3 2022,liquidated,0
+top-ups,2.25 0.35 3 2024,liquidated,0
+top-ups,2.25 0.35 5 2022,liquidated,0
+top-ups,2.25 0.35 5 2024,liquidated,0
+top-ups,2.25 0.3 1 2022,liquidated,0
+top-ups,2.25 0.3 1 2024,liquidated,1
+top-ups,2.25 0.3 3 2022,liquidated,0
+top-ups,2.25 0.3 3 2024,liquidated,3
+top-ups,2.25 0.3 5 2022,liquidated,0
+top-ups,2.25 0.3 5 2024,liquidated,5
+top-ups,2.25 0.25 1 2022,liquidated,3
+top-ups,2.25 0.25 1 2024,liquidated,3
+top-ups,2.25 0.25 3 2022,liquidated,9
+top-ups,2.25 0.25 3 2024,liquidated,9
+top-ups,2.25 0.25 5 2022,liquidated,15
+top-ups,2.25 0.25 5 2024,liquidated,15
+top-ups,2.5 1.0 1 2022,liquidated,0
+top-ups,2.5 1.0 1 2024,liquidated,0
+top-ups,2.5 1.0 3 2022,liquidated,0
+top-ups,2.5 1.0 3 2024,liquidated,0
+top-ups,2.5 1.0 5 2022,liquidated,0
+top-ups,2.5 1.0 5 2024,liquidated,0
+top-ups,2.5 0.6 1 2022,liquidated,0
+top-ups,2.5 0.6 1 2024,liquidated,0
+top-ups,2.5 0.6 3 2022,liquidated,0
+top-ups,2.5 0.6 3 2024,liquidated,0
+top-ups,2.5 0.6 5 2022,liquidated,0
+top-ups,2.5 0.6 5 2024,liquidated,0
+top-ups,2.5 0.5 1 2022,liquidated,0
+top-ups,2.5 0.5 1 2024,liquidated,0
+top-ups,2.5 0.5 3 2022,liquidated,0
+top-ups,2.5 0.5 3 2024,liquidated,0
+top-ups,2.5 0.5 5 2022,liquidated,0
+top-ups,2.5 0.5 5 2024,liquidated,0
+top-ups,2.5 0.4 1 2022,liquidated,0
+top-ups,2.5 0.4 1 2024,liquidated,0
+top-ups,2.5 0.4 3 2022,liquidated,0
+top-ups,2.5 0.4 3 2024,liquidated,0
+top-ups,2.5 0.4 5 2022,liquidated,0
+top-ups,2.5 0.4 5 2024,liquidated,0
+top-ups,2.5 0.35 1 2022,liquidated,0
+top-ups,2.5 0.35 1 2024,liquidated,1
+top-ups,2.5 0.35 3 2022,liquidated,0
+top-ups,2.5 0.35 3 2024,liquidated,3
+top-ups,2.5 0.35 5 2022,liquidated,0
+top-ups,2.5 0.35 5 2024,liquidated,5
+top-ups,2.5 0.3 1 2022,liquidated,1
+top-ups,2.5 0.3 1 2024,liquidated,2
+top-ups,2.5 0.3 3 2022,liquidated,3
+top-ups,2.5 0.3 3 2024,liquidated,6
+top-ups,2.5 0.3 5 2022,liquidated,5
+top-ups,2.5 0.3 5 2024,liquidated,10
+top-ups,2.5 0.25 1 2022,liquidated,3
+top-ups,2.5 0.25 1 2024,liquidated,3
+top-ups,2.5 0.25 3 2022,liquidated,9
+top-ups,2.5 0.25 3 2024,liquidated,9
+top-ups,2.5 0.25 5 2022,liquidated,15
+top-ups,2.5 0.25 5 2024,liquidated,15
+top-ups,3.0 1.0 1 2022,liquidated,0
+top-ups,3.0 1.0 1 2024,liquidated,0
+top-ups,3.0 1.0 3 2022,liquidated,0
+top-ups,3.0 1.0 3 2024,liquidated,0
+top-ups,3.0 1.0 5 2022,liquidated,0
+top-ups,3.0 1.0 5 2024,liquidated,0
+top-ups,3.0 0.6 1 2022,liquidated,0
+top-ups,3.0 0.6 1 2024,liquidated,0
+top-ups,3.0 0.6 3 2022,liquidated,0
+top-ups,3.0 0.6 3 2024,liquidated,0
+top-ups,3.0 0.6 5 2022,liquidated,0
+top-ups,3.0 0.6 5 2024,liquidated,0
+top-ups,3.0 0.5 1 2022,liquidated,0
+top-ups,3.0 0.5 1 2024,liquidated,0
+top-ups,3.0 0.5 3 2022,liquidated,0
+top-ups,3.0 0.5 3 2024,liquidated,0
+top-ups,3.0 0.5 5 2022,liquidated,0
+top-ups,3.0 0.5 5 2024,liquidated,0
+top-ups,3.0 0.4 1 2022,liquidated,1
+top-ups,3.0 0.4 1 2024,liquidated,1
+top-ups,3.0 0.4 3 2022,liquidated,3
+top-ups,3.0 0.4 3 2024,liquidated,3
+top-ups,3.0 0.4 5 2022,liquidated,5
+top-ups,3.0 0.4 5 2024,liquidated,5
+top-ups,3.0 0.35 1 2022,liquidated,1
+top-ups,3.0 0.35 1 2024,liquidated,3
+top-ups,3.0 0.35 3 2022,liquidated,3
+top-ups,3.0 0.35 3 2024,liquidated,9
+top-ups,3.0 0.35 5 2022,liquidated,5
+top-ups,3.0 0.35 5 2024,liquidated,15
+top-ups,3.0 0.3 1 2022,liquidated,3
+top-ups,3.0 0.3 1 2024,liquidated,3
+top-ups,3.0 0.3 3 2022,liquidated,12
+top-ups,3.0 0.3 3 2024,liquidated,12
+top-ups,3.0 0.3 5 2022,liquidated,15
+top-ups,3.0 0.3 5 2024,liquidated,15
+top-ups,3.0 0.25 1 2022,liquidated,8
+top-ups,3.0 0.25 1 2024,liquidated,5
+top-ups,3.0 0.25 3 2022,liquidated,18
+top-ups,3.0 0.25 3 2024,liquidated,12
+top-ups,3.0 0.25 5 2022,liquidated,40
+top-ups,3.0 0.25 5 2024,liquidated,25
+all shorts lost,1.0 1.0,worst_minute,4.6
+all shorts lost,1.0 0.7,worst_minute,4.6
+all shorts lost,1.0 0.6,worst_minute,4.6
+all shorts lost,1.0 0.5,worst_minute,4.6
+all shorts lost,1.0 0.4,worst_minute,4.6
+all shorts lost,1.0 0.3,worst_minute,4.6
+all shorts lost,2.0 1.0,worst_minute,9.3
+all shorts lost,2.0 0.7,worst_minute,9.3
+all shorts lost,2.0 0.6,worst_minute,9.3
+all shorts lost,2.0 0.5,worst_minute,9.3
+all shorts lost,2.0 0.4,worst_minute,10.9
+all shorts lost,2.0 0.3,worst_minute,29.1
+all shorts lost,2.25 1.0,worst_minute,10.4
+all shorts lost,2.25 0.7,worst_minute,10.4
+all shorts lost,2.25 0.6,worst_minute,10.4
+all shorts lost,2.25 0.5,worst_minute,10.4
+all shorts lost,2.25 0.4,worst_minute,19.0
+all shorts lost,2.25 0.3,worst_minute,29.9
+all shorts lost,2.5 1.0,worst_minute,11.6
+all shorts lost,2.5 0.7,worst_minute,11.6
+all shorts lost,2.5 0.6,worst_minute,11.6
+all shorts lost,2.5 0.5,worst_minute,13.6
+all shorts lost,2.5 0.4,worst_minute,32.7
+all shorts lost,2.5 0.3,worst_minute,30.0
+all shorts lost,3.0 1.0,worst_minute,13.9
+all shorts lost,3.0 0.7,worst_minute,13.9
+all shorts lost,3.0 0.6,worst_minute,16.3
+all shorts lost,3.0 0.5,worst_minute,35.5
+all shorts lost,3.0 0.4,worst_minute,39.8
+all shorts lost,3.0 0.3,worst_minute,30.0
+one trading hour,band 0.0 cost 1.0 now,yr,49.9
+one trading hour,band 0.0 cost 1.0 both4,yr,48.3
+one trading hour,band 0.0 cost 1.0 joint,yr,51.1
+one trading hour,band 0.0 cost 2.0 now,yr,35.0
+one trading hour,band 0.0 cost 2.0 both4,yr,33.6
+one trading hour,band 0.0 cost 2.0 joint,yr,38.5
+one trading hour,band 0.0005 cost 1.0 now,yr,53.7
+one trading hour,band 0.0005 cost 1.0 both4,yr,52.7
+one trading hour,band 0.0005 cost 1.0 joint,yr,53.7
+one trading hour,band 0.0005 cost 2.0 now,yr,41.7
+one trading hour,band 0.0005 cost 2.0 both4,yr,40.8
+one trading hour,band 0.0005 cost 2.0 joint,yr,43.0
+one trading hour,band 0.001 cost 1.0 now,yr,57.2
+one trading hour,band 0.001 cost 1.0 both4,yr,54.6
+one trading hour,band 0.001 cost 1.0 joint,yr,56.2
+one trading hour,band 0.001 cost 2.0 now,yr,46.6
+one trading hour,band 0.001 cost 2.0 both4,yr,45.0
+one trading hour,band 0.001 cost 2.0 joint,yr,46.6
+one trading hour,band 0.002 cost 1.0 now,yr,52.7
+one trading hour,band 0.002 cost 1.0 both4,yr,51.1
+one trading hour,band 0.002 cost 1.0 joint,yr,54.8
+one trading hour,band 0.002 cost 2.0 now,yr,45.0
+one trading hour,band 0.002 cost 2.0 both4,yr,43.4
+one trading hour,band 0.002 cost 2.0 joint,yr,47.1
+one trading hour,band 0.004 cost 1.0 now,yr,48.6
+one trading hour,band 0.004 cost 1.0 both4,yr,47.8
+one trading hour,band 0.004 cost 1.0 joint,yr,48.7
+one trading hour,band 0.004 cost 2.0 now,yr,43.2
+one trading hour,band 0.004 cost 2.0 both4,yr,42.8
+one trading hour,band 0.004 cost 2.0 joint,yr,43.0
+after losing the shorts,base_end,"mean end-of-day loss, 1x",-0.7
+after losing the shorts,base_worst,"mean end-of-day loss, 1x",0.51
+after losing the shorts,keep_end,"mean end-of-day loss, 1x",-1.52
+after losing the shorts,keep_end_bad,"mean end-of-day loss, 1x",0.34
+after losing the shorts,keep_worst,"mean end-of-day loss, 1x",4.3
+after losing the shorts,cut1_end,"mean end-of-day loss, 1x",-0.3
+after losing the shorts,cut1_bad,"mean end-of-day loss, 1x",0.94
+after losing the shorts,cut5_end,"mean end-of-day loss, 1x",-0.25
+after losing the shorts,cut5_bad,"mean end-of-day loss, 1x",2.29
+after losing the shorts,cut15_end,"mean end-of-day loss, 1x",-0.14
+after losing the shorts,cut15_bad,"mean end-of-day loss, 1x",3.04
+after losing the shorts,cut60_end,"mean end-of-day loss, 1x",-0.39
+after losing the shorts,cut60_bad,"mean end-of-day loss, 1x",1.81
+stops,none,"mean end-of-day loss, 1x",-0.7
+stops,longs 10%,"mean end-of-day loss, 1x",0.17
+stops,both 10%,"mean end-of-day loss, 1x",0.33
+stops,longs 20%,"mean end-of-day loss, 1x",0.36
+stops,both 20%,"mean end-of-day loss, 1x",0.38
+stops,longs 30%,"mean end-of-day loss, 1x",-0.22
+stops,both 30%,"mean end-of-day loss, 1x",-0.21
+stops,longs 50%,"mean end-of-day loss, 1x",-0.41
+stops,both 50%,"mean end-of-day loss, 1x",-0.43
+bitcoin puts,10% under,"a year, % of crypto money",-5.1
+bitcoin puts,15% under,"a year, % of crypto money",-1.1

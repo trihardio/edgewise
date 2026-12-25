@@ -51,6 +51,7 @@ BARS = 289  # 24 h of 5-minute candles plus the one forming
 STEP_MS = 300_000
 OI_EVERY = 300.0
 DAY = 86_400.0
+BOOKS_TRADE = (0, 4 * 3600)  # seconds after 00:00 UTC: for 15 minutes from here Binance's open-interest limit belongs to the coin accounts
 WORKERS = 20  # threads, not a rate: Bybit's rate is capped by bybit_wait
 BYBIT_RATE = 25.0  # requests a second per process: Bybit's candles refill at ~30 a second after a short burst
 # (measured 2026-11-29: at 50 a second, 176 of 514 coins got retCode 10006), well inside its documented 600 per 5 s
@@ -201,7 +202,7 @@ class Book:
         now_ms = time.time() * 1000
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
             list(pool.map(lambda s: self._update(s, now_ms), syms))
-            if mono - self.oi_at >= OI_EVERY:
+            if mono - self.oi_at >= OI_EVERY and not any(0 <= now_ms / 1000 % DAY - t < 900 for t in BOOKS_TRADE):
                 list(pool.map(self._oi, syms))
                 self.oi_at = mono
         venue = type(self.api).__name__.upper()  # the chart's symbol for a USDT perpetual: BINANCE:BTCUSDT.P

@@ -1,0 +1,89 @@
+heavy: 2 jobs are running, waiting for a turn
+== issiout, nine: base 48.7% Sh 2.85 DD 16.3
+  20 sell    against base   +0.8pt dSh +0.04 DD 16.3 t +2.2 | +1.4 +0.3 +0.3 +0.7 +0.4 +0.2
+  40 sell    against base   +0.9pt dSh +0.04 DD 16.4 t +2.2 | +1.4 +0.5 +0.3 +0.7 +0.5 +0.3
+  60 no buy  against base   +0.3pt dSh +0.01 DD 16.5 t +1.0 | +0.2 +0.1 +0.0 +0.5 +0.1 +0.1
+  60 sell    against base   +0.9pt dSh +0.04 DD 16.4 t +2.0 | +1.3 +0.5 +0.3 +0.5 +0.5 +0.3
+  120 sell   against base   +0.7pt dSh +0.03 DD 16.1 t +0.8 | -2.4 +0.7 +0.7 +0.5 +2.6 +0.6
+  late5      against base   +0.4pt dSh +0.02 DD 16.1 t +0.9 | +0.2 +0.2 +0.1 +0.5 +0.0 +0.4
+  60 sell2   against base2  +0.5pt dSh +0.04 DD 19.2 t +1.0 | +0.8 +0.5 +0.2 +0.6 -0.3 +0.2
+  live       against base   +5.0pt dSh +0.21 DD 14.7 t +2.5 | +0.0 +2.5 +0.0 +3.1 -0.7 +15.0
+  live+      against live   +1.2pt dSh +0.05 DD 14.3 t +2.1 | +1.3 -0.4 -0.0 +0.4 +1.6 +1.5
+  pooled twins 15: gain mean -0.2, best +2.4, Sharpe mean -0.01 best +0.11; books helped 5 of 9
+== issiout, without Leaders Five: base 43.5% Sh 2.72 DD 14.8
+  20 sell    against base   +0.8pt dSh +0.04 DD 14.8 t +2.2 | +1.5 +0.4 +0.3 +0.8 +0.5 -0.1
+  40 sell    against base   +1.0pt dSh +0.05 DD 14.8 t +2.5 | +1.5 +0.6 +0.3 +0.8 +0.6 +0.5
+  60 no buy  against base   +0.3pt dSh +0.02 DD 14.8 t +1.3 | +0.2 +0.1 +0.1 +0.6 +0.2 +0.3
+  60 sell    against base   +1.0pt dSh +0.05 DD 14.8 t +2.2 | +1.5 +0.6 +0.3 +0.6 +0.6 +0.5
+  120 sell   against base   +0.8pt dSh +0.04 DD 15.4 t +0.9 | -2.7 +0.8 +0.8 +0.6 +3.0 +0.8
+  late5      against base   +0.5pt dSh +0.02 DD 14.8 t +1.1 | +0.2 +0.2 +0.1 +0.6 +0.1 +0.6
+  60 sell2   against base2  +0.6pt dSh +0.04 DD 18.3 t +1.2 | +0.8 +0.6 +0.3 +0.7 -0.2 +0.4
+  live       against base   +3.5pt dSh +0.14 DD 14.8 t +2.3 | +0.0 +2.0 +1.5 +4.9 +0.4 +5.5
+  live+      against live   +0.8pt dSh +0.04 DD 14.8 t +1.7 | +1.5 -0.5 -0.0 +0.5 +1.2 +0.4
+  pooled twins 15: gain mean -0.4, best +1.0, Sharpe mean -0.03 best +0.05; books helped 5 of 8
+== badall, nine: base 48.7% Sh 2.85 DD 16.3
+  20 sell    against base   +3.8pt dSh +0.16 DD 16.1 t +1.8 | +11.8 +4.6 -2.9 -4.4 +2.2 +3.8
+  40 sell    against base   +4.7pt dSh +0.15 DD 16.1 t +2.1 | +12.5 +7.3 -1.7 -5.8 +4.4 +2.1
+  60 no buy  against base   +1.2pt dSh +0.06 DD 15.9 t +0.8 | -0.5 +3.2 -2.3 +1.5 +1.5 +1.2
+  60 sell    against base   +4.2pt dSh +0.14 DD 15.9 t +1.8 | +12.4 +7.7 -3.1 -5.0 +4.1 +0.9
+  120 sell   against base   +2.4pt dSh +0.09 DD 15.1 t +0.8 | +5.7 +8.7 -1.6 -1.7 +4.1 -5.3
+  late5      against base   +5.1pt dSh +0.20 DD 15.8 t +2.4 | +16.3 +5.4 -3.4 -3.1 +4.2 +0.8
+  60 sell2   against base2  +4.8pt dSh +0.19 DD 18.8 t +2.1 | +14.1 +9.0 -3.1 -5.1 +4.6 +0.8
+  live       against base   +5.0pt dSh +0.21 DD 14.7 t +2.5 | +0.0 +2.5 +0.0 +3.1 -0.7 +15.0
+  live+      against live   +1.7pt dSh +0.06 DD 15.4 t +0.7 | +12.4 +7.0 -4.9 -4.2 +1.9 -5.7
+  pooled twins 12: gain mean +2.6, best +8.5, Sharpe mean +0.09 best +0.31; books helped 6 of 9
+== badall, without Leaders Five: base 43.5% Sh 2.72 DD 14.8
+  20 sell    against base   +1.4pt dSh +0.06 DD 14.7 t +1.0 | +0.9 +5.6 -0.8 -3.2 +2.7 +0.8
+  40 sell    against base   +2.3pt dSh +0.06 DD 14.7 t +1.4 | +1.8 +8.0 +0.6 -4.6 +5.1 -1.2
+  60 no buy  against base   +1.7pt dSh +0.08 DD 14.6 t +1.6 | +0.4 +2.9 -0.2 +0.1 +2.6 +1.3
+  60 sell    against base   +1.9pt dSh +0.05 DD 14.7 t +1.1 | +1.6 +8.2 -1.0 -3.7 +5.3 -2.4
+  120 sell   against base   +1.9pt dSh +0.05 DD 15.0 t +0.8 | -0.9 +7.4 +0.5 -1.1 +7.0 -4.9
+  late5      against base   +3.2pt dSh +0.14 DD 14.6 t +2.0 | +4.5 +6.2 -1.3 -2.9 +5.6 +1.3
+  60 sell2   against base2  +2.2pt dSh +0.08 DD 15.7 t +1.3 | +2.9 +8.6 -1.0 -3.7 +5.8 -2.5
+  live       against base   +3.5pt dSh +0.14 DD 14.8 t +2.3 | +0.0 +2.0 +1.5 +4.9 +0.4 +5.5
+  live+      against live   -0.2pt dSh -0.02 DD 14.7 t -0.1 | +1.6 +7.0 -3.6 -4.1 +1.8 -3.5
+  pooled twins 12: gain mean +1.5, best +7.6, Sharpe mean +0.03 best +0.36; books helped 5 of 8
+== badsue, nine: base 48.7% Sh 2.85 DD 16.3
+  20 sell    against base   +3.9pt dSh +0.16 DD 15.9 t +2.6 | +6.2 +1.6 +3.2 +0.5 +3.6 +0.5
+  40 sell    against base   +4.7pt dSh +0.19 DD 17.6 t +2.7 | +7.0 +2.0 +5.6 +0.8 +2.7 +0.5
+  60 no buy  against base   +4.8pt dSh +0.19 DD 17.4 t +3.0 | +11.3 +2.0 +5.1 -0.1 +3.9 -2.8
+  60 sell    against base   +5.5pt dSh +0.21 DD 17.4 t +2.8 | +10.0 +1.1 +5.7 +1.2 +4.8 -1.0
+  120 sell   against base   +8.1pt dSh +0.31 DD 17.3 t +3.4 | +18.0 +3.8 +4.6 -0.5 +6.5 -0.6
+  late5      against base   +5.0pt dSh +0.18 DD 17.0 t +2.7 | +11.1 +2.4 +4.7 +1.5 +0.8 -0.8
+  60 sell2   against base2  +5.0pt dSh +0.24 DD 18.9 t +2.8 | +10.0 +2.1 +5.5 +1.0 +3.3 -0.7
+  live       against base   +5.0pt dSh +0.21 DD 14.7 t +2.5 | +0.0 +2.5 +0.0 +3.1 -0.7 +15.0
+  live+      against live   +5.4pt dSh +0.22 DD 14.8 t +2.9 | +10.0 +2.1 +3.3 +0.3 +3.6 +1.4
+  pooled twins 12: gain mean +2.4, best +9.5, Sharpe mean +0.11 best +0.40; books helped 7 of 9
+== badsue, without Leaders Five: base 43.5% Sh 2.72 DD 14.8
+  20 sell    against base   +1.1pt dSh +0.05 DD 14.6 t +0.8 | -5.3 +2.0 +3.4 -0.1 +4.2 +0.5
+  40 sell    against base   +2.0pt dSh +0.08 DD 15.3 t +1.1 | -4.2 +2.3 +6.2 +0.1 +3.2 +0.6
+  60 no buy  against base   +2.2pt dSh +0.09 DD 15.1 t +1.5 | -0.1 +2.3 +5.7 -0.1 +4.4 -3.1
+  60 sell    against base   +2.6pt dSh +0.10 DD 15.2 t +1.4 | -1.5 +1.3 +6.2 +0.6 +5.6 -1.2
+  120 sell   against base   +5.2pt dSh +0.22 DD 15.0 t +2.2 | +7.5 +3.3 +5.3 -1.4 +7.5 -0.6
+  late5      against base   +2.3pt dSh +0.09 DD 14.8 t +1.4 | -0.3 +2.7 +5.3 +1.5 +1.3 -0.9
+  60 sell2   against base2  +2.1pt dSh +0.12 DD 17.2 t +1.2 | -1.6 +1.6 +6.0 +0.4 +3.9 -0.8
+  live       against base   +3.5pt dSh +0.14 DD 14.8 t +2.3 | +0.0 +2.0 +1.5 +4.9 +0.4 +5.5
+  live+      against live   +2.0pt dSh +0.10 DD 14.8 t +1.1 | -1.5 +2.2 +3.6 -0.9 +3.3 +1.6
+  pooled twins 12: gain mean +0.8, best +4.8, Sharpe mean +0.04 best +0.20; books helped 6 of 8
+== badey, nine: base 48.7% Sh 2.85 DD 16.3
+  20 sell    against base   +3.2pt dSh +0.16 DD 15.1 t +1.9 | +7.7 +0.9 -0.3 -0.4 +0.1 +4.4
+  40 sell    against base   +5.9pt dSh +0.24 DD 15.1 t +3.2 | +8.9 +3.4 +0.9 +0.1 +6.5 +3.7
+  60 no buy  against base   +4.2pt dSh +0.18 DD 14.3 t +2.7 | +0.1 +2.5 +0.5 +2.1 +8.9 +2.6
+  60 sell    against base   +7.7pt dSh +0.31 DD 14.1 t +3.7 | +14.9 +3.4 -0.4 +0.5 +8.4 +3.5
+  120 sell   against base   +5.8pt dSh +0.19 DD 15.9 t +2.1 | +7.1 +5.3 +2.0 +2.2 +10.4 -3.6
+  late5      against base   +6.8pt dSh +0.28 DD 13.9 t +3.4 | +14.3 -0.3 +0.1 -0.5 +9.1 +4.1
+  60 sell2   against base2  +7.1pt dSh +0.32 DD 15.9 t +3.8 | +13.8 +4.6 -0.4 +0.4 +7.4 +4.1
+  live       against base   +5.0pt dSh +0.21 DD 14.7 t +2.5 | +0.0 +2.5 +0.0 +3.1 -0.7 +15.0
+  live+      against live   +6.2pt dSh +0.22 DD 15.1 t +3.0 | +14.9 +3.1 -1.4 -1.8 +10.5 -1.5
+  pooled twins 12: gain mean +1.5, best +6.5, Sharpe mean +0.05 best +0.30; books helped 9 of 9
+== badey, without Leaders Five: base 43.5% Sh 2.72 DD 14.8
+  20 sell    against base   +0.5pt dSh +0.04 DD 14.7 t +0.3 | -4.5 +1.4 +0.5 -1.4 +1.2 +4.9
+  40 sell    against base   +2.4pt dSh +0.09 DD 15.0 t +1.5 | -3.1 +3.7 +1.8 -0.9 +4.4 +4.3
+  60 no buy  against base   +3.8pt dSh +0.16 DD 13.8 t +3.2 | +0.6 +2.3 +1.4 +0.6 +7.7 +3.0
+  60 sell    against base   +4.4pt dSh +0.19 DD 14.3 t +2.5 | +3.7 +3.4 +0.3 -0.5 +7.0 +4.1
+  120 sell   against base   +4.3pt dSh +0.14 DD 15.9 t +1.7 | +0.7 +5.7 +2.7 +1.1 +10.8 -3.0
+  late5      against base   +4.0pt dSh +0.17 DD 14.2 t +2.3 | +2.2 +2.3 +0.9 -1.3 +7.6 +4.8
+  60 sell2   against base2  +3.9pt dSh +0.19 DD 16.4 t +2.4 | +2.4 +4.1 +0.3 -0.7 +6.3 +4.6
+  live       against base   +3.5pt dSh +0.14 DD 14.8 t +2.3 | +0.0 +2.0 +1.5 +4.9 +0.4 +5.5
+  live+      against live   +3.4pt dSh +0.13 DD 14.3 t +1.8 | +3.7 +3.0 -0.9 -2.2 +11.5 -1.2
+  pooled twins 12: gain mean +0.5, best +6.4, Sharpe mean -0.01 best +0.32; books helped 8 of 8

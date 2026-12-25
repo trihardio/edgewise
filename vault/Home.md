@@ -34,6 +34,8 @@ Claude reads it before planning and writes back what it learns.
 - **Round 15 (2026-12-13, D-195, D-196):** [[2026-12-13 Strategies round 15]] (no crypto low-timeframe rule passes: real signals sit below costs; the delisting short enters at its tested time; Claude's own [[Crypto Forced-Flow Book]]).
 - **LIT AMD inducement (2026-12-13, D-197, D-198):** [[LIT AMD Inducement]] · [[2026-12-13 LIT AMD research]] · [[2026-12-13 LIT AMD Inducement NQ FX crypto 1m]] (restnnn's TikTok model on NQ, forex and crypto 1m: nothing passes; the NQ stack runs on paper as an unpassed test, judged each evening from LSE Data).
 - **Next rounds (proposal, 2026-12-25):** [[2026-12-25 Map of the next rounds]] (six habits, themes for rounds 23 to 26, data to record now, what not to repeat)
+- **Round 23 (2026-12-25, D-252):** [[2026-12-25 Strategies round 23]] (cheaper trading, averages, US and Nasdaq accounts in shares, a pass and drop line for every paper account) and
+  [[2026-12-25 Round 23 dropped ideas]] (every dropped idea with the number that ended it)
 - **Round 22 (2026-12-25, D-247):** [[2026-12-25 Strategies round 22]] (Nasdaq day trading, averaged versions, better picks, price floors, dead US companies; ten new paper accounts) and
   [[2026-12-25 Round 22 dropped ideas]] (239 ideas with the number that ended each)
 - **Round 21 (2026-12-24, D-241):** [[2026-12-24 Strategies round 21]] (do-not-hold lists, one account for the coin books, US fund flows, Treasury auctions) and

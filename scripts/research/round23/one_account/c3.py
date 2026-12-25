@@ -1,0 +1,5 @@
+"""The menu again, at the PLAN and not at the past: value of each paper account inside the whole. (a) for every pair in a cluster, which one is planned higher; (b) plan, swing and link to the six of every account outside them; (c) how much the six lose at planned means when one is taken out, others scaled up."""
+from r7 import *
+import contextlib, io
+pl = pd.Series({k: P.plan.get(COL.get(k), np.nan) for k in ks}); sw = W5[ks].std() * 52 ** .5; six = [k for k in ks if k in s6]; S6 = (W5[six] / W5[six].std()).mean(axis=1); link = W5[ks].corrwith(S6); t = pd.DataFrame(dict(plan=100 * pl, swing=100 * sw, link=link, cluster=cl[ks], weeks=few[ks])).round(2); t["per_swing"] = ((t.plan - 4) / t.swing).round(2); t["closest"] = [C.loc[k].drop(k).idxmax() for k in ks]; t["corr"] = [round(C.loc[k].drop(k).max(), 2) for k in ks]
+yr = (1 + X.loc["2022":"2026-11-30", ks]).groupby(X.loc["2022":"2026-11-30"].index.year).prod() - 1; t["y25"], t["y26"] = (100 * yr.loc[2025]).round(1), (100 * yr.loc[2026]).round(1); t.to_csv(H / "menu.csv"); print(t.sort_values("per_swing").to_string())

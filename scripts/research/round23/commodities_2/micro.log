@@ -1,0 +1,12 @@
+{'CORN': 446.75, 'SOYBEAN': 1294.0, 'WHEAT': 557.25, 'REDWHEAT': 602.5, 'SOYMEAL': 350.1, 'SOYOIL': 59.12, 'OATIES': 366.5, 'RICE': 19.22, 'COCOA': 5897.0, 'COFFEE': 278.5, 'COTTON2': 89.35, 'SUGAR11': 17.47, 'LIVECOW': 220.875, 'LEANHOG': 59.5, 'FEEDCOW': 323.875, 'GOLD': 3602.0, 'SILVER': 41.225, 'COPPER': 5.436, 'PLAT': 1305.8, 'PALLAD': 903.5, 'CRUDE_W': 82.72, 'BRENT-LAST': 89.7, 'HEATOIL': 3.391, 'GASOILINE': 2.493, 'GAS_US': 3.595} 2026-12-22
+dollars in one contract today {'CRUDE_W': 8300, 'HEATOIL': 14200, 'GASOILINE': 10500, 'GAS_US': 3600, 'GOLD': 3600, 'SILVER': 41200, 'PLAT': 65300, 'COPPER': 13600, 'CORN': 2200, 'WHEAT': 2800, 'SOYBEAN': 6500, 'SOYMEAL': 3500, 'SOYOIL': 3500, 'REDWHEAT': 30100, 'OATIES': 18300, 'RICE': 38400, 'COFFEE': 104400, 'COCOA': 59000, 'COTTON2': 44700, 'SUGAR11': 19600, 'LIVECOW': 88400, 'LEANHOG': 23800, 'FEEDCOW': 161900, 'PALLAD': 90400}
+ideal, fractions: 2005 on 0.67, 2018 on 0.71, since Apr 2024 0.89
+book of $   20,000: 2005 on  0.45 (2x costs  0.42), 2018 on  0.19, since Apr 2024  0.40, a year 1.6, fall 11.1, correlation with ideal 0.47, goods held on an average day 1.0, gross 0.14
+book of $   40,000: 2005 on  0.60 (2x costs  0.56), 2018 on  0.54, since Apr 2024  0.20, a year 2.8, fall 15.7, correlation with ideal 0.62, goods held on an average day 3.4, gross 0.33
+book of $  100,000: 2005 on  0.65 (2x costs  0.59), 2018 on  0.49, since Apr 2024  0.25, a year 3.0, fall 14.4, correlation with ideal 0.71, goods held on an average day 5.3, gross 0.37
+book of $  250,000: 2005 on  0.61 (2x costs  0.55), 2018 on  0.33, since Apr 2024 -0.00, a year 3.7, fall 16.9, correlation with ideal 0.82, goods held on an average day 9.3, gross 0.58
+book of $  500,000: 2005 on  0.66 (2x costs  0.58), 2018 on  0.62, since Apr 2024  0.81, a year 4.2, fall 23.0, correlation with ideal 0.89, goods held on an average day 13.8, gross 0.77
+book of $1,000,000: 2005 on  0.60 (2x costs  0.53), 2018 on  0.43, since Apr 2024  0.60, a year 4.2, fall 21.4, correlation with ideal 0.94, goods held on an average day 17.7, gross 0.88
+China all products {'cagr': np.float64(4.6), 'vol': np.float64(5.9), 'sr': 0.8, 'dd': np.float64(9.9)}
+China only the 12 goods open to foreigners {'cagr': 3.9, 'vol': 9.6, 'sr': 0.45, 'dd': 17.5} 2x 0.38 19:-8 20:36 21:-0 22:7 23:-0 24:-4 25:-7 26:10
+China everything else {'cagr': 4.6, 'vol': 6.1, 'sr': 0.77, 'dd': 11.9} 2x 0.65 19:-2 20:10 21:2 22:7 23:-8 24:6 25:8 26:12

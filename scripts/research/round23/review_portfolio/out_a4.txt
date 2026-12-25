@@ -1,0 +1,51 @@
+ROUND 23 (10:00): the LSE Data allowance is used up until 08:00 local on 26 December. No LSE downloads today: work with what is on disk. LSE charges the one-minute rows it reads, not the rows it returns. Also: the scratch folder is shared, keep your files in your own subfolder and stop only your own process ids.
+
+== steady (a year / worst fall / Sharpe)
+  corrected new 49.5 / 6.2 / 4.54 ex best 37.9 [+34 +34 +38 +105 +43] 
+  paid monthly  49.3 / 6.2 / 4.54 ex best 37.7 [+35 +34 +37 +105 +42] 
+  corrected old 43.5 / 7.9 / 4.08 ex best 30.0 [+17 +28 +33 +111 +40] 
+  2x: new 40.7 / 6.3 / 3.87 ex best 30.4 [+26 +27 +31 +90 +35] 
+  2x: old 35.1 / 9.9 / 3.4 ex best 22.7 [+11 +21 +26 +97 +31]
+  gain at equal swings: lab over its six +6.4 (+3.8 to +9.0) | lab over round 22 files +5.2 (+1.9 to +8.6) | corrected +4.1 (+1.1 to +7.2) | since 2023 +2.5 (-0.7 to +5.5) | 2026 only +5.5 (-1.3 to +12.3) | 2x +4.2 (+1.1 to +7.4)
+  green {'day': 58.9, 'run_day': 7, 'week': 72.9, 'run_week': 4, 'month': 86.4, 'run_month': 2, 'weekday': 60.1, 'weekend': 56.0, 'worst': -2.0, 'on': '2022-06-13'}
+  shifts: US a day later 49.5 / 7.1 / 4.51 ex best 37.8 | IDX a day earlier and US later 49.5 / 7.1 / 4.67 ex best 37.8 | coins a day later 49.3 / 6.2 / 4.62 ex best 37.7 | coins a day earlier 49.4 / 6.2 / 4.65 ex best 37.9
+  day half 0 43.5 / 6.4 / 4.27 ex best 32.0 | Flow 0 38.3 / 5.1 / 4.17 ex best 27.7 | desk at cash 36.8 / 8.3 / 3.95 ex best 25.8
+  without 20 best days 38.5
+  20 Feb to 23 Mar 2020 with today's weights, % of the account: {'v_c': -3.1, 't_c': -3.3, 'engA_x': -2.3, 'desk_x': 1.0, 'dayh': 1.8} | weights {'f_c': 0.202, 'l_c': 0.148, 'v_c': 0.168, 't_c': 0.112, 'engA_x': 0.079, 'desk_x': 0.291, 'dayh': 0.37, 'bills': 0.175}
+
+== aggressive (a year / worst fall / Sharpe)
+  corrected new 66.3 / 6.9 / 4.47 ex best 51.2 [+36 +41 +52 +141 +73] 
+  paid monthly  65.7 / 6.9 / 4.49 ex best 50.8 [+37 +41 +51 +140 +71] 
+  corrected old 60.3 / 9.7 / 4.02 ex best 44.0 [+20 +36 +48 +144 +73] 
+  2x: new 54.7 / 7.1 / 3.84 ex best 41.4 [+27 +32 +43 +120 +61] 
+  2x: old 48.8 / 12.2 / 3.4 ex best 33.7 [+12 +27 +38 +126 +58]
+  gain at equal swings: lab over its six +7.6 (+5.0 to +10.1) | lab over round 22 files +6.4 (+2.3 to +10.5) | corrected +5.4 (+2.3 to +8.5) | since 2023 +3.6 (+0.3 to +7.0) | 2026 only +5.3 (-2.2 to +13.3) | 2x +5.2 (+2.0 to +8.5)
+  green {'day': 58.6, 'run_day': 8, 'week': 70.5, 'run_week': 5, 'month': 91.5, 'run_month': 1, 'weekday': 59.7, 'weekend': 55.8, 'worst': -2.5, 'on': '2026-09-24'}
+  shifts: US a day later 66.3 / 7.8 / 4.49 ex best 51.2 | IDX a day earlier and US later 66.4 / 7.9 / 4.59 ex best 51.2 | coins a day later 65.9 / 7.0 / 4.55 ex best 50.6 | coins a day earlier 66.2 / 6.9 / 4.59 ex best 51.3
+  day half 0 60.0 / 7.7 / 4.21 ex best 45.0 | Flow 0 40.0 / 5.8 / 4.25 ex best 29.9 | desk at cash 52.7 / 10.3 / 3.94 ex best 38.4
+  without 20 best days 51.2
+  20 Feb to 23 Mar 2020 with today's weights, % of the account: {'v_c': -3.1, 't_c': -3.3, 'engA_x': -2.2, 'desk_x': 0.9, 'dayh': 1.8} | weights {'f_c': 0.422, 'l_c': 0.31, 'v_c': 0.164, 't_c': 0.109, 'engA_x': 0.077, 'desk_x': 0.283, 'dayh': 0.361, 'bills': 0.146}
+
+== moonshot (a year / worst fall / Sharpe)
+  corrected new 74.6 / 7.4 / 4.38 ex best 58.3 [+40 +47 +60 +157 +84] 
+  paid monthly  73.7 / 7.4 / 4.41 ex best 57.6 [+40 +47 +58 +154 +82] 
+  corrected old 68.6 / 9.6 / 3.99 ex best 50.7 [+21 +42 +56 +162 +86] 
+  2x: new 61.1 / 7.5 / 3.76 ex best 46.7 [+29 +37 +48 +132 +71] 
+  2x: old 55.2 / 12.1 / 3.38 ex best 38.7 [+13 +31 +45 +141 +68]
+  gain at equal swings: lab over its six +7.8 (+5.2 to +10.5) | lab over round 22 files +6.3 (+1.7 to +10.9) | corrected +5.2 (+1.8 to +8.8) | since 2023 +3.5 (-0.3 to +7.1) | 2026 only +5.8 (-2.7 to +14.9) | 2x +5.0 (+1.5 to +8.7)
+  green {'day': 58.1, 'run_day': 8, 'week': 69.4, 'run_week': 5, 'month': 91.5, 'run_month': 1, 'weekday': 59.1, 'weekend': 55.6, 'worst': -2.8, 'on': '2026-09-24'}
+  shifts: US a day later 74.7 / 8.4 / 4.41 ex best 58.2 | IDX a day earlier and US later 74.7 / 8.4 / 4.52 ex best 58.2 | coins a day later 74.2 / 7.4 / 4.47 ex best 57.4 | coins a day earlier 74.5 / 7.4 / 4.5 ex best 58.3
+  day half 0 68.1 / 7.6 / 4.15 ex best 51.6 | Flow 0 44.0 / 6.7 / 4.14 ex best 33.5 | desk at cash 57.4 / 10.7 / 3.83 ex best 41.9
+  without 20 best days 56.8
+  20 Feb to 23 Mar 2020 with today's weights, % of the account: {'v_c': -3.1, 't_c': -3.3, 'engA_x': -2.8, 'desk_x': 1.2, 'dayh': 1.6} | weights {'f_c': 0.475, 'l_c': 0.349, 'v_c': 0.164, 't_c': 0.109, 'engA_x': 0.097, 'desk_x': 0.354, 'dayh': 0.361, 'bills': 0.11}
+
+weekly correlations since 2022
+          f_c   l_c   v_c   t_c  engA_x  desk_x  dayh
+f_c     1.00  0.06 -0.06 -0.08   -0.01   -0.05 -0.03
+l_c     0.06  1.00  0.21  0.23    0.05   -0.03  0.06
+v_c    -0.06  0.21  1.00  0.65    0.22    0.05  0.09
+t_c    -0.08  0.23  0.65  1.00    0.14    0.02  0.03
+engA_x -0.01  0.05  0.22  0.14    1.00    0.15  0.16
+desk_x -0.05 -0.03  0.05  0.02    0.15    1.00 -0.06
+dayh   -0.03  0.06  0.09  0.03    0.16   -0.06  1.00
+in the 24 worst weeks {'f_c': 0.3, 'l_c': -0.2, 'v_c': -2.3, 't_c': -3.9, 'engA_x': -7.1, 'desk_x': -0.1, 'dayh': -0.0}

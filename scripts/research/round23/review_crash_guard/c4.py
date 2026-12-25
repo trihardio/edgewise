@@ -1,0 +1,15 @@
+"""10 October 2025 prices on every day's book, with Flow at the size that runs: losses added up and netted, and does half of the money survive when the exchange takes the shorts between 21:00 and 21:30 UTC, longs kept (the lab's own test, e5)?"""
+import sys; sys.path.insert(0, "scripts/research/round23/review_crash_guard"); from lib import *
+un, fl, le, k, cols = weights(); z = np.load(B + "round23/crash_guard/data/m1/2025-10-10_klines.npz"); nm = [str(x) for x in z["names"]]; A = z["A"].astype(float); ok = np.isfinite(A[:, :, 3]).sum(0) > 60; A = A[:, ok]; nm = [n for n, q in zip(nm, ok) if q]
+c = pd.DataFrame(A[:, :, 3]).ffill(); o = pd.DataFrame(A[:, :, 0]).bfill().iloc[0]; c = c.fillna(o).to_numpy(); o = o.to_numpy(); lo, hi = (np.where(np.isfinite(A[:, :, i]), A[:, :, i], c) / o - 1 for i in (2, 1)); c = c / o - 1; lmin, hmax = lo.min(0).clip(max=0), hi.max(0).clip(min=0); M = range(1260, 1291); tail = np.minimum.accumulate(lo[::-1])  # only used per book below
+wl = lambda w: -(np.maximum(w, 0) @ lmin + np.minimum(w, 0) @ hmax); rows = []; T = pd.date_range("2022-01-01", "2026-11-30")
+for t in T:
+    a, b = fl.loc[t], le.loc[t]; ra = un.loc[t]
+    for n, x in (("live", a), ("lab", ra)):
+        f, l = UF * x.reindex(nm).fillna(0).to_numpy(), UL * b.reindex(nm).fillna(0).to_numpy(); w = f + l; g = np.abs(w).sum(); tot = float((UF * x + UL * b).abs().sum()); sc = tot / g if g else 1; p, s = np.maximum(w, 0), np.minimum(w, 0); L, S = lo @ p, c @ s; low = np.minimum.accumulate(L[::-1])[::-1]
+        need = np.array([-(S[m] + low[m]) for m in M if S[m] > 0]) + .03 * p.sum(); rows.append((t, n, sc * (wl(f) + wl(l)), sc * wl(w), tot, 1 / sc, sc * need.max() if len(need) else 0, sc * np.median(need) if len(need) else 0, sc * p.sum(), len(need)))
+q = pd.DataFrame(rows, columns=["day", "book", "added", "net", "gross", "priced", "adl", "adl_mid", "long", "n"]); q.to_csv(OUT + "data/shock.csv", index=False)
+for lab, a, b in (("lab's window", "2025-07-01", "2026-01-30"), ("2024-26", "2024-01-01", "2026-11-30"), ("2022-26", "2022-01-01", "2026-11-30")):
+    for n in ("lab", "live"):
+        x = q[(q.book == n) & (q.day >= a) & (q.day <= b)]; print(lab, n, len(x), "days: worst at once mean/95%/max, 1x", *(round(100 * v, 1) for v in (x.net.mean(), x.net.quantile(.95), x.net.max())), "| ratio net/added", round(float(x.net.sum() / x.added.sum()), 3), "| half gone at 2x, any of 31 minutes: % of days", round(100 * float((2 * x.adl > .5).mean()), 1), "median minute", round(100 * float((2 * x.adl_mid > .5).mean()), 1), "| 2.5x", round(100 * float((2.5 * x.adl > .5).mean()), 1), "| worst at once over half at 2x", round(100 * float((2 * x.net + .06 * x.gross > .5).mean()), 1))
+x = q[(q.book == "live") & (2 * q.adl > .5)]; print("days by month on which half is lost", x.day.dt.to_period("M").astype(str).value_counts().sort_index().to_dict()); y = q[(q.book == "live")].set_index("day"); print("leverage on the exchange at 2x with half there, mean / 95% / max", *(round(float(v), 1) for v in (4 * y.gross.mean(), 4 * y.gross.quantile(.95), 4 * y.gross.max())))

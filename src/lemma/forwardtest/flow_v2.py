@@ -326,4 +326,4 @@ def tick(now: float | None = None) -> None:
 
 
 def status() -> dict[str, Any]:
-    return fb.status(FILE, RULE, TESTED)
+    return fb.status(FILE, RULE, TESTED) | {"halt_pct": HALT}

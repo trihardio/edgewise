@@ -1,4 +1,5 @@
 """Small US companies that round 22 says not to hold, with the reasons: a dated list, not a live check.
+`lookup` also answers for Jakarta stocks, from the daily list of weak quarters (weak_quarter.py, round 23).
 
 Lab nasdaq_small (scripts/research/round22/nasdaq_small/report.md, part 2), companies worth $40m to $1bn. The list is
 config/round22/us_do_not_hold.csv, made by scripts/research/round22/wire_do_not_hold.py from the newest research run; that
@@ -15,6 +16,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+
+from lemma.data import weak_quarter
 
 LIST = Path(__file__).resolve().parents[3] / "config" / "round22" / "us_do_not_hold.csv"
 US = {"US", "NASDAQ", "NYSE", "AMEX", "ARCA", "BATS"}
@@ -51,8 +54,11 @@ def listed() -> dict[str, dict[str, str]]:
 def lookup(symbol: str, today: date | None = None) -> dict[str, Any] | None:
     """{as_of, known, reasons, fell, middle_pct, worse} for a US symbol on the list whose reasons still count, else None.
     `fell` of 100 companies with this many reasons fell in the next half year, the middle one by `middle_pct`. A company
-    whose reasons were not counted that way gets `worse` instead: times in 100 it trailed the small-company fund (IWM)."""
+    whose reasons were not counted that way gets `worse` instead: times in 100 it trailed the small-company fund (IWM).
+    An IDX symbol gets weak_quarter.lookup's {as_of, known, report, yield_pct} instead."""
     prefix, _, ticker = symbol.upper().partition(":")
+    if prefix == "IDX":
+        return weak_quarter.lookup(ticker, today)
     row = listed().get(ticker.replace(".", "-")) if prefix in US else None
     if row is None:
         return None

@@ -1,0 +1,9 @@
+"""Can each half of the netted book stand on two exchanges (Bybit publishes a long/short ratio for the coin that day)? Is half enough with the live size, and what would be?"""
+import sys; sys.path.insert(0, "scripts/research/round23/review_crash_guard"); from lib import *
+un, fl, le, k, cols = weights(); N = UF * fl + UL * le; z = np.load(B + "round22/review_coin_books_2/data/panel.npz"); dz = pd.DatetimeIndex(z["days"]); C = [str(c) for c in z["coins"]]; ex = {}
+for v in ("Yraw_ls", "Oraw_ls"): ex[v] = pd.DataFrame(np.isfinite(z[v].astype(float)), dz, C).rolling(5, min_periods=1).max().reindex(index=N.index, columns=cols).fillna(0) > 0
+a = N.abs()["2024-07":"2026-11-30"]; g = a.sum(axis=1)
+for v, n in (("Yraw_ls", "Bybit"), ("Oraw_ls", "OKX")): s = a.where(ex[v].loc[a.index], 0).sum(axis=1) / g; print(n, "days with any data", round(float(ex[v].loc[a.index].any(axis=1).mean()), 2), "| share of live positions in coins it lists", s.groupby(s.index.year).mean().round(2).to_dict(), "lowest", round(float(s.min()), 2))
+q = pd.read_csv(OUT + "data/shock.csv", parse_dates=["day"]); q = q[q.book == "live"].set_index("day")
+for p, x in (("lab's window", q["2025-07-01":"2026-01-30"]), ("2022-26", q)): print(p, "| % of days half-type loss at 2x with this share there", {h: round(100 * float((2 * x.adl > h).mean()), 1) for h in (.4, .5, .55, .6, .67, .75)}, "| worst need 2x", round(200 * float(x.adl.max()), 1), "| need per dollar of positions, 95% / max", round(float((x.adl / x.gross).quantile(.95)), 3), round(float((x.adl / x.gross).max()), 3))
+for c in (.22, .25): h = np.maximum(.5, c * 2 * q.gross); print(f"rule: half, or {c} dollar for each dollar of positions if that is more: days above half {100*(h > .5).mean():.0f}%, average share {h.mean():.3f}, days lost {100*(2 * q.adl > h).mean():.1f}%")

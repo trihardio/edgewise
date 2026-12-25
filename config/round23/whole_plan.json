@@ -1,0 +1,15 @@
+{
+ "source": "scripts/research/round23/portfolio/accounts.json, aggressive; read by src/lemma/forwardtest/whole_plan.py",
+ "note": "Shares of the whole account from each date on. crypto-coin-desk: Flow and Lean at size 2 on the 34.6% coin money (0.3996 + 0.2920). bills: the 40% of the coin money that stays off the exchanges. us-nasdaq-day-half: all of the US money again, by day only, on its free margin. Add a new date each January; a past date changes the account's history.",
+ "shares": {
+  "2026-12-28": {
+   "crypto-coin-desk": 0.6916,
+   "bills": 0.1383,
+   "idx-vote-book-band": 0.1688,
+   "idx-neural-six": 0.1131,
+   "us-leveraged-engine-a": 0.0801,
+   "us-desk": 0.2922,
+   "us-nasdaq-day-half": 0.3723
+  }
+ }
+}

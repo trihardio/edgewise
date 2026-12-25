@@ -1,0 +1,83 @@
+{
+ "about": "Small Coin Carry, best five versions, round 23. picks: the five of each year with the best mean return over T-bills on all days before it from 2020, among the 72 of the review (review_all_versions/cx.py), made by scripts/research/round23/wire_small_coin_carry_five.py. n: days of the long funding mean; slots: places; hold: days a new pair must pay for; leave: leave under this many T-bill costs; swap: trade the weakest pair for a better one. data_to: the last day the ranking knew; the pick of 2027 is made again on 1 January 2027.",
+ "data_to": {
+  "2026": "2025-12-31",
+  "2027": "2026-12-24"
+ },
+ "picks": {
+  "2026": [
+   {
+    "n": 7,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.0,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 7,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 10,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.0,
+    "swap": true
+   }
+  ],
+  "2027": [
+   {
+    "n": 7,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 7,
+    "slots": 10,
+    "hold": 20,
+    "leave": 0.0,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 10,
+    "leave": 0.5,
+    "swap": true
+   },
+   {
+    "n": 14,
+    "slots": 10,
+    "hold": 10,
+    "leave": 0.0,
+    "swap": true
+   }
+  ]
+ }
+}

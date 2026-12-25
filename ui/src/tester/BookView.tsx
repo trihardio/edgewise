@@ -1,8 +1,8 @@
 // A paper strategy that is code, not a rule file (round 19 on): what it does, what its test made and what its own paper
 // account has made since. Figures from /api/paper-books. It cannot be edited or run from here, so it has no such buttons.
 import type { CodedStrategy } from '../api'
-import { testSpan, waitLine } from './span'
-import { Info, Seal, Term } from '../components/ui'
+import { planDay, planLine, testSpan, waitLine } from './span'
+import { Info, More, Seal, Term } from '../components/ui'
 import { fmtClock, fmtDate, fmtNum, fmtPct, tone } from '../lib/format'
 
 const MARKET = { idx: 'IDX stocks', us: 'US stocks', crypto: 'Crypto', tw: 'Taiwan stocks', mixed: 'IDX, coins and US stocks' } as const
@@ -32,6 +32,48 @@ function Green({ g }: { g: CodedStrategy['green'] }) {
         })}
       </dl>
       {g.early && <p className="side-note mute">It has {g.days[1]} of the {g.need} days it needs before a share says anything.</p>}
+    </section>
+  )
+}
+
+const INDEX = { SPY: 'the S&P 500', '^JKSE': 'the IHSG', '^TWII': 'the Taiwan index', 'BTC-USD': 'bitcoin' } as const
+const VERDICT = { ended: 'ended it', kept: 'passed', open: 'settled nothing', early: 'too early to judge' } as const
+
+/** Where the account stands against the rules written before its results. It reports; it stops nothing. */
+function Plan({ p }: { p: NonNullable<CodedStrategy['plan']> }) {
+  return (
+    <section className="pstrat-block">
+      <h3 className="label">Pass or drop</h3>
+      <p className="side-note">{planLine(p)}</p>
+      <More label="What passes and what ends it">
+        <ul>
+          {p.checks.map((c) => (
+            <li key={c.day}>
+              <b>{planDay(c.day)}:</b> ends at {fmtPct(c.ends_pct, 1)} or lower, passes at {fmtPct(c.keeps_pct, 1)} or higher
+              {c.verdict && <>. It made {c.result_pct === null ? 'too little to count' : fmtPct(c.result_pct, 1)}: {VERDICT[c.verdict]}</>}.
+            </li>
+          ))}
+        </ul>
+        <p>
+          In between it stays on paper. A fall of {fmtNum(p.fall_pct, 0)}% from its top ends it at once.
+          {(['trades', 'weekends'] as const).map((k) => p.enough[k] && ` A check counts only after ${p.enough[k][1]} ${k}.`)}
+          {p.note && ` ${p.note}.`}
+        </p>
+        <p>
+          The plan counts on {fmtNum(p.planned_pct, 1)}% a year{p.market ? ` above its share of ${INDEX[p.market]}` : ''}{p.less_bills ? `${p.market ? ' and' : ' above'} Treasury bills` : ''}, after a cut for luck.
+          The result here is the sum of the account's daily returns
+          {p.market && `, less ${fmtNum(p.beta, 2)} times what ${INDEX[p.market]} made`}
+          {p.less_bills && `, less Treasury bills${p.market ? ' on the rest' : ''}`}, so it can differ from the return above.
+        </p>
+        <p>
+          Passing is not proof: about {fmtNum(p.luck_passes_pct, 0)} of 100 accounts with no edge pass too. This account alone would
+          need {p.years_alone > 100 ? 'more than 100 years' : `about ${fmtNum(p.years_alone, 0)} years`} to prove its plan; all the accounts together need about two.
+        </p>
+        <p>
+          Before any real money, its group of similar accounts should pass as well, and a replay of its trades should give the same result.
+          This only reports: it closes nothing and changes no order. Ended means: put no real money on it.
+        </p>
+      </More>
     </section>
   )
 }
@@ -67,6 +109,12 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
             {b.closed !== null && <div className="kv"><dt>Closed trades</dt><dd className="num">{b.closed}</dd></div>}
             <div className="kv"><dt>Started</dt><dd className="num">{b.since ? fmtDate(b.since, tz) : 'not yet'}</dd></div>
           </dl>
+          {b.split && b.since && (
+            <p className="side-note mute">
+              {fmtNum(b.split.on_exchanges, 0)} on the two exchanges, {fmtNum(b.split.in_bills, 0)} in Treasury bills at {fmtNum(b.split.bill_rate_pct, 1)}% a year, {fmtNum(b.split.interest, 0)} interest so far
+              {b.split.top_up > 0 ? `, ${fmtNum(b.split.top_up, 0)} on its way from the bills` : ''}.
+            </p>
+          )}
         </section>
         <section>
           <h3 className="label">In the test, after costs <Info label="Where these come from">A second reviewer rebuilt the strategy from its rules. These are the reviewer's figures, not the ones first claimed.</Info></h3>
@@ -79,6 +127,7 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
         </section>
       </div>
 
+      {b.plan && <Plan p={b.plan} />}
       <Green g={b.green} />
 
       <section className="pstrat-block">
@@ -97,7 +146,7 @@ export function BookView({ b, tz }: { b: CodedStrategy; tz: string }) {
       <section className="pstrat-block">
         <h3 className="label">Open positions</h3>
         {b.positions.length === 0
-          ? <p className="side-note mute">None yet. {b.n_orders > 0 ? `${b.n_orders} orders fill at the next session.` : 'It buys or sells when its rule fires.'}</p>
+          ? <p className="side-note mute">None yet. {b.n_orders > 0 ? `${b.n_orders} orders fill at the next session.` : b.rule === 'whole-plan' ? 'It holds nothing itself: it adds up the accounts named above.' : 'It buys or sells when its rule fires.'}</p>
           : <>
               <ul className="pstrat-pos num">
                 {b.positions.map((p, i) => ( /* two lots of one coin on one side are two rows */

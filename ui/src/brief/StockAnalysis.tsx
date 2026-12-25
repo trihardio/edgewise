@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api, useQuery, type Bot, type StockAction, type StockAnalysis, type StockSection, type StockTable } from '../api'
+import { DoNotHold } from '../components/DoNotHold'
 import { Info, More, Notice, Segmented, Stat, usePresence } from '../components/ui'
 import { BarChart, VerdictChip } from '../desk/ReportVisuals'
 import { Waiting } from './Waiting'
@@ -529,7 +530,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
       {stats && a ? createPortal(<><Stat label="Stock">{a.ticker} · {a.name}</Stat><Stat label="Read">{a.summary.bias}</Stat><Stat label="Session">{a.as_of}</Stat></>, stats) : null}
       {controls ? createPortal(
         <>
-          <Picker value={ticker} onPick={(t) => { setTicker(t.toUpperCase()); setTab('Summary') }} />
+          <Picker value={ticker} onPick={(t) => { if (t.toUpperCase() === ticker && q.error) q.refresh(); setTicker(t.toUpperCase()); setTab('Summary') }} />
           <button type="button" className="btn btn-quiet btn-sm" disabled={q.loading} onClick={refresh}>{q.loading ? 'Loading…' : 'Refresh'}</button>
         </>, controls) : null}
       <p className="bf-intro">Type an IDX stock code or company name above. You get a verdict, what is wrong, what to watch and, when a tested strategy fires, a paper plan.</p>
@@ -538,6 +539,7 @@ export function StockAnalysisTab({ stats, controls }: { stats: HTMLElement | nul
         : (
           <>
             {a.stale ? <p className="bf-status" data-tone="warn" role="note">This stock did not trade on the newest session in the cache; figures are from {a.as_of}.</p> : null}
+            {a.avoid ? <DoNotHold d={a.avoid} /> : null}
             <FileTile key={ticker} ticker={ticker} name={a.name} />
             <nav className="sa-tabs" role="tablist" aria-label="Stock analysis sections">
               {TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}

@@ -1,0 +1,19 @@
+family,script,versions,result
+Tokyo fix on pay days 2017-26 and 2001-16 windows,fx1.py fx3.py,22,fall in 20 minutes after 09:55 -2.4 bp t -11; up in every year since 2001
+Dollar by half hour and around three fixes,fx2.py fx4.py,180,under 1 bp on ordinary days; dead
+Pay-day yen versions,fx6.py,252,all in one book 0.77% a year Sharpe 0.68; yearly pick 1.44% Sharpe 0.87
+Pay-day yen with a cost filter,fx9.py,2520,Sharpe 0.60 to 0.86 (afternoon spreads); no better
+Pay-day yen with resting orders,fx10.py,51,worse; dead
+Pay-day yen picking rules,yen1.py,20,1.10 to 1.35% a year Sharpe 0.75 to 1.05 (filter 2: 0.41%); 2x costs all below zero
+Tokyo bank holidays short dollar/yen,yen3.py,15,0.45% a year Sharpe 0.75
+Month end against the month's share move,fx11.py me.py,72,0.47% a year Sharpe 0.54
+Turn minute forced,late.py,6,09:55 1.35% a year; 09:56 0.42%; 09:57 0.15%
+Clock miner over ten pairs,fx7b.py,65520,0.5 to 1.3% a year; negative at 2x costs; dead
+Clock miner book settings,fx7b.py,9,same
+Commodity index January reweighting,bcom1.py,17,losers minus winners -43 bp t -2.2; dead
+Stock indexes last half hour and night,idx1.py,72,+0.3 to 1.1 bp; dead
+Tokyo dividend and fund payout days,idx2.py,25,day after the July sales +54 bp t 2.2 on 25 days; hint
+Gold by hour and Shanghai morning,au1.py au2.py au3.py,60,holiday placebo failed on fresh years; dead
+Gold rolling book,book.py,126,-0.29% a year; dead
+Oil Brent silver gold into settlement,cm1.py sv1.py,90,silver +6.9 bp to March 2025 and -8.6 after; dead
+Panic bids under backed stablecoins,pb1.py pb2.py,15,1.97% a year; 0.11% with UST; dead

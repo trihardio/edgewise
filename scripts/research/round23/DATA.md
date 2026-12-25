@@ -1,0 +1,2231 @@
+# Data on disk (written by index_data.py; look here before any download)
+
+One line a folder and file type. `n` = files, then size, an example file, its rows and columns, its dates. A date range is the example's, not the group's.
+
+## data/cache
+
+- `data/cache/BINANCE-BTCUSDT_15m_17b0d611b816.csv` n=13016 1,978 MB
+- `data/cache/recall.db` 99 MB
+- `data/cache/big_money_lean/ratios.parquet` 1 MB 44,195 x 6 [venue, sym, day, ttp, tta, ls] day 2026-08-01 to 2026-12-23
+- `data/cache/binance_vision/funding/LPTUSDT.parquet` n=465 29 MB 9,867 x 2 [rate, t]
+- `data/cache/binance_vision/funding_archive/LPTUSDT.parquet` n=565 32 MB 9,705 x 2 [rate, t]
+- `data/cache/binance_vision/hourly/metrics_BTCUSDT.parquet` 18 MB 647,942 x 4 [oi, top_ls, ls, __index_level_0__] __index_level_0__ 2020-09-01 to 2026-10-31
+- `data/cache/binance_vision/hourly/premium_BTCUSDT.parquet` 1 MB 59,711 x 2 [premium, __index_level_0__] __index_level_0__ 2020-01-01 to 2026-10-31
+- `data/cache/binance_vision/metrics/1000BONKUSDT/2024-04-24.parquet` n=27 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-24 to 2024-04-24
+- `data/cache/binance_vision/metrics/1000FLOKIUSDT/2023-10-22.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-22 to 2023-10-22
+- `data/cache/binance_vision/metrics/1000LUNCUSDT/2023-06-04.parquet` n=97 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-04 to 2023-06-04
+- `data/cache/binance_vision/metrics/1000PEPEUSDT/2024-03-04.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-04 to 2024-03-04
+- `data/cache/binance_vision/metrics/1000RATSUSDT/2024-06-23.parquet` n=40 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-23 to 2024-06-23
+- `data/cache/binance_vision/metrics/1000SATSUSDT/2024-06-28.parquet` n=33 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-28 to 2024-06-28
+- `data/cache/binance_vision/metrics/1000SHIBUSDT/2023-02-04.parquet` n=79 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-04 to 2023-02-04
+- `data/cache/binance_vision/metrics/1000XECUSDT/2023-07-08.parquet` n=84 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-08 to 2023-07-08
+- `data/cache/binance_vision/metrics/1INCHUSDT/2023-07-17.parquet` n=55 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-17 to 2023-07-17
+- `data/cache/binance_vision/metrics/AAVEUSDT/2023-06-25.parquet` n=72 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-25 to 2023-06-25
+- `data/cache/binance_vision/metrics/ACHUSDT/2023-04-09.parquet` n=51 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-09 to 2023-04-09
+- `data/cache/binance_vision/metrics/ADAUSDT/2023-06-10.parquet` n=20 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-10 to 2023-06-10
+- `data/cache/binance_vision/metrics/AGIXUSDT/2023-07-13.parquet` n=33 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-13 to 2023-07-13
+- `data/cache/binance_vision/metrics/AGLDUSDT/2023-09-03.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-03 to 2023-09-03
+- `data/cache/binance_vision/metrics/ALGOUSDT/2021-12-01.parquet` n=19 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-01 to 2021-12-01
+- `data/cache/binance_vision/metrics/ALICEUSDT/2024-06-01.parquet` n=70 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-01 to 2024-06-01
+- `data/cache/binance_vision/metrics/ALPHAUSDT/2023-01-03.parquet` n=90 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-03 to 2023-01-03
+- `data/cache/binance_vision/metrics/ALTUSDT/2024-05-20.parquet` n=20 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-20 to 2024-05-20
+- `data/cache/binance_vision/metrics/AMBUSDT/2023-06-03.parquet` n=52 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-03 to 2023-06-03
+- `data/cache/binance_vision/metrics/ANKRUSDT/2023-02-22.parquet` n=83 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-22 to 2023-02-22
+- `data/cache/binance_vision/metrics/APEUSDT/2023-07-14.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-14 to 2023-07-14
+- `data/cache/binance_vision/metrics/API3USDT/2023-08-06.parquet` n=87 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-06 to 2023-08-06
+- `data/cache/binance_vision/metrics/APTUSDT/2023-01-25.parquet` n=52 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-25 to 2023-01-25
+- `data/cache/binance_vision/metrics/ARBUSDT/2023-12-22.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-22 to 2023-12-22
+- `data/cache/binance_vision/metrics/ARKMUSDT/2023-12-17.parquet` n=45 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-17 to 2023-12-17
+- `data/cache/binance_vision/metrics/ARKUSDT/2024-01-25.parquet` n=27 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-25 to 2024-01-25
+- `data/cache/binance_vision/metrics/ARPAUSDT/2023-05-24.parquet` n=100 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-24 to 2023-05-24
+- `data/cache/binance_vision/metrics/ARUSDT/2024-02-28.parquet` n=69 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-28 to 2024-02-28
+- `data/cache/binance_vision/metrics/ASTRUSDT/2023-12-18.parquet` n=23 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-18 to 2023-12-18
+- `data/cache/binance_vision/metrics/ATAUSDT/2022-06-09.parquet` n=61 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-09 to 2022-06-09
+- `data/cache/binance_vision/metrics/ATOMUSDT/2022-06-22.parquet` n=23 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-22 to 2022-06-22
+- `data/cache/binance_vision/metrics/AUCTIONUSDT/2024-05-21.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-21 to 2024-05-21
+- `data/cache/binance_vision/metrics/AUDIOUSDT/2023-02-24.parquet` n=101 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-24 to 2023-02-24
+- `data/cache/binance_vision/metrics/AVAXUSDT/2023-01-12.parquet` n=39 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-12 to 2023-01-12
+- `data/cache/binance_vision/metrics/AXSUSDT/2023-09-15.parquet` n=80 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-15 to 2023-09-15
+- `data/cache/binance_vision/metrics/BADGERUSDT/2024-03-24.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-24 to 2024-03-24
+- `data/cache/binance_vision/metrics/BAKEUSDT/2023-12-06.parquet` n=96 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-06 to 2023-12-06
+- `data/cache/binance_vision/metrics/BALUSDT/2022-06-06.parquet` n=42 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-06 to 2022-06-06
+- `data/cache/binance_vision/metrics/BANDUSDT/2022-12-29.parquet` n=90 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-12-29 to 2022-12-29
+- `data/cache/binance_vision/metrics/BATUSDT/2022-06-15.parquet` n=45 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-15 to 2022-06-15
+- `data/cache/binance_vision/metrics/BCHUSDT/2024-03-24.parquet` n=55 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-24 to 2024-03-24
+- `data/cache/binance_vision/metrics/BEAMXUSDT/2024-02-11.parquet` n=23 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-11 to 2024-02-11
+- `data/cache/binance_vision/metrics/BELUSDT/2022-05-29.parquet` n=86 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-05-29 to 2022-05-29
+- `data/cache/binance_vision/metrics/BICOUSDT/2023-11-15.parquet` n=19 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-15 to 2023-11-15
+- `data/cache/binance_vision/metrics/BIGTIMEUSDT/2023-12-01.parquet` n=34 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-01 to 2023-12-01
+- `data/cache/binance_vision/metrics/BLURUSDT/2023-10-18.parquet` n=47 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-18 to 2023-10-18
+- `data/cache/binance_vision/metrics/BLZUSDT/2023-08-13.parquet` n=95 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-13 to 2023-08-13
+- `data/cache/binance_vision/metrics/BNBUSDT/2023-11-21.parquet` n=17 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-21 to 2023-11-21
+- `data/cache/binance_vision/metrics/BNTUSDT/2023-10-09.parquet` n=19 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-09 to 2023-10-09
+- `data/cache/binance_vision/metrics/BNXUSDT/2024-06-29.parquet` n=84 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-29 to 2024-06-29
+- `data/cache/binance_vision/metrics/BONDUSDT/2024-03-28.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-28 to 2024-03-28
+- `data/cache/binance_vision/metrics/BSVUSDT/2023-12-27.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-27 to 2023-12-27
+- `data/cache/binance_vision/metrics/BTSUSDT/2021-12-03.parquet` n=20 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-03 to 2021-12-03
+- `data/cache/binance_vision/metrics/C98USDT/2023-03-30.parquet` n=93 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-30 to 2023-03-30
+- `data/cache/binance_vision/metrics/CELOUSDT/2023-08-03.parquet` n=82 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-03 to 2023-08-03
+- `data/cache/binance_vision/metrics/CELRUSDT/2023-04-17.parquet` n=67 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-17 to 2023-04-17
+- `data/cache/binance_vision/metrics/CFXUSDT/2023-06-21.parquet` n=55 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-21 to 2023-06-21
+- `data/cache/binance_vision/metrics/CHRUSDT/2023-02-08.parquet` n=57 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-08 to 2023-02-08
+- `data/cache/binance_vision/metrics/CHZUSDT/2022-12-18.parquet` n=68 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-12-18 to 2022-12-18
+- `data/cache/binance_vision/metrics/CKBUSDT/2024-02-13.parquet` n=37 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-13 to 2024-02-13
+- `data/cache/binance_vision/metrics/COMBOUSDT/2024-06-06.parquet` n=20 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-06 to 2024-06-06
+- `data/cache/binance_vision/metrics/COMPUSDT/2023-07-02.parquet` n=65 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-02 to 2023-07-02
+- `data/cache/binance_vision/metrics/COTIUSDT/2024-02-09.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-09 to 2024-02-09
+- `data/cache/binance_vision/metrics/CRVUSDT/2023-07-31.parquet` n=73 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-31 to 2023-07-31
+- `data/cache/binance_vision/metrics/CTKUSDT/2021-12-01.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-01 to 2021-12-01
+- `data/cache/binance_vision/metrics/CTSIUSDT/2023-04-16.parquet` n=88 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-16 to 2023-04-16
+- `data/cache/binance_vision/metrics/CVCUSDT/2021-12-02.parquet` n=32 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-02 to 2021-12-02
+- `data/cache/binance_vision/metrics/CVXUSDT/2023-02-02.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-02 to 2023-02-02
+- `data/cache/binance_vision/metrics/CYBERUSDT/2023-10-31.parquet` n=32 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-31 to 2023-10-31
+- `data/cache/binance_vision/metrics/DARUSDT/2023-01-27.parquet` n=73 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-27 to 2023-01-27
+- `data/cache/binance_vision/metrics/DASHUSDT/2023-02-13.parquet` n=27 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-13 to 2023-02-13
+- `data/cache/binance_vision/metrics/DENTUSDT/2022-12-29.parquet` n=52 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-12-29 to 2022-12-29
+- `data/cache/binance_vision/metrics/DGBUSDT/2024-02-25.parquet` n=38 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-25 to 2024-02-25
+- `data/cache/binance_vision/metrics/DODOXUSDT/2023-12-06.parquet` n=22 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-06 to 2023-12-06
+- `data/cache/binance_vision/metrics/DOGEUSDT/2023-04-04.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-04 to 2023-04-04
+- `data/cache/binance_vision/metrics/DOTUSDT/2021-12-16.parquet` n=18 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-16 to 2021-12-16
+- `data/cache/binance_vision/metrics/DUSKUSDT/2024-03-21.parquet` n=78 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-21 to 2024-03-21
+- `data/cache/binance_vision/metrics/DYDXUSDT/2023-01-25.parquet` n=67 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-25 to 2023-01-25
+- `data/cache/binance_vision/metrics/EDUUSDT/2024-05-22.parquet` n=55 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-22 to 2024-05-22
+- `data/cache/binance_vision/metrics/EGLDUSDT/2021-12-02.parquet` n=51 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-02 to 2021-12-02
+- `data/cache/binance_vision/metrics/ENJUSDT/2023-04-07.parquet` n=57 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-07 to 2023-04-07
+- `data/cache/binance_vision/metrics/ENSUSDT/2024-01-12.parquet` n=70 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-12 to 2024-01-12
+- `data/cache/binance_vision/metrics/EOSUSDT/2023-06-10.parquet` n=46 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-10 to 2023-06-10
+- `data/cache/binance_vision/metrics/ETCUSDT/2024-01-11.parquet` n=68 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-11 to 2024-01-11
+- `data/cache/binance_vision/metrics/ETHUSDT/2023-01-14.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-14 to 2023-01-14
+- `data/cache/binance_vision/metrics/ETHWUSDT/2024-03-30.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-30 to 2024-03-30
+- `data/cache/binance_vision/metrics/FETUSDT/2024-06-20.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-20 to 2024-06-20
+- `data/cache/binance_vision/metrics/FILUSDT/2023-02-17.parquet` n=85 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-17 to 2023-02-17
+- `data/cache/binance_vision/metrics/FLMUSDT/2023-09-05.parquet` n=84 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-05 to 2023-09-05
+- `data/cache/binance_vision/metrics/FLOWUSDT/2023-06-21.parquet` n=56 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-21 to 2023-06-21
+- `data/cache/binance_vision/metrics/FOOTBALLUSDT/2023-02-08.parquet` n=21 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-08 to 2023-02-08
+- `data/cache/binance_vision/metrics/FRONTUSDT/2024-05-06.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-06 to 2024-05-06
+- `data/cache/binance_vision/metrics/FTMUSDT/2024-04-13.parquet` n=70 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-13 to 2024-04-13
+- `data/cache/binance_vision/metrics/FXSUSDT/2024-03-07.parquet` n=16 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-07 to 2024-03-07
+- `data/cache/binance_vision/metrics/GALAUSDT/2023-01-07.parquet` n=92 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-07 to 2023-01-07
+- `data/cache/binance_vision/metrics/GALUSDT/2023-01-18.parquet` n=82 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-18 to 2023-01-18
+- `data/cache/binance_vision/metrics/GASUSDT/2024-01-18.parquet` n=29 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-18 to 2024-01-18
+- `data/cache/binance_vision/metrics/GLMRUSDT/2023-12-24.parquet` n=20 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-24 to 2023-12-24
+- `data/cache/binance_vision/metrics/GMTUSDT/2023-01-14.parquet` n=67 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-14 to 2023-01-14
+- `data/cache/binance_vision/metrics/GMXUSDT/2024-06-06.parquet` n=18 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-06 to 2024-06-06
+- `data/cache/binance_vision/metrics/GRTUSDT/2023-07-03.parquet` n=66 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-03 to 2023-07-03
+- `data/cache/binance_vision/metrics/GTCUSDT/2023-08-06.parquet` n=91 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-06 to 2023-08-06
+- `data/cache/binance_vision/metrics/HBARUSDT/2023-08-14.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-14 to 2023-08-14
+- `data/cache/binance_vision/metrics/HFTUSDT/2023-08-10.parquet` n=27 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-10 to 2023-08-10
+- `data/cache/binance_vision/metrics/HIFIUSDT/2023-11-09.parquet` n=28 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-09 to 2023-11-09
+- `data/cache/binance_vision/metrics/HIGHUSDT/2023-05-25.parquet` n=52 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-25 to 2023-05-25
+- `data/cache/binance_vision/metrics/HNTUSDT/2022-12-22.parquet` n=64 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-12-22 to 2022-12-22
+- `data/cache/binance_vision/metrics/HOOKUSDT/2023-11-29.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-29 to 2023-11-29
+- `data/cache/binance_vision/metrics/HOTUSDT/2023-03-31.parquet` n=58 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-31 to 2023-03-31
+- `data/cache/binance_vision/metrics/ICPUSDT/2021-12-23.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-23 to 2021-12-23
+- `data/cache/binance_vision/metrics/ICXUSDT/2023-01-24.parquet` n=69 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-24 to 2023-01-24
+- `data/cache/binance_vision/metrics/IDEXUSDT/2024-03-24.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-24 to 2024-03-24
+- `data/cache/binance_vision/metrics/IDUSDT/2024-03-10.parquet` n=51 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-10 to 2024-03-10
+- `data/cache/binance_vision/metrics/ILVUSDT/2024-03-09.parquet` n=14 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-09 to 2024-03-09
+- `data/cache/binance_vision/metrics/IMXUSDT/2023-09-21.parquet` n=53 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-21 to 2023-09-21
+- `data/cache/binance_vision/metrics/INJUSDT/2023-04-25.parquet` n=49 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-25 to 2023-04-25
+- `data/cache/binance_vision/metrics/IOSTUSDT/2023-02-20.parquet` n=45 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-20 to 2023-02-20
+- `data/cache/binance_vision/metrics/IOTAUSDT/2023-11-30.parquet` n=19 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-30 to 2023-11-30
+- `data/cache/binance_vision/metrics/IOTXUSDT/2024-02-18.parquet` n=90 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-18 to 2024-02-18
+- `data/cache/binance_vision/metrics/JASMYUSDT/2023-01-02.parquet` n=71 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-02 to 2023-01-02
+- `data/cache/binance_vision/metrics/JOEUSDT/2023-09-01.parquet` n=41 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-01 to 2023-09-01
+- `data/cache/binance_vision/metrics/JTOUSDT/2024-04-01.parquet` n=26 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-01 to 2024-04-01
+- `data/cache/binance_vision/metrics/KAVAUSDT/2023-05-22.parquet` n=43 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-22 to 2023-05-22
+- `data/cache/binance_vision/metrics/KEYUSDT/2024-02-14.parquet` n=28 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-14 to 2024-02-14
+- `data/cache/binance_vision/metrics/KLAYUSDT/2023-02-22.parquet` n=38 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-22 to 2023-02-22
+- `data/cache/binance_vision/metrics/KNCUSDT/2023-08-03.parquet` n=49 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-03 to 2023-08-03
+- `data/cache/binance_vision/metrics/KSMUSDT/2023-12-24.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-24 to 2023-12-24
+- `data/cache/binance_vision/metrics/LDOUSDT/2024-05-21.parquet` n=63 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-21 to 2024-05-21
+- `data/cache/binance_vision/metrics/LEVERUSDT/2023-08-22.parquet` n=62 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-22 to 2023-08-22
+- `data/cache/binance_vision/metrics/LINAUSDT/2023-05-29.parquet` n=94 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-29 to 2023-05-29
+- `data/cache/binance_vision/metrics/LINKUSDT/2023-07-20.parquet` n=29 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-20 to 2023-07-20
+- `data/cache/binance_vision/metrics/LITUSDT/2022-06-18.parquet` n=95 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-18 to 2022-06-18
+- `data/cache/binance_vision/metrics/LPTUSDT/2023-08-11.parquet` n=102 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-11 to 2023-08-11
+- `data/cache/binance_vision/metrics/LQTYUSDT/2023-10-09.parquet` n=42 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-09 to 2023-10-09
+- `data/cache/binance_vision/metrics/LRCUSDT/2023-02-09.parquet` n=91 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-09 to 2023-02-09
+- `data/cache/binance_vision/metrics/LSKUSDT/2024-03-06.parquet` n=14 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-06 to 2024-03-06
+- `data/cache/binance_vision/metrics/LTCUSDT/2023-01-01.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-01 to 2023-01-01
+- `data/cache/binance_vision/metrics/LUNA2USDT/2023-09-27.parquet` n=114 3 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-27 to 2023-09-27
+- `data/cache/binance_vision/metrics/MAGICUSDT/2023-11-25.parquet` n=42 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-25 to 2023-11-25
+- `data/cache/binance_vision/metrics/MANAUSDT/2023-01-07.parquet` n=40 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-07 to 2023-01-07
+- `data/cache/binance_vision/metrics/MANTAUSDT/2024-03-05.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-05 to 2024-03-05
+- `data/cache/binance_vision/metrics/MASKUSDT/2023-03-07.parquet` n=78 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-07 to 2023-03-07
+- `data/cache/binance_vision/metrics/MATICUSDT/2022-06-23.parquet` n=30 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-23 to 2022-06-23
+- `data/cache/binance_vision/metrics/MAVIAUSDT/2024-04-26.parquet` n=18 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-26 to 2024-04-26
+- `data/cache/binance_vision/metrics/MAVUSDT/2024-01-16.parquet` n=32 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-16 to 2024-01-16
+- `data/cache/binance_vision/metrics/MBLUSDT/2024-02-23.parquet` n=14 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-23 to 2024-02-23
+- `data/cache/binance_vision/metrics/MEMEUSDT/2024-02-27.parquet` n=21 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-27 to 2024-02-27
+- `data/cache/binance_vision/metrics/MINAUSDT/2023-10-24.parquet` n=34 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-24 to 2023-10-24
+- `data/cache/binance_vision/metrics/MKRUSDT/2023-03-11.parquet` n=27 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-11 to 2023-03-11
+- `data/cache/binance_vision/metrics/MOVRUSDT/2024-03-13.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-13 to 2024-03-13
+- `data/cache/binance_vision/metrics/MTLUSDT/2023-05-06.parquet` n=97 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-06 to 2023-05-06
+- `data/cache/binance_vision/metrics/NEARUSDT/2023-01-04.parquet` n=49 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-04 to 2023-01-04
+- `data/cache/binance_vision/metrics/NEOUSDT/2023-02-21.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-21 to 2023-02-21
+- `data/cache/binance_vision/metrics/NFPUSDT/2024-02-17.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-17 to 2024-02-17
+- `data/cache/binance_vision/metrics/NKNUSDT/2022-06-18.parquet` n=80 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-18 to 2022-06-18
+- `data/cache/binance_vision/metrics/NMRUSDT/2023-09-03.parquet` n=35 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-03 to 2023-09-03
+- `data/cache/binance_vision/metrics/NTRNUSDT/2024-01-05.parquet` n=28 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-05 to 2024-01-05
+- `data/cache/binance_vision/metrics/OCEANUSDT/2022-06-04.parquet` n=81 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-04 to 2022-06-04
+- `data/cache/binance_vision/metrics/OGNUSDT/2023-09-30.parquet` n=109 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-30 to 2023-09-30
+- `data/cache/binance_vision/metrics/OMGUSDT/2023-03-20.parquet` n=64 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-20 to 2023-03-20
+- `data/cache/binance_vision/metrics/ONEUSDT/2021-12-03.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2021-12-03 to 2021-12-03
+- `data/cache/binance_vision/metrics/ONGUSDT/2024-04-15.parquet` n=23 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-15 to 2024-04-15
+- `data/cache/binance_vision/metrics/ONTUSDT/2023-04-06.parquet` n=70 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-06 to 2023-04-06
+- `data/cache/binance_vision/metrics/OPUSDT/2023-12-22.parquet` n=57 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-22 to 2023-12-22
+- `data/cache/binance_vision/metrics/ORDIUSDT/2024-06-04.parquet` n=36 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-04 to 2024-06-04
+- `data/cache/binance_vision/metrics/PENDLEUSDT/2024-01-30.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-30 to 2024-01-30
+- `data/cache/binance_vision/metrics/PEOPLEUSDT/2024-01-07.parquet` n=100 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-07 to 2024-01-07
+- `data/cache/binance_vision/metrics/PERPUSDT/2023-09-05.parquet` n=45 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-05 to 2023-09-05
+- `data/cache/binance_vision/metrics/PHBUSDT/2023-05-18.parquet` n=54 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-05-18 to 2023-05-18
+- `data/cache/binance_vision/metrics/POLYXUSDT/2024-03-21.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-21 to 2024-03-21
+- `data/cache/binance_vision/metrics/PORTALUSDT/2024-04-12.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-04-12 to 2024-04-12
+- `data/cache/binance_vision/metrics/POWRUSDT/2024-01-07.parquet` n=17 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-07 to 2024-01-07
+- `data/cache/binance_vision/metrics/PYTHUSDT/2024-05-21.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-21 to 2024-05-21
+- `data/cache/binance_vision/metrics/QTUMUSDT/2023-07-01.parquet` n=61 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-01 to 2023-07-01
+- `data/cache/binance_vision/metrics/RADUSDT/2024-01-15.parquet` n=42 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-15 to 2024-01-15
+- `data/cache/binance_vision/metrics/RDNTUSDT/2023-09-19.parquet` n=38 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-19 to 2023-09-19
+- `data/cache/binance_vision/metrics/REEFUSDT/2024-03-12.parquet` n=84 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-12 to 2024-03-12
+- `data/cache/binance_vision/metrics/RENUSDT/2023-03-20.parquet` n=109 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-20 to 2023-03-20
+- `data/cache/binance_vision/metrics/RIFUSDT/2024-01-10.parquet` n=39 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-10 to 2024-01-10
+- `data/cache/binance_vision/metrics/RLCUSDT/2023-04-30.parquet` n=98 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-30 to 2023-04-30
+- `data/cache/binance_vision/metrics/RNDRUSDT/2023-04-26.parquet` n=48 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-26 to 2023-04-26
+- `data/cache/binance_vision/metrics/ROSEUSDT/2023-12-25.parquet` n=28 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-25 to 2023-12-25
+- `data/cache/binance_vision/metrics/RSRUSDT/2024-03-21.parquet` n=88 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-21 to 2024-03-21
+- `data/cache/binance_vision/metrics/RUNEUSDT/2024-03-08.parquet` n=32 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-08 to 2024-03-08
+- `data/cache/binance_vision/metrics/RVNUSDT/2024-03-30.parquet` n=56 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-30 to 2024-03-30
+- `data/cache/binance_vision/metrics/SANDUSDT/2023-02-08.parquet` n=66 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-08 to 2023-02-08
+- `data/cache/binance_vision/metrics/SEIUSDT/2024-03-15.parquet` n=29 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-15 to 2024-03-15
+- `data/cache/binance_vision/metrics/SFPUSDT/2023-06-17.parquet` n=53 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-17 to 2023-06-17
+- `data/cache/binance_vision/metrics/SKLUSDT/2023-11-21.parquet` n=56 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-21 to 2023-11-21
+- `data/cache/binance_vision/metrics/SLPUSDT/2024-03-03.parquet` n=21 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-03 to 2024-03-03
+- `data/cache/binance_vision/metrics/SNTUSDT/2024-02-19.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-19 to 2024-02-19
+- `data/cache/binance_vision/metrics/SNXUSDT/2022-06-20.parquet` n=76 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-20 to 2022-06-20
+- `data/cache/binance_vision/metrics/SOLUSDT/2022-12-30.parquet` n=60 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-12-30 to 2022-12-30
+- `data/cache/binance_vision/metrics/SPELLUSDT/2024-02-22.parquet` n=61 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-22 to 2024-02-22
+- `data/cache/binance_vision/metrics/SRMUSDT/2022-05-30.parquet` n=26 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-05-30 to 2022-05-30
+- `data/cache/binance_vision/metrics/SSVUSDT/2024-03-13.parquet` n=61 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-13 to 2024-03-13
+- `data/cache/binance_vision/metrics/STGUSDT/2023-08-10.parquet` n=54 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-10 to 2023-08-10
+- `data/cache/binance_vision/metrics/STMXUSDT/2023-07-23.parquet` n=69 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-23 to 2023-07-23
+- `data/cache/binance_vision/metrics/STORJUSDT/2023-06-08.parquet` n=104 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-08 to 2023-06-08
+- `data/cache/binance_vision/metrics/STRAXUSDT/2024-01-03.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-03 to 2024-01-03
+- `data/cache/binance_vision/metrics/STXUSDT/2023-12-04.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-04 to 2023-12-04
+- `data/cache/binance_vision/metrics/SUIUSDT/2024-01-11.parquet` n=21 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-11 to 2024-01-11
+- `data/cache/binance_vision/metrics/SUSHIUSDT/2023-11-01.parquet` n=67 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-01 to 2023-11-01
+- `data/cache/binance_vision/metrics/SXPUSDT/2023-03-29.parquet` n=75 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-29 to 2023-03-29
+- `data/cache/binance_vision/metrics/THETAUSDT/2024-02-27.parquet` n=54 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-27 to 2024-02-27
+- `data/cache/binance_vision/metrics/TIAUSDT/2023-12-11.parquet` n=18 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-12-11 to 2023-12-11
+- `data/cache/binance_vision/metrics/TLMUSDT/2023-11-27.parquet` n=50 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-27 to 2023-11-27
+- `data/cache/binance_vision/metrics/TOKENUSDT/2024-06-05.parquet` n=47 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-06-05 to 2024-06-05
+- `data/cache/binance_vision/metrics/TOMOUSDT/2023-04-26.parquet` n=57 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-04-26 to 2023-04-26
+- `data/cache/binance_vision/metrics/TRBUSDT/2023-08-27.parquet` n=120 3 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-08-27 to 2023-08-27
+- `data/cache/binance_vision/metrics/TRUUSDT/2024-03-21.parquet` n=42 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-21 to 2024-03-21
+- `data/cache/binance_vision/metrics/TRXUSDT/2022-06-13.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-13 to 2022-06-13
+- `data/cache/binance_vision/metrics/UMAUSDT/2024-01-19.parquet` n=46 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-01-19 to 2024-01-19
+- `data/cache/binance_vision/metrics/UNFIUSDT/2022-06-07.parquet` n=130 3 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-07 to 2022-06-07
+- `data/cache/binance_vision/metrics/UNIUSDT/2024-02-24.parquet` n=44 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-24 to 2024-02-24
+- `data/cache/binance_vision/metrics/VETUSDT/2024-02-15.parquet` n=25 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-15 to 2024-02-15
+- `data/cache/binance_vision/metrics/WAVESUSDT/2023-06-24.parquet` n=119 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-06-24 to 2023-06-24
+- `data/cache/binance_vision/metrics/WIFUSDT/2024-03-06.parquet` n=18 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-06 to 2024-03-06
+- `data/cache/binance_vision/metrics/WLDUSDT/2023-09-07.parquet` n=47 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-07 to 2023-09-07
+- `data/cache/binance_vision/metrics/WOOUSDT/2022-06-19.parquet` n=47 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2022-06-19 to 2022-06-19
+- `data/cache/binance_vision/metrics/XEMUSDT/2023-07-12.parquet` n=49 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-12 to 2023-07-12
+- `data/cache/binance_vision/metrics/XLMUSDT/2023-07-14.parquet` n=24 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-07-14 to 2023-07-14
+- `data/cache/binance_vision/metrics/XRPUSDT/2023-03-21.parquet` n=47 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-03-21 to 2023-03-21
+- `data/cache/binance_vision/metrics/XTZUSDT/2023-10-10.parquet` n=32 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-10-10 to 2023-10-10
+- `data/cache/binance_vision/metrics/XVGUSDT/2024-02-26.parquet` n=28 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-26 to 2024-02-26
+- `data/cache/binance_vision/metrics/XVSUSDT/2023-09-08.parquet` n=46 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-09-08 to 2023-09-08
+- `data/cache/binance_vision/metrics/YFIUSDT/2023-11-17.parquet` n=53 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-17 to 2023-11-17
+- `data/cache/binance_vision/metrics/YGGUSDT/2024-03-31.parquet` n=37 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-03-31 to 2024-03-31
+- `data/cache/binance_vision/metrics/ZECUSDT/2023-02-12.parquet` n=31 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-02-12 to 2023-02-12
+- `data/cache/binance_vision/metrics/ZENUSDT/2024-02-18.parquet` n=40 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-02-18 to 2024-02-18
+- `data/cache/binance_vision/metrics/ZETAUSDT/2024-05-03.parquet` n=15 0 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2024-05-03 to 2024-05-03
+- `data/cache/binance_vision/metrics/ZILUSDT/2023-01-09.parquet` n=59 1 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-01-09 to 2023-01-09
+- `data/cache/binance_vision/metrics/ZRXUSDT/2023-11-11.parquet` n=77 2 MB 288 x 7 [sum_open_interest, sum_open_interest_value, count_toptrader_long_short_ratio, sum_toptrader_long_short_ratio, count_long_short_ratio, sum_taker_long_short_vol_ratio, time] time 2023-11-11 to 2023-11-11
+- `data/cache/binance_vision/perp_15m/BTCUSDT.parquet` n=60 567 MB 239,616 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2020-01-01 to 2026-10-31
+- `data/cache/binance_vision/perp_1h/BTCUSDT.parquet` n=657 764 MB 59,904 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2020-01-01 to 2026-10-31
+- `data/cache/binance_vision/premium_1h/ETHUSDT.parquet` n=657 537 MB 60,431 x 6 [p_open, p_high, p_low, p_close, samples, time] time 2020-01-01 to 2026-11-30
+- `data/cache/binance_vision/spot_1d/BTCUSDT.parquet` n=684 50 MB 3,390 x 8 [open, high, low, close, volume, quote_volume, trades, time] time 2017-08-17 to 2026-11-27
+- `data/cache/binance_vision/spot_1h/BTCUSDT.parquet` n=574 803 MB 81,229 x 8 [open, high, low, close, volume, quote_volume, trades, time] time 2017-08-17 to 2026-11-27
+- `data/cache/binance_vision/spot_4h/BTCUSDT.parquet` n=363 168 MB 20,322 x 8 [open, high, low, close, volume, quote_volume, trades, time] time 2017-08-17 to 2026-11-27
+- `data/cache/bounce_short/close_4h.parquet` 1 MB 42,250 x 4 [sym, hour, close, __index_level_0__] __index_level_0__ 1 to 42288
+- `data/cache/bounce_short/qv.parquet` 0 MB 40 x 512 [ETCUSDT, DASHUSDT, XTZUSDT, ATOMUSDT, ONTUSDT, IOTAUSDT, BATUSDT, VETUSDT, NEOUSDT ...] BIGTIMEUSDT 694290.082 to 611622114.
+- `data/cache/brief/idx_daily.parquet` 12 MB 934,366 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-23 to 2026-12-23
+- `data/cache/brief/idx_official.parquet` 32 MB 1,099,782 x 19 [date, code, name, prev, open, high, low, close, volume ...] date 2021-11-23 to 2026-12-23
+- `data/cache/brief/index_history.parquet` 0 MB 7,664 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 1995-06-01 to 2026-11-27
+- `data/cache/brief/outside_daily.parquet` 1 MB 22,197 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-22 to 2026-12-24
+- `data/cache/brief/predict_daily.parquet` 2 MB 26,679 x 30 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-18 to 2026-12-24
+- `data/cache/brief/week_daily.parquet` 3 MB 26,682 x 54 [ES, NQ, RTY, STOXX50, DAX, FTSE, NIKKEI, HSI, SHANGHAI ...] __index_level_0__ 1928-01-18 to 2026-12-24
+- `data/cache/brief_r11/live_predict_daily.parquet` 2 MB 26,675 x 27 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-03 to 2026-12-09
+- `data/cache/brief_r11/lse_sp500_1h.parquet` 2 MB 58,972 x 8 [time, open, high, low, close, volume, trades, __index_level_0__] time 2016-12-11 to 2026-12-07
+- `data/cache/brief_r11/snap_outside_daily.parquet` 1 MB 21,983 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-22 to 2026-12-08
+- `data/cache/brief_r11/snap_predict_daily.parquet` 1 MB 26,674 x 24 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-03 to 2026-12-08
+- `data/cache/brief_r11/yahoo_ohlc.parquet` 3 MB 76,333 x 7 [date, open, high, low, close, volume, symbol] date 1965-01-05 to 2026-12-09
+- `data/cache/coin_rotation/spot_1d.parquet` 1 MB 63,990 x 4 [sym, day, close, qv] day 2018-10-19 to 2026-12-23
+- `data/cache/crowd_clock/history.parquet` 0 MB 18,875 x 4 [day, fund, nav, aum] day 2023-12-20 to 2026-12-23
+- `data/cache/crypto_daily/macro.parquet` 0 MB 26,675 x 6 [^IXIC, DX-Y.NYB, GC=F, ^VIX, ^TNX, Date] Date 1928-01-03 to 2026-12-09
+- `data/cache/crypto_daily/recent_closes.parquet` 1 MB 1,080 x 67 [1000PEPEUSDT, AAVEUSDT, ADAUSDT, AGTUSDT, AINUSDT, AKEUSDT, APRUSDT, ARBUSDT, ARIAUSDT ...]
+- `data/cache/crypto_daily/recent_metrics.parquet` 0 MB 12,961 x 3 [oi, ls, __index_level_0__] __index_level_0__ 2026-10-25 to 2026-12-09
+- `data/cache/filing_drift/past.parquet` 1 MB 9,381 x 15 [r0, r1, r2, r3, r4, r5, r6, r7, r8 ...] day 2025-12-10 to 2026-12-23
+- `data/cache/flow_machine/hourly.parquet` 1 MB 9,847 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-10-03 to 2026-12-23
+- `data/cache/flow_v2/funding.parquet` 1 MB 82 x 856 [0GUSDT, 1000000MOGUSDT, 1000BONKUSDC, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDC ...] BIGTIMEUSDT -0.1176702 to 0.00030000
+- `data/cache/flow_v2/metrics.parquet` 1 MB 14,622 x 7 [sym, day, oi, oiv, ls, tta, src] day 2026-10-03 to 2026-12-23
+- `data/cache/horizons/idx_long.parquet` 17 MB 2,665,066 x 4 [close, volume, code, date] date 2000-03-30 to 2026-12-23
+- `data/cache/idx_panel/bars.parquet` 8 MB 669,317 x 9 [day, open, high, low, close, volume, div, split, sym] day 2023-07-12 to 2026-12-23
+- `data/cache/kaggle_ihsg/hourly/UNTR.csv` n=806 168 MB
+- `data/cache/kaggle_ihsg/minutes/ITMG.csv` n=787 3,769 MB
+- `data/cache/lean_okx/ratios.parquet` 1 MB 50,731 x 6 [venue, sym, day, ttp, tta, ls] day 2026-08-01 to 2026-12-23
+- `data/cache/learn/capm/Y-NVDA.csv` n=168 41 MB
+- `data/cache/learn/fundamentals/yahoo-_GSPC.csv` n=107 36 MB
+- `data/cache/learn/optionsflow/index-VIX.csv` 0 MB
+- `data/cache/learn/stochastic/BINANCE-BTCUSDT_1h_2021-01-01_2026-11-24.csv.gz` n=49 7 MB
+- `data/cache/liq/bybit-BTCUSDT-kline.parquet` 2 MB 59,578 x 6 [open, high, low, close, volume, t]
+- `data/cache/liq/bybit-BTCUSDT-oi.parquet` 1 MB 59,578 x 2 [oi, t]
+- `data/cache/liq/bybit-ETHUSDT-kline.parquet` 2 MB 51,843 x 6 [open, high, low, close, volume, t]
+- `data/cache/liq/bybit-ETHUSDT-oi.parquet` 1 MB 51,843 x 2 [oi, t]
+- `data/cache/liq/bybit-SOLUSDT-kline.parquet` 1 MB 51,842 x 6 [open, high, low, close, volume, t]
+- `data/cache/liq/bybit-SOLUSDT-oi.parquet` 1 MB 51,842 x 2 [oi, t]
+- `data/cache/lit_amd/raw/GBPUSD_1m_2022.parquet` n=60 347 MB 366,826 x 7 [time, open, high, low, close, volume, trades] time 2022-01-02 to 2022-12-30
+- `data/cache/miner_all/days.parquet` 6 MB 236,494 x 8 [sym, day, open, high, low, close, qv, taker] day 2025-09-30 to 2026-12-23
+- `data/cache/miner_all/funding.parquet` 2 MB 440 x 935 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT -0.1176702 to 0.00030000
+- `data/cache/miner_all/hours.parquet` 13 MB 115,968 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-02-17 to 2026-12-23
+- `data/cache/miner_all/spot.parquet` 1 MB 78,510 x 5 [sym, day, s_close, s_qv, s_tb] day 2026-02-17 to 2026-12-23
+- `data/cache/ml_crypto/days.parquet` 3 MB 117,371 x 7 [sym, day, high, low, close, qv, taker] day 2026-05-06 to 2026-12-23
+- `data/cache/ml_crypto/hours.parquet` 2 MB 21,833 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-10-25 to 2026-12-23
+- `data/cache/quant/alfred/PPIACO-2026-11-30.csv` n=2824 7 MB
+- `data/cache/round10_event_shorts/perp_1h/ANTUSDT.parquet` 1 MB 21,196 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2021-12-27 to 2024-05-28
+- `data/cache/round10_event_shorts/perp_1h/DUSDT.parquet` 1 MB 15,854 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2025-01-09 to 2026-10-31
+- `data/cache/round10_event_shorts/perp_1h/MDTUSDT.parquet` 1 MB 29,067 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2023-06-30 to 2026-10-31
+- `data/cache/round10_event_shorts/perp_1m/KEYUSDT-2024-10-03.parquet` n=59 3 MB 1,440 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2024-10-03 to 2024-10-03
+- `data/cache/round11_baskets/fund_signal_design.npz` 8 MB
+- `data/cache/round11_baskets/fund_signal_full.npz` 26 MB
+- `data/cache/round11_baskets/panel_full.parquet` 25 MB 2,496 x 4600 [('open', '0GUSDT'), ('open', '1000000BOBUSDT'), ('open', '1000000MOGUSDT'), ('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000CATUSDT'), ('open', '1000CHEEMSUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT') ...] ('open', 'BIGTIMEUSDT') 0.004782 to 0.8291
+- `data/cache/round11_korean_notices/perp_1m/AXSUSDT-2021-04-05.parquet` n=290 16 MB 1,440 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2021-04-05 to 2021-04-05
+- `data/cache/round11_positioning/panel_design.parquet` 11 MB 1,643 x 1783 [('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT'), ('open', '1000PEPEUSDT'), ('open', '1000RATSUSDT'), ('open', '1000SATSUSDT'), ('open', '1000SHIBUSDT'), ('open', '1000XECUSDT') ...] ('open', 'BIGTIMEUSDT') 0.1079 to 0.8291
+- `data/cache/round11_positioning/panel_full.parquet` 29 MB 2,496 x 3961 [('open', '0GUSDT'), ('open', '1000000BOBUSDT'), ('open', '1000000MOGUSDT'), ('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000CATUSDT'), ('open', '1000CHEEMSUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT') ...] ('open', 'BIGTIMEUSDT') 0.004782 to 0.8291
+- `data/cache/round11_positioning/binance_daily/LTCUSDT.parquet` n=558 32 MB 1,796 x 21 [day, rows, last_ts, oi_last, oi_mean, oi_n, oiv_last, oiv_mean, oiv_n ...] day 2021-12-01 to 2026-10-31
+- `data/cache/round11_positioning/bybit/BTCUSDT.parquet` n=532 16 MB 2,280 x 4 [oi, buy, sell, __index_level_0__] __index_level_0__ 2020-08-05 to 2026-11-01
+- `data/cache/round11_probe/binance_vision/bookDepth_BTC_2023-01-01.zip` 0 MB
+- `data/cache/round12/BINANCE-LITUSDT.P_1m.parquet` n=560 58 MB 14,009 x 7 [open, high, low, close, volume, taker, time] time 2026-11-28 to 2026-12-08
+- `data/cache/round12_delist/fapi/PAXGUSDT_1h_2025022700.parquet` n=45 5 MB 14,940 x 6 [open, high, low, close, quote_volume, time] time 2025-03-27 to 2026-12-09
+- `data/cache/round13_crypto/perp_1m/BTCUSDT.parquet` 176 MB 3,651,840 x 9 [open, high, low, close, volume, quote_volume, trades, tb_quote, time] time 2020-01-01 to 2026-12-10
+- `data/cache/round13_crypto/perp_1m/ETHUSDT.parquet` 165 MB 3,651,840 x 9 [open, high, low, close, volume, quote_volume, trades, tb_quote, time] time 2020-01-01 to 2026-12-10
+- `data/cache/round13_crypto/raw/BTCUSDT/BTCUSDT-1m-2021-05.zip` n=92 156 MB
+- `data/cache/round13_crypto/raw/ETHUSDT/ETHUSDT-1m-2021-05.zip` n=92 156 MB
+- `data/cache/round4_bars/NASDAQ-AAPL_1d.parquet` n=171 30 MB 4,504 x 6 [open, high, low, close, volume, time] time 2009-01-02 to 2026-11-27
+- `data/cache/screener/today/2026-12-24.jsonl` 6 MB
+- `data/cache/screener/today/2026-12-25.jsonl` 2 MB
+- `data/cache/stock_analysis_probe/yf_BBRI.JK_hist.csv` n=23 1 MB
+- `data/cache/stock_analysis_probe/idx_lq45_incidental_20261111.zip` 1 MB
+- `data/cache/unlock_short/files/celo/2026-12-22.json.gz` 0 MB
+- `data/cache/unlock_short/files/convex-finance/2026-12-22.json.gz` 0 MB
+- `data/cache/unlock_short/files/filecoin/2026-12-22.json.gz` 1 MB
+- `data/cache/unlock_short/files/initia/2026-12-22.json.gz` 0 MB
+- `data/cache/unlock_short/files/lista-dao/2026-12-22.json.gz` 0 MB
+- `data/cache/unlock_short/files/the-graph/2026-12-22.json.gz` 0 MB
+- `data/cache/us_engine/history.parquet` 0 MB 9,929 x 7 [QQQ, BTC-USD, SPY, TLT, GLD, SMH, __index_level_0__] __index_level_0__ 1993-01-29 to 2026-12-23
+- `data/cache/watched_winners/us_bars.parquet` 7 MB 477,017 x 9 [day, open, high, low, close, volume, div, split, sym] day 2025-08-01 to 2026-12-24
+- `data/cache/watched_winners/views.sqlite` 9 MB
+- `data/cache/watched_winners/wire/mini/round17/data/close.parquet` 1 MB 140 x 539 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT ...] binance:BIGTIMEUSDT 0.03031 to 0.07105
+- `data/cache/watched_winners/wire/mini/round17/data/fund_pnl.parquet` 1 MB 140 x 539 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT ...] binance:BIGTIMEUSDT -0.0029949 to 0.00030000
+- `data/cache/watched_winners/wire/mini/round17/data/open.parquet` 1 MB 140 x 539 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT ...] binance:BIGTIMEUSDT 0.03031 to 0.07105
+- `data/cache/watched_winners/wire/mini/round17/data/qv.parquet` 1 MB 140 x 539 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT ...] binance:BIGTIMEUSDT 1190000.0 to 123000000.
+- `data/cache/watched_winners/wire/mini/round19/review_idx52w/data/panel.npz` 1 MB
+- `data/cache/watched_winners/wire/round17/data/close.parquet` 4 MB 2,548 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00378599 to 0.82889997
+- `data/cache/watched_winners/wire/round17/data/fund_pnl.parquet` 3 MB 2,549 x 854 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.1196846 to 0.00607659
+- `data/cache/watched_winners/wire/round17/data/open.parquet` 4 MB 2,548 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00378499 to 0.82910001
+- `data/cache/watched_winners/wire/round17/data/qv.parquet` 4 MB 2,548 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 579124.875 to 1852219392
+
+## scripts/research/round16
+
+- `scripts/research/round16/p2_crypto/out/prove_x1_pairs.csv` 1 MB
+- `scripts/research/round16/p2_crypto/out/v0_x1_design.parquet` 26 MB 309,807 x 28 [sym, exchange, day, j, side, g_fill, g_exit, entry, exit ...] day 14 to 1095
+- `scripts/research/round16/p2_crypto/out/v0_x1_design_2x.parquet` 26 MB 309,807 x 28 [sym, exchange, day, j, side, g_fill, g_exit, entry, exit ...] day 14 to 1095
+- `scripts/research/round16/p2_crypto/out/v0_x1_design_ctl.parquet` 23 MB 280,150 x 28 [sym, exchange, day, j, side, g_fill, g_exit, entry, exit ...] day 14 to 1095
+- `scripts/research/round16/p2_crypto/out/passes/X1-p5b_choose.parquet` n=59 317 MB 163,125 x 28 [sym, exchange, day, j, side, g_fill, g_exit, entry, exit ...] day 14 to 1064
+- `scripts/research/round16/p2_data/sanity_symbols.csv` 0 MB
+- `scripts/research/round16/p2_data/universe.csv` 1 MB
+- `scripts/research/round16/p2_data/binance/15m/BTCUSDT.parquet` n=682 2,777 MB 242,496 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2020-01-01 to 2026-11-30
+- `scripts/research/round16/p2_data/binance/1h/BTCUSDT.parquet` n=682 802 MB 60,624 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2020-01-01 to 2026-11-30
+- `scripts/research/round16/p2_data/binance/_tradfi_era/15m/MDTUSDT.parquet` 1 MB 88,339 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2024-05-16 to 2026-11-30
+- `scripts/research/round16/p2_data/binance/funding/LPTUSDT.parquet` n=679 37 MB 9,885 x 2 [rate, t]
+- `scripts/research/round16/p2_data/bybit/15m/BOBAUSDT.parquet` n=190 283 MB 163,055 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2022-04-07 to 2026-11-30
+- `scripts/research/round16/p2_data/bybit/1h/BOBAUSDT.parquet` n=190 87 MB 40,764 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2022-04-07 to 2026-11-30
+- `scripts/research/round16/p2_data/bybit/funding/SOLAYERUSDT.parquet` n=189 4 MB 9,923 x 2 [rate, t]
+- `scripts/research/round16/p2_nq/ref_S1_v5_ES.csv` 0 MB
+- `scripts/research/round16/p2_nq/ref_S1_v5_NQ.csv` 0 MB
+- `scripts/research/round16/p2_nq/out/v0_I1g3_all.parquet` n=19 4 MB 4,111 x 23 [day, sig_t, entry_t, side, entry, risk, ub, lb, vwap ...] day 2017-01-23 to 2026-12-11
+- `scripts/research/round16/w1_nq/ref_I1g3_ES.csv` 0 MB
+- `scripts/research/round16/w1_nq/ref_I1g3_NQ.csv` 0 MB
+- `scripts/research/round16/w1_nq/out/r1/I4_design.parquet` n=50 11 MB 18,042 x 25 [sig_t, entry_t, side, entry, risk, inst, dec_close, check, day ...] day 14 to 1545
+- `scripts/research/round16/w1_nq/out/r2/I1g3_design_2x.parquet` n=22 3 MB 2,472 x 25 [sig_t, entry_t, side, entry, risk, inst, dec_close, check, day ...] day 14 to 1545
+- `scripts/research/round16/w2_crypto/data/perp_1m/SOLUSDT.parquet` 124 MB 3,281,340 x 9 [open, high, low, close, volume, quote_volume, trades, tb_quote, t]
+- `scripts/research/round16/w2_crypto/data/raw_sol/SOLUSDT-1m-2025-10.zip` n=90 120 MB
+- `scripts/research/round16/w2_crypto/out/paper_trades_feat.csv` 0 MB
+- `scripts/research/round16/w2_crypto/out/f1/V04_k2.parquet` n=24 83 MB 114,676 x 20 [sym, day, j, side, g_fill, g_exit, entry, exit, S ...] day 14 to 2533
+- `scripts/research/round16/w2_crypto/out/f4/V41_k1.parquet` 4 MB 36,333 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V41_k2.parquet` 4 MB 36,483 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V42_k1.parquet` 3 MB 32,448 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V42_k2.parquet` 4 MB 32,647 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V43_k1.parquet` 6 MB 56,131 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V43_k2.parquet` 6 MB 56,624 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V44_k1.parquet` 4 MB 43,883 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w2_crypto/out/f4/V44_k2.parquet` 4 MB 43,883 x 19 [D, filled, fill_min, exit_min, side, entry, exit, S, why ...] time 2020-01-08 to 2026-12-09
+- `scripts/research/round16/w3_idx/out/a_daily_trades.parquet` 43 MB 1,269,812 x 21 [strat, kind, k, sym, sig_day, entry_day, exit_day, r, pct ...] sig_day 2000-05-24 to 2026-12-10
+- `scripts/research/round16/w3_idx/out/a_hourly_design.parquet` 20 MB 455,962 x 23 [strat, kind, k, sym, sig_time, sig_day, entry_time, exit_time, r ...] sig_time 2024-12-24 to 2026-11-27
+- `scripts/research/round16/w3_idx/out/a_hourly_replay.parquet` 18 MB 391,734 x 23 [strat, kind, k, sym, sig_time, sig_day, entry_time, exit_time, r ...] sig_time 2020-05-11 to 2023-01-06
+- `scripts/research/round16/w3_idx/out/b_trades.parquet` 1 MB 35,962 x 15 [strategy, k, sym, sig_day, entry_day, exit_day, entry, stop, r ...] sig_day 2002-02-15 to 2026-11-30
+- `scripts/research/round16/w3_idx/out/c_random.parquet` 0 MB 180,905 x 3 [sym, day, kind] day 2001-05-18 to 2026-12-11
+- `scripts/research/round16/w3_idx/out/c_rs.parquet` 2 MB 5,415,156 x 3 [day, sym, rs] day 2000-03-30 to 2026-12-11
+- `scripts/research/round16/w3_idx/out/c_signals.parquet` 1 MB 469,596 x 4 [sym, day, band, kind] day 2000-06-19 to 2026-12-11
+- `scripts/research/round16/w3_idx/out/c_trades_real.parquet` 2 MB 53,419 x 15 [sig_day, entry_day, exit_day, r, pct, bars, reason, entry, stop ...] sig_day 2001-05-21 to 2026-12-10
+- `scripts/research/round16/w3_idx/out/c_trades_rnd.parquet` 3 MB 72,083 x 14 [sig_day, entry_day, exit_day, r, pct, bars, reason, entry, stop ...] sig_day 2001-05-23 to 2026-12-10
+
+## scripts/research/round17
+
+- `scripts/research/round17/data/close.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00386000 to 0.82889997
+- `scripts/research/round17/data/fund.parquet` 3 MB 2,526 x 854 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.1176702 to 0.00605852
+- `scripts/research/round17/data/fund_pnl.parquet` 3 MB 2,527 x 854 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.1196846 to 0.00607659
+- `scripts/research/round17/data/high.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00404299 to 0.99659997
+- `scripts/research/round17/data/low.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00380600 to 0.71679997
+- `scripts/research/round17/data/nbars.parquet` 1 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 10.0 to 24.0
+- `scripts/research/round17/data/open.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.00386200 to 0.82910001
+- `scripts/research/round17/data/qv.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 579124.875 to 1852219392
+- `scripts/research/round17/data/taker.parquet` 4 MB 2,526 x 857 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.41440325 to 0.54343694
+- `scripts/research/round17/fast/events_design.csv` 1 MB
+- `scripts/research/round17/gap/all1m_design.csv` n=27 1 MB
+- `scripts/research/round17/gap/cache/design.npz` 443 MB
+- `scripts/research/round17/gap/cache/plow_design.npz` 34 MB
+- `scripts/research/round17/gap/cache/plow_sealed.npz` 48 MB
+- `scripts/research/round17/gap/cache/sealed.npz` 383 MB
+- `scripts/research/round17/gap/cache/bybit1m_s.parquet` n=17 20 MB 432,000 x 6 [sym, day, t, bo, bc, bq] day 2021-05-19 to 2023-06-05
+- `scripts/research/round17/gap/cache/bybit_design/BTCUSDT.parquet` n=681 133 MB 26,280 x 6 [open, high, low, close, turnover, t]
+- `scripts/research/round17/intraday/cache/exec_d.npz` 14 MB
+- `scripts/research/round17/intraday/cache/exec_s.npz` 5 MB
+- `scripts/research/round17/intraday/cache/s_quote_volume.parquet` n=14 441 MB 27,768 x 826 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT ...] binance:BIGTIMEUSDT -0.0 to 205394512.
+- `scripts/research/round17/intraday/out/final_d_trades.csv` n=16 1 MB
+- `scripts/research/round17/review/cache/qv.parquet` n=25 98 MB 2,527 x 683 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 579124.878 to 1852219363
+- `scripts/research/round17/venue/data/bn_usdc_1h/1000PEPEUSDC.parquet` n=42 36 MB 23,968 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/bn_usdc_fund/ENAUSDC.parquet` n=42 2 MB 5,659 x 2 [rate, t]
+- `scripts/research/round17/venue/data/bybit_1d/BTCUSDT.parquet` n=643 35 MB 2,442 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/bybit_1h/BTCUSDT.parquet` n=31 53 MB 58,598 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/bybit_dated/ETHUSDT-27MAR26.parquet` n=92 21 MB 8,568 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/bybit_fund/STXUSDT.parquet` n=644 33 MB 13,745 x 2 [rate, t]
+- `scripts/research/round17/venue/data/bybit_usdc_1h/BTCPERP.parquet` n=34 24 MB 42,766 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/bybit_usdc_fund/BTCPERP.parquet` n=34 1 MB 5,345 x 2 [rate, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/ADAUSD_PERP.parquet` 3 MB 54,809 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/BCHUSD_PERP.parquet` 2 MB 54,497 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/BNBUSD_PERP.parquet` 3 MB 54,928 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/BTCUSD_PERP.parquet` 3 MB 55,169 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/DOTUSD_PERP.parquet` 2 MB 54,833 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/ETHUSD_PERP.parquet` 3 MB 55,001 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/LINKUSD_PERP.parquet` 2 MB 54,977 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/LTCUSD_PERP.parquet` 2 MB 54,497 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/SOLUSD_PERP.parquet` 2 MB 45,885 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/cm_perp_1h/XRPUSD_PERP.parquet` 2 MB 54,473 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/dated_cm/ADAUSD_211231.parquet` n=197 36 MB 4,537 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/dated_um/ETHUSDT_251226.parquet` n=50 8 MB 4,967 x 7 [open, high, low, close, volume, quote_volume, t]
+- `scripts/research/round17/venue/data/hl_1d_all/DOGE.parquet` n=153 6 MB 1,310 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 2023-05-01 to 2026-11-30
+- `scripts/research/round17/venue/data/hl_1d_design/DOGE.parquet` n=58 2 MB 670 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 2023-05-01 to 2025-02-28
+- `scripts/research/round17/venue/data/hl_1d_sealed/FARTCOIN.parquet` n=148 5 MB 640 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 2025-03-01 to 2026-11-30
+- `scripts/research/round17/venue/data/hl_fund_all/SOL.parquet` n=111 25 MB 30,606 x 2 [rate, __index_level_0__] __index_level_0__ 2023-05-12 to 2026-11-30
+- `scripts/research/round17/venue/data/hl_fund_design/DOGE.parquet` n=54 8 MB 15,246 x 2 [rate, __index_level_0__] __index_level_0__ 2023-05-12 to 2025-02-28
+- `scripts/research/round17/venue/data/hl_fund_sealed/TRUMP.parquet` n=98 17 MB 15,288 x 2 [rate, __index_level_0__] __index_level_0__ 2025-03-04 to 2026-11-30
+
+## scripts/research/round18
+
+- `scripts/research/round18/audit/cache/repo/config/crypto_hourly_model.json.gz` 0 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/BINANCE-BTCUSDT_15m_17b0d611b816.csv` n=11280 1,708 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/idx_daily.parquet` 12 MB 932,661 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-23 to 2026-12-21
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/idx_official.parquet` 31 MB 1,097,890 x 19 [date, code, name, prev, open, high, low, close, volume ...] date 2021-11-23 to 2026-12-21
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/index_history.parquet` 0 MB 7,664 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 1995-06-01 to 2026-11-27
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/outside_daily.parquet` 1 MB 22,147 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-22 to 2026-12-21
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/predict_daily.parquet` 2 MB 26,679 x 30 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-16 to 2026-12-22
+- `scripts/research/round18/audit/cache/repo/data/cache/brief/week_daily.parquet` 3 MB 26,680 x 54 [ES, NQ, RTY, STOXX50, DAX, FTSE, NIKKEI, HSI, SHANGHAI ...] __index_level_0__ 1928-01-09 to 2026-12-15
+- `scripts/research/round18/audit/cache/repo/data/cache/brief_r11/live_predict_daily.parquet` 2 MB 26,675 x 27 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-03 to 2026-12-09
+- `scripts/research/round18/audit/cache/repo/data/cache/brief_r11/lse_sp500_1h.parquet` 2 MB 58,972 x 8 [time, open, high, low, close, volume, trades, __index_level_0__] time 2016-12-11 to 2026-12-07
+- `scripts/research/round18/audit/cache/repo/data/cache/brief_r11/snap_outside_daily.parquet` 1 MB 21,983 x 7 [open, high, low, close, volume, date, symbol] date 2021-11-22 to 2026-12-08
+- `scripts/research/round18/audit/cache/repo/data/cache/brief_r11/snap_predict_daily.parquet` 1 MB 26,674 x 24 [^JKSE, ^GSPC, ^IXIC, EEM, EIDO, HYG, CL=F, GC=F, HG=F ...] Date 1928-01-03 to 2026-12-08
+- `scripts/research/round18/audit/cache/repo/data/cache/brief_r11/yahoo_ohlc.parquet` 3 MB 76,333 x 7 [date, open, high, low, close, volume, symbol] date 1965-01-05 to 2026-12-09
+- `scripts/research/round18/audit/cache/repo/data/cache/crypto_daily/macro.parquet` 0 MB 26,675 x 6 [^IXIC, DX-Y.NYB, GC=F, ^VIX, ^TNX, Date] Date 1928-01-03 to 2026-12-09
+- `scripts/research/round18/audit/cache/repo/data/cache/crypto_daily/recent_closes.parquet` 1 MB 1,080 x 67 [1000PEPEUSDT, AAVEUSDT, ADAUSDT, AGTUSDT, AINUSDT, AKEUSDT, APRUSDT, ARBUSDT, ARIAUSDT ...]
+- `scripts/research/round18/audit/cache/repo/data/cache/crypto_daily/recent_metrics.parquet` 0 MB 12,961 x 3 [oi, ls, __index_level_0__] __index_level_0__ 2026-10-25 to 2026-12-09
+- `scripts/research/round18/audit/cache/repo/data/cache/learn/capm/Y-NVDA.csv` n=168 41 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/learn/fundamentals/yahoo-_GSPC.csv` n=106 36 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/learn/optionsflow/index-VIX.csv` 0 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/learn/stochastic/BINANCE-BTCUSDT_1h_2021-01-01_2026-11-24.csv.gz` n=49 7 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-BTCUSDT-kline.parquet` 2 MB 54,783 x 6 [open, high, low, close, volume, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-BTCUSDT-oi.parquet` 1 MB 54,783 x 2 [oi, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-ETHUSDT-kline.parquet` 2 MB 51,843 x 6 [open, high, low, close, volume, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-ETHUSDT-oi.parquet` 1 MB 51,843 x 2 [oi, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-SOLUSDT-kline.parquet` 1 MB 51,842 x 6 [open, high, low, close, volume, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/liq/bybit-SOLUSDT-oi.parquet` 1 MB 51,842 x 2 [oi, t]
+- `scripts/research/round18/audit/cache/repo/data/cache/quant/alfred/PPIACO-2026-11-30.csv` n=2824 7 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/round10_event_shorts/perp_1h/ANTUSDT.parquet` 1 MB 21,196 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2021-12-27 to 2024-05-28
+- `scripts/research/round18/audit/cache/repo/data/cache/round10_event_shorts/perp_1h/DUSDT.parquet` 1 MB 15,854 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2025-01-09 to 2026-10-31
+- `scripts/research/round18/audit/cache/repo/data/cache/round10_event_shorts/perp_1h/MDTUSDT.parquet` 1 MB 29,067 x 8 [open, high, low, close, volume, quote_volume, taker, time] time 2023-06-30 to 2026-10-31
+- `scripts/research/round18/audit/cache/repo/data/cache/round10_event_shorts/perp_1m/KEYUSDT-2024-10-03.parquet` n=59 3 MB 1,440 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2024-10-03 to 2024-10-03
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_baskets/fund_signal_design.npz` 8 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_baskets/fund_signal_full.npz` 26 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_baskets/panel_full.parquet` 25 MB 2,496 x 4600 [('open', '0GUSDT'), ('open', '1000000BOBUSDT'), ('open', '1000000MOGUSDT'), ('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000CATUSDT'), ('open', '1000CHEEMSUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT') ...] ('open', 'BIGTIMEUSDT') 0.004782 to 0.8291
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_korean_notices/perp_1m/AXSUSDT-2021-04-05.parquet` n=290 16 MB 1,440 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2021-04-05 to 2021-04-05
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_positioning/panel_design.parquet` 11 MB 1,643 x 1783 [('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT'), ('open', '1000PEPEUSDT'), ('open', '1000RATSUSDT'), ('open', '1000SATSUSDT'), ('open', '1000SHIBUSDT'), ('open', '1000XECUSDT') ...] ('open', 'BIGTIMEUSDT') 0.1079 to 0.8291
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_positioning/panel_full.parquet` 29 MB 2,496 x 3961 [('open', '0GUSDT'), ('open', '1000000BOBUSDT'), ('open', '1000000MOGUSDT'), ('open', '1000BONKUSDT'), ('open', '1000BTTCUSDT'), ('open', '1000CATUSDT'), ('open', '1000CHEEMSUSDT'), ('open', '1000FLOKIUSDT'), ('open', '1000LUNCUSDT') ...] ('open', 'BIGTIMEUSDT') 0.004782 to 0.8291
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_positioning/binance_daily/LTCUSDT.parquet` n=558 32 MB 1,796 x 21 [day, rows, last_ts, oi_last, oi_mean, oi_n, oiv_last, oiv_mean, oiv_n ...] day 2021-12-01 to 2026-10-31
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_positioning/bybit/BTCUSDT.parquet` n=532 16 MB 2,280 x 4 [oi, buy, sell, __index_level_0__] __index_level_0__ 2020-08-05 to 2026-11-01
+- `scripts/research/round18/audit/cache/repo/data/cache/round11_probe/binance_vision/bookDepth_BTC_2023-01-01.zip` 0 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/round12/BINANCE-LITUSDT.P_1m.parquet` n=560 58 MB 14,009 x 7 [open, high, low, close, volume, taker, time] time 2026-11-28 to 2026-12-08
+- `scripts/research/round18/audit/cache/repo/data/cache/round12_delist/fapi/PAXGUSDT_1h_2025022700.parquet` n=45 5 MB 14,940 x 6 [open, high, low, close, quote_volume, time] time 2025-03-27 to 2026-12-09
+- `scripts/research/round18/audit/cache/repo/data/cache/round4_bars/NASDAQ-AAPL_1d.parquet` n=171 30 MB 4,504 x 6 [open, high, low, close, volume, time] time 2009-01-02 to 2026-11-27
+- `scripts/research/round18/audit/cache/repo/data/cache/screener/today/2026-12-21.jsonl` 2 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/screener/today/2026-12-22.jsonl` 1 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/stock_analysis_probe/yf_BBRI.JK_hist.csv` n=23 1 MB
+- `scripts/research/round18/audit/cache/repo/data/cache/stock_analysis_probe/idx_lq45_incidental_20261111.zip` 1 MB
+- `scripts/research/round18/audit/cache/runs/idx-daily-prior-day-high-break__bps10_old.parquet` n=109 26 MB 10,524 x 30 [entry_time, exit_time, side, entry, exit, stop, target, qty, pnl ...] entry_time 2010-02-02 to 2026-09-25
+- `scripts/research/round18/idx_core/cache/design_trades.parquet` 0 MB 1,654 x 40 [s, e, x, j, raw, cost, at, xp, ret ...] __index_level_0__ 0 to 598
+- `scripts/research/round18/idx_core/out/sealed_alt_F1.parquet` n=21 2 MB 1,675 x 16 [0, 1, 2, 3, 4, 5, 6, 7, 8 ...] day 2020-01-02 to 2026-12-11
+- `scripts/research/round18/idx_new/cache/ss_202109.parquet` n=101 24 MB 16,525 x 23 [code, prev, open, first, high, low, close, volume, value ...] date 2021-09-01 to 2021-09-30
+- `scripts/research/round18/models/cache/scale_IHSG.parquet` 0 MB 5,852 x 7 [C0, C1, C2, C3, C5, C6, Date] Date 1996-01-02 to 2019-12-30
+- `scripts/research/round18/review_f2/out/cumttm.parquet` 0 MB 13,298 x 5 [code, fs, ttm, cumttm, __index_level_0__] __index_level_0__ 355 to 19184
+- `scripts/research/round18/review_gap/cache/unseen_days.csv` 1 MB
+- `scripts/research/round18/review_gap/cache/sealed_ph.npy` n=22 868 MB
+- `scripts/research/round18/review_gap/cache/sealed_x1m.parquet` n=24 235 MB 1,048,320 x 12 [t, po, ph, pl, pc, pq, so, sh, sl ...]
+- `scripts/research/round18/shock/cache/h_design.npz` 187 MB
+- `scripts/research/round18/shock/cache/h_sealed.npz` 799 MB
+- `scripts/research/round18/shock/cache/W_design.parquet` 1 MB 1,461 x 223 [binance:1000BONKUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT, binance:1000SHIBUSDT, binance:1000XECUSDT, binance:1INCHUSDT, binance:AAVEUSDT, binance:ACHUSDT ...] binance:BIGTIMEUSDT -0.0207504 to 0.00084585
+- `scripts/research/round18/shock/cache/W_sealed.parquet` 2 MB 2,526 x 550 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT, binance:1000RATSUSDT, binance:1000SATSUSDT ...] binance:BIGTIMEUSDT -0.0415235 to 0.00553754
+- `scripts/research/round18/shock/cache/flow_design.parquet` 1 MB 35,064 x 4 [pnl, gross, side, __index_level_0__] __index_level_0__ 2020-01-01 to 2023-12-31
+- `scripts/research/round18/shock/cache/top_sealed.parquet` 0 MB 2,526 x 550 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000BONKUSDT, binance:1000CATUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT, binance:1000RATSUSDT, binance:1000SATSUSDT ...] binance:BIGTIMEUSDT False to True
+- `scripts/research/round18/shock/cache/dec/AIOTUSDT-2026-12-10.parquet` n=1600 9 MB 24 x 6 [t, open, high, low, close, q]
+- `scripts/research/round18/shock/cache/depth/BTCUSDT-2023-12-12.parquet` n=363 16 MB 1,440 x 5 [nm5, nm1, n1, n5, timestamp] timestamp 2023-12-12 to 2023-12-13
+- `scripts/research/round18/sleeves/cache/facts_design/b2.parquet` n=32 32 MB 1,461 x 288 [binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT, binance:1000PEPEUSDT, binance:1000SHIBUSDT, binance:1000XECUSDT, binance:1INCHUSDT, binance:AAVEUSDT ...] binance:BIGTIMEUSDT 1.30822218 to 0.00357179
+- `scripts/research/round18/sleeves/cache/facts_full/b2.parquet` n=34 108 MB 2,526 x 855 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 1.21786433 to 0.01005630
+- `scripts/research/round18/sleeves/cache/spot_design/DOGEUSDT.parquet` n=401 16 MB 1,461 x 5 [close, qv, n, tbq, 0]
+- `scripts/research/round18/sleeves/cache/spot_sealed/FLOKIUSDT.parquet` n=632 19 MB 1,065 x 5 [close, qv, n, tbq, 0]
+- `scripts/research/round18/world/cache/design_AdjClose.parquet` n=16 15 MB 6,451 x 58 [BIL, DBA, DBB, EEM, EFA, EWA, EWC, EWD, EWG ...] Date 1993-01-04 to 2017-12-29
+
+## scripts/research/round19
+
+- `scripts/research/round19/autopsy/data/dipgrid.parquet` 2 MB 2,526 x 97 [0, 1, 2, 3, 4, 5, 6, 7, 8 ...] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round19/autopsy/data/plans_intraday_k24.parquet` 28 MB 707,093 x 20 [coin, side, t_dec, level, L, stop, close, perp, atr ...] L_hold_exit_ts 1577844000 to 1795820400
+- `scripts/research/round19/autopsy/data/plans_swing_k1.parquet` 4 MB 73,808 x 20 [coin, side, t_dec, level, L, stop, close, perp, atr ...] L_hold_exit_ts 1578070800 to 1795820400
+- `scripts/research/round19/autopsy/data/pred_intraday.parquet` 8 MB 509,968 x 5 [coin, side, t_dec, pred, __index_level_0__] __index_level_0__ 0 to 707092
+- `scripts/research/round19/autopsy/data/pred_swing.parquet` 1 MB 53,486 x 5 [coin, side, t_dec, pred, __index_level_0__] __index_level_0__ 0 to 73807
+- `scripts/research/round19/autopsy/data/swing_fills.parquet` 7 MB 54,735 x 31 [coin, side, t_dec, level, L, stop, close, atr, L_hold_filled ...] L_hold_fill_ts 1577980800 to 1795816800
+- `scripts/research/round19/autopsy/data/m1/BINANCE-EVAAUSDT.P.parquet` n=301 60 MB 15,840 x 7 [t, o, h, l, c, v, __index_level_0__] __index_level_0__ 1 to 1440
+- `scripts/research/round19/events/data/casc_paths.npz` 2 MB
+- `scripts/research/round19/events/data/m1_paths.npz` 9 MB
+- `scripts/research/round19/events/data/basket_1h.parquet` 2 MB 59,880 x 3 [1-40, 41-100, __index_level_0__] __index_level_0__ 2020-02-01 to 2026-11-30
+- `scripts/research/round19/events/data/cascade_chain.parquet` 0 MB 43,080 x 2 [ret, __index_level_0__] __index_level_0__ 2022-01-01 to 2026-11-30
+- `scripts/research/round19/events/data/fund_events.parquet` 4 MB 30,074 x 18 [sym, t, rate, gap, qv24, p24, p1, r1, r2 ...] __index_level_0__ 0 to 333
+- `scripts/research/round19/events/data/fund_path.parquet` 3 MB 17,416 x 21 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...] __index_level_0__ 0 to 266
+- `scripts/research/round19/events/data/idx_daily.parquet` 1 MB 10,911 x 22 [ID, US, NQ, HK, JP, KR, TW, SG, MY ...] __index_level_0__ 1990-01-02 to 2026-12-22
+- `scripts/research/round19/events/data/m1_events.parquet` 1 MB 4,929 x 20 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...]
+- `scripts/research/round19/events/data/idx_ann/2024-04.parquet` n=42 10 MB 9,819 x 7 [Id2, TglPengumuman, code, JudulPengumuman, PerihalPengumuman, Form_Id, JenisPengumuman]
+- `scripts/research/round19/events/data/m1/RAVEUSDT_2026-04-18.parquet` n=2842 156 MB 1,440 x 6 [t, o, h, l, c, qv]
+- `scripts/research/round19/events/data/peg/BTCUSDT.parquet` n=38 28 MB 69,325 x 6 [o, h, l, c, qv, t]
+- `scripts/research/round19/flowbook/data/exec_buy_1h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/exec_buy_4h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/exec_buy_8h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/exec_sell_1h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/exec_sell_4h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/exec_sell_8h.npy` 7 MB
+- `scripts/research/round19/flowbook/data/raw.npz` 124 MB
+- `scripts/research/round19/flowbook/data/long.parquet` n=21 58 MB 219,097 x 77 [d, s, tk1, tk3, tk7, tk14, tk28, nf3, nf7 ...]
+- `scripts/research/round19/flowbook/data/perp_n/BTCUSDT.parquet` n=579 10 MB 2,526 x 2 [n, __index_level_0__] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round19/frontier/data/dex_live.jsonl` 7 MB
+- `scripts/research/round19/frontier/data/pm_all4_px.jsonl` 50 MB
+- `scripts/research/round19/frontier/data/pm_all4_tr.jsonl` 95 MB
+- `scripts/research/round19/frontier/data/pm_all_px.jsonl` 50 MB
+- `scripts/research/round19/frontier/data/pm_all_tr.jsonl` 116 MB
+- `scripts/research/round19/frontier/data/pm_px.jsonl` 100 MB
+- `scripts/research/round19/frontier/data/vault_hist.jsonl` 24 MB
+- `scripts/research/round19/frontier/data/wallet_hist.jsonl` 14 MB
+- `scripts/research/round19/frontier/data/y_apy.parquet` n=22 34 MB 1,776 x 864 [compound-v2|DAI|Ethereum|cc11, compound-v2|USDT|Ethereum|5764, compound-v2|USDC|Ethereum|cefa, compound-v2|TUSD|Ethereum|1a4e, vesper|USDC|Ethereum|eb34, vesper|USDC|Ethereum|63ce, vesper|DAI|Ethereum|d077, vesper|FRAX|Ethereum|f9dd, save|USDC|Solana|12a0 ...] timestamp 2022-02-11 to 2026-12-22
+- `scripts/research/round19/frontier/data/kalshi/candles.jsonl` 19 MB
+- `scripts/research/round19/frontier/data/kalshi/markets.jsonl` 11 MB
+- `scripts/research/round19/frontier/data/kalshi/mk.jsonl` 20 MB
+- `scripts/research/round19/frontier/data/pm/m_20251230.jsonl` n=336 215 MB
+- `scripts/research/round19/frontier/data/pm_all/m_20251231.jsonl` n=136 27 MB
+- `scripts/research/round19/frontier/data/pm_all4/m_20261104.jsonl` n=135 29 MB
+- `scripts/research/round19/frontier/data/tradfi/XAUUSDT.parquet` n=260 39 MB 9,027 x 9 [o, h, l, c, qv, tq, n, fund, t]
+- `scripts/research/round19/idx52w/trials.csv` 1 MB
+- `scripts/research/round19/idx52w/data/btc.csv` 0 MB
+- `scripts/research/round19/idx52w/data/ecb.csv` 1 MB
+- `scripts/research/round19/idx52w/data/gld.csv` 1 MB
+- `scripts/research/round19/idx52w/data/gold.csv` 0 MB
+- `scripts/research/round19/idx52w/data/jkse.csv` 1 MB
+- `scripts/research/round19/idx52w/data/qqq.csv` 1 MB
+- `scripts/research/round19/idx52w/data/spy.csv` 1 MB
+- `scripts/research/round19/idx52w/data/g1_inv.parquet` 17 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g1_ret.parquet` 18 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g2_inv.parquet` 17 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g2_ret.parquet` 18 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g3_inv.parquet` 42 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g3_ret.parquet` 43 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4k2_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4k2_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4lag_inv.parquet` 36 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/g4lag_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round19/idx52w/data/np/F_hi.npy` n=40 527 MB
+- `scripts/research/round19/macro/data/CNHUSD.csv` n=22 4 MB
+- `scripts/research/round19/macro/data/Yspr.parquet` n=38 80 MB 13,808 x 53 [spr_long|None|9, spr_long|None|0.3, spr_tsm252|None|9, spr_tsm252|None|0.3, spr_ewmac32|None|9, spr_ewmac32|None|0.3, spr_ewmac64|None|9, spr_ewmac64|None|0.3, spr_carry|None|9 ...] DATETIME 1970-03-25 to 2024-03-29
+- `scripts/research/round19/ml_crypto/data/p8.npz` 83 MB
+- `scripts/research/round19/ml_crypto/data/wide.parquet` n=77 335 MB 466,659 x 111 [d, s, tk1, tk3, L_tk7, tk7, tk14, tk28, nf3 ...]
+- `scripts/research/round19/ml_crypto/data/T/0_150_28_rff10.npz` n=192 164 MB
+- `scripts/research/round19/ml_idx/data/pred_s2_x60m.npy` n=63 219 MB
+- `scripts/research/round19/ml_idx/data/px.npz` 203 MB
+- `scripts/research/round19/ml_idx/data/grid_base.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/grid_late.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/grid_nbase.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/grid_nlate.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/grid_nx2.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/grid_x2.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/ml_idx/data/long.parquet` 93 MB 870,723 x 71 [i, j, mom1, mom5, mom10, mom21, mom63, mom126, mom252 ...]
+- `scripts/research/round19/ml_idx/data/xlong.parquet` 31 MB 870,723 x 32 [q_fnet_val5, q_fnet_val20, q_fnet_val60, q_fnet_cap20, q_fnet_cap60, q_fnet_cap120, q_fdays20, q_fshare20, q_fshare_chg ...] q_fdays20 0.00216919 to 1.0
+- `scripts/research/round19/options/data/yahoo.parquet` n=23 19 MB 130,663 x 9 [Date, Adj Close, Close, High, Low, Open, Volume, t, __index_level_0__] Date 1990-01-02 to 2026-12-22
+- `scripts/research/round19/options/data/cboe/VIX.csv` n=45 7 MB
+- `scripts/research/round19/options/data/tape/BTC_2025-12-26.parquet` n=974 98 MB 46,268 x 9 [ticks, open, high, low, close, volume, cost, name, __index_level_0__] __index_level_0__ 0 to 2399
+- `scripts/research/round19/portfolio/data/ecb.csv` n=13 1 MB
+- `scripts/research/round19/rescue_crypto/loser_map.csv` 0 MB
+- `scripts/research/round19/rescue_crypto/data/cf.npy` 184 MB
+- `scripts/research/round19/rescue_crypto/data/px.npy` 184 MB
+- `scripts/research/round19/rescue_crypto/data/sleeves.npy` 41 MB
+- `scripts/research/round19/rescue_crypto/data/feat.npz` 201 MB
+- `scripts/research/round19/rescue_crypto/data/events_all.parquet` 408 MB 7,441,407 x 26 [rule, side, e, r4, r24, r72, r168, r336, r720 ...]
+- `scripts/research/round19/rescue_crypto/data/market.parquet` 2 MB 60,624 x 4 [mkt, n, btc, __index_level_0__] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round19/rescue_crypto/data/yaml_trades.parquet` 26 MB 1,300,938 x 11 [rule, orig, side, t0, t1, ret, fund, risk, rank ...]
+- `scripts/research/round19/rescue_crypto/data/btcpairs/ETHBTC.parquet` n=235 43 MB 6,855 x 7 [open, high, low, close, volume, quote_volume, 0]
+- `scripts/research/round19/rescue_crypto/data/ev/binance_XMRUSDT.parquet` n=759 493 MB 45,248 x 24 [rule, side, e, r4, r24, r72, r168, r336, r720 ...] __index_level_0__ 0 to 3883
+- `scripts/research/round19/rescue_stocks/data/idx_ml.npy` 0 MB
+- `scripts/research/round19/rescue_stocks/data/us_pred.npy` 41 MB
+- `scripts/research/round19/rescue_stocks/data/idx.npz` 284 MB
+- `scripts/research/round19/rescue_stocks/data/idx_off.npz` 61 MB
+- `scripts/research/round19/rescue_stocks/data/idx_tr.npz` 7 MB
+- `scripts/research/round19/rescue_stocks/data/idx_tr_off.npz` 3 MB
+- `scripts/research/round19/rescue_stocks/data/state.npz` 20 MB
+- `scripts/research/round19/rescue_stocks/data/state_off.npz` 5 MB
+- `scripts/research/round19/rescue_stocks/data/us.npz` 288 MB
+- `scripts/research/round19/rescue_stocks/data/er.parquet` 1 MB 118,547 x 2 [sym, acc]
+- `scripts/research/round19/rescue_stocks/data/idx_ev.parquet` 2 MB 112,202 x 10 [rule, exit, s, j, e, x, net, r, day ...] day 2000-10-30 to 2026-12-10
+- `scripts/research/round19/rescue_stocks/data/idx_grid.parquet` 26 MB 5,795 x 937 [all|t60tr3|5|resmom|none, all|t60tr3|5|resmom|bull, all|t60tr3|5|mom|none, all|t60tr3|5|mom|bull, all|t60tr3|5|lowvol|none, all|t60tr3|5|lowvol|bull, all|t60tr3|5|votes|none, all|t60tr3|5|votes|bull, all|t60tr3|5|val|none ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round19/rescue_stocks/data/panel_off.parquet` 14 MB 972,265 x 8 [day, sym, open, high, low, close, volume, raw] day 2021-11-23 to 2026-12-21
+- `scripts/research/round19/rescue_stocks/data/us_ev.parquet` 45 MB 196,150 x 48 [t, j, day, sym, big, ndx, r, gap, intra ...] day 2008-06-16 to 2026-12-17
+- `scripts/research/round19/rescue_stocks/data/us_mlbook.parquet` 0 MB 3,763 x 10 [big10, big20, big50, ndx10, ndx20, ndx50, all10, all20, all50 ...] __index_level_0__ 2012-01-04 to 2026-12-21
+- `scripts/research/round19/rescue_stocks/data/us_yaml.parquet` 1 MB 56,865 x 12 [t, e, x, j, net, R, spy, u, rule ...] day 2004-01-30 to 2026-12-17
+- `scripts/research/round19/rescue_stocks/data/px/01560.parquet` n=43 181 MB 227,920 x 8 [sym, day, o, h, l, c, ac, v] day 2003-01-02 to 2026-12-21
+- `scripts/research/round19/review_events/data/bask.npy` 1 MB
+- `scripts/research/round19/review_flowbook/data/sqv.parquet` n=33 52 MB 2,526 x 682 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 23347.0273 to 23424684.0
+- `scripts/research/round19/review_frontier/data/big.jsonl` 1 MB
+- `scripts/research/round19/review_frontier/data/rv_panel.parquet` 5 MB 187,273 x 22 [src, id, ev, q, t, H, close, end, start ...] outs ["$2000",  to ["Ziam ",
+- `scripts/research/round19/review_idx52w/data/panel.npz` 186 MB
+- `scripts/research/round19/review_idx52w/data/m4.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round19/review_idx52w/data/m4k2.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round19/review_idx52w/data/m4vw.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round19/review_macro/data/mypos_wide_lag2.parquet` n=65 115 MB 13,807 x 118 [AEX, ALUMINIUM, AUD, AUDJPY, BITCOIN, BOBL, BONO, BOVESPA, BRE ...] __index_level_0__ 1970-03-25 to 2024-03-28
+- `scripts/research/round19/review_ml_crypto/data/X.npy` n=16 1,778 MB
+- `scripts/research/round19/review_ml_crypto/data/scores.npz` 13 MB
+- `scripts/research/round19/review_ml_crypto/data/scores_big.npz` 4 MB
+- `scripts/research/round19/review_ml_crypto/data/V30.parquet` 4 MB 2,526 x 683 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 0.02125730 to 0.20343944
+- `scripts/research/round19/review_ml_crypto/data/prem.parquet` 4 MB 2,526 x 658 [LYNUSDT, DATAIPUSDT, NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, YBUSDT, COMBOUSDT ...] BIGTIMEUSDT -0.0466249 to 0.00183983
+- `scripts/research/round19/review_ml_crypto/data/spot.parquet` 5 MB 2,526 x 575 [NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, YBUSDT, COMBOUSDT, AUDIOUSDT, POWRUSDT ...] BIGTIMEUSDT 23347.0273 to 23424684.0
+- `scripts/research/round19/review_ml_crypto/data/ext/F_average.npy` 7 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/F_chooser.npy` 7 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_1_100.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_1_150.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_21_100.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_41_120.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_41_150.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_61_150.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_61_200.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/W_81_200.npy` 167 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/X.npy` 417 MB
+- `scripts/research/round19/review_ml_crypto/data/ext/sqv.parquet` n=13 45 MB 2,547 x 682 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 23347.0273 to 23424684.0
+- `scripts/research/round19/review_ml_idx/data/roll_MOON_e.csv` n=54 7 MB
+- `scripts/research/round19/review_ml_idx/data/pred_a.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_b.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_c.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_d.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_e.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_p.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_q.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_r.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_s.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/pred_u.npy` 21 MB
+- `scripts/research/round19/review_ml_idx/data/facts.npz` 218 MB
+- `scripts/research/round19/review_ml_idx/data/panel.npz` 211 MB
+- `scripts/research/round19/review_ml_idx/data/grid_a.parquet` n=13 39 MB 4,107 x 145 [sm|3|week2|always, sm|3|week2|br40, sm|3|week2|bearout, sm|3|week4|always, sm|3|week4|br40, sm|3|week4|bearout, sm|3|month2.5|always, sm|3|month2.5|br40, sm|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round19/review_options/data/gap.parquet` 0 MB 9,511 x 10 [c, k, T, yr, gross, net, lab, hs, labhs ...]
+- `scripts/research/round19/review_options/data/win_BTC.parquet` 12 MB 826,071 x 15 [open, high, low, close, volume, t, K, cp, S0 ...] __index_level_0__ 0 to 2243
+- `scripts/research/round19/review_options/data/win_ETH.parquet` 8 MB 566,841 x 15 [open, high, low, close, volume, t, K, cp, S0 ...] __index_level_0__ 0 to 2243
+- `scripts/research/round19/review_rescue_crypto/data/raw.npz` 384 MB
+- `scripts/research/round19/review_rescue_crypto/data/raw_dec.npz` 384 MB
+- `scripts/research/round19/review_rescue_crypto/data/spot.npz` 33 MB
+- `scripts/research/round19/review_rescue_stocks/data/off.npz` 43 MB
+- `scripts/research/round19/review_rescue_stocks/data/splice.npz` 162 MB
+- `scripts/research/round19/review_rescue_stocks/data/yh.npz` 137 MB
+- `scripts/research/round19/review_rescue_stocks/data/grid_off.parquet` 2 MB 1,401 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2021-03-01 to 2026-12-22
+- `scripts/research/round19/review_rescue_stocks/data/grid_rescue.parquet` 7 MB 5,799 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-22
+- `scripts/research/round19/review_rescue_stocks/data/grid_splice.parquet` 7 MB 5,799 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-22
+- `scripts/research/round19/review_rescue_stocks/data/grid_yh.parquet` 7 MB 5,792 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round19/review_shorts/data/bars.npz` 170 MB
+- `scripts/research/round19/review_shorts/data/cand.parquet` 4 MB 91,053 x 9 [i, vol, clv5, down, qv14, ret5, age, day, k] day 1 to 2525
+- `scripts/research/round19/review_trend/data/chain.npz` 10 MB
+- `scripts/research/round19/review_trend/data/grid.npz` 95 MB
+- `scripts/research/round19/review_trend/data/panel.npz` 24 MB
+- `scripts/research/round19/review_trend/data/panel_plus.npz` 25 MB
+- `scripts/research/round19/review_us_factory/data/fil.parquet` 12 MB 340,490 x 15 [acc, cik, tk, ins, d, e0, e1, sh, px ...]
+- `scripts/research/round19/review_us_factory/data/ftd.parquet` 14 MB 1,418,819 x 6 [s, cusip, sym, p, q, de]
+- `scripts/research/round19/review_us_factory/data/iev.parquet` 20 MB 89,284 x 44 [cik, tk, d, i, src, p, mc, dv20, hs ...]
+- `scripts/research/round19/review_us_factory/data/yh.parquet` 56 MB 2,923,035 x 7 [sym, d, o, h, l, c, v]
+- `scripts/research/round19/review_us_leverage/mine_fixed3.csv` 0 MB
+- `scripts/research/round19/review_us_leverage/data/raw.parquet` 5 MB 11,973 x 133 [('Adj Close', 'BIL'), ('Adj Close', 'BITO'), ('Adj Close', 'BTC-USD'), ('Adj Close', 'FBTC'), ('Adj Close', 'GBTC'), ('Adj Close', 'GC=F'), ('Adj Close', 'GLD'), ('Adj Close', 'IBIT'), ('Adj Close', 'QQQ') ...] Date 1985-01-02 to 2026-12-22
+- `scripts/research/round19/shorts/data/h1.npy` 315 MB
+- `scripts/research/round19/shorts/data/h1_byb.npy` 25 MB
+- `scripts/research/round19/shorts/data/h1_dec.npy` 3 MB
+- `scripts/research/round19/shorts/data/h1_v.npy` 36 MB
+- `scripts/research/round19/shorts/data/each.parquet` 32 MB 115,077 x 39 [key, d, dist, R_v0, pnl_v0, d1_v0, t, RH_v0, R_wide ...]
+- `scripts/research/round19/shorts/data/supply.parquet` 2 MB 3,136 x 205 [binance:AAVEUSDT, binance:SPELLUSDT, binance:ACXUSDT, binance:AEROUSDT, binance:ATHUSDT, binance:ALTUSDT, binance:ANKRUSDT, binance:APEUSDT, binance:API3USDT ...] binance:BIGTIMEUSDT 1065000000 to 4430000000
+- `scripts/research/round19/shorts/data/byb/LOOMUSDT.parquet` n=168 21 MB 2,636 x 9 [hr, open, high, low, close, qv, fund, nf, __index_level_0__] __index_level_0__ 0 to 2635
+- `scripts/research/round19/shorts/data/v/mexc_MYX.parquet` n=190 22 MB 3,615 x 8 [open, high, low, close, qv, hr, fund, nf]
+- `scripts/research/round19/shorts/out/unlock_events.csv` 0 MB
+- `scripts/research/round19/trend/trials.csv` 7 MB
+- `scripts/research/round19/trend/data/W_mar20.npy` 9 MB
+- `scripts/research/round19/trend/data/W_sharpe100.npy` 9 MB
+- `scripts/research/round19/trend/data/W_sharpe20.npy` 9 MB
+- `scripts/research/round19/trend/data/sw_ath_spot.parquet` n=31 758 MB 3,390 x 12961 [0, 1, 2, 3, 4, 5, 6, 7, 8 ...] __index_level_0__ 2017-08-17 to 2026-11-27
+- `scripts/research/round19/trend/data/cb/BTC.parquet` n=197 8 MB 4,174 x 6 [low, high, open, close, vol, t]
+- `scripts/research/round19/us_factory/data/DV.npy` 220 MB
+- `scripts/research/round19/us_factory/data/DV20.npy` 220 MB
+- `scripts/research/round19/us_factory/data/MC.npy` 220 MB
+- `scripts/research/round19/us_factory/data/O.npy` 220 MB
+- `scripts/research/round19/us_factory/data/P.npy` 220 MB
+- `scripts/research/round19/us_factory/data/Pf.npy` 220 MB
+- `scripts/research/round19/us_factory/data/R.npy` 220 MB
+- `scripts/research/round19/us_factory/data/ins_B.npy` 18 MB
+- `scripts/research/round19/us_factory/data/lock_B.npy` 3 MB
+- `scripts/research/round19/us_factory/data/Q.npz` 1 MB
+- `scripts/research/round19/us_factory/data/grid.npz` 18 MB
+- `scripts/research/round19/us_factory/data/lock_grid.npz` 3 MB
+- `scripts/research/round19/us_factory/data/meta.npz` 1 MB
+- `scripts/research/round19/us_factory/data/panel.npz` 882 MB
+- `scripts/research/round19/us_factory/data/short.npz` 2 MB
+- `scripts/research/round19/us_factory/data/yh.parquet` n=13 926 MB 32,601,023 x 7 [sym, d, o, h, l, c, v]
+- `scripts/research/round19/us_factory/data/XOOMAR/sec-fails-to-deliver.csv` 1,504 MB
+- `scripts/research/round19/us_factory/data/ZipLime/data/owners/ingested_year=2026/ingested_month=09/part-a290f3a74791a9df5e20.parquet` n=141 67 MB 74,241 x 13 [id, accession_number, reporting_owner_index, reporting_owner_cik, reporting_owner_name, is_director, is_officer, is_ten_percent_owner, is_other ...] reporting_owner_index 1 to 10
+- `scripts/research/round19/us_factory/data/ZipLime/data/owners/ingested_year=2026/ingested_month=10/part-26c177cb7202a5e09686.parquet` n=29 0 MB 522 x 13 [id, accession_number, reporting_owner_index, reporting_owner_cik, reporting_owner_name, is_director, is_officer, is_ten_percent_owner, is_other ...] reporting_owner_index 1 to 5
+- `scripts/research/round19/us_factory/data/ZipLime/data/owners/ingested_year=2026/ingested_month=11/part-7af3acdb2eeff98aeba2.parquet` n=32 0 MB 580 x 13 [id, accession_number, reporting_owner_index, reporting_owner_cik, reporting_owner_name, is_director, is_officer, is_ten_percent_owner, is_other ...] reporting_owner_index 1 to 9
+- `scripts/research/round19/us_factory/data/ZipLime/data/owners/ingested_year=2026/ingested_month=12/part-f91684ba8498841990af.parquet` n=24 0 MB 574 x 13 [id, accession_number, reporting_owner_index, reporting_owner_cik, reporting_owner_name, is_director, is_officer, is_ten_percent_owner, is_other ...] reporting_owner_index 1 to 10
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/insider_trading.delta/part-00000-da423965-14d1-48ef-8c48-ac57688ed548-c000.snappy.parquet` n=341 727 MB 384,069 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2002-02-24 to 2036-08-03
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/insider_trading.delta/_delta_log/00000000000000000199.checkpoint.parquet` 1 MB 202 x 7 [add, remove, metaData, protocol, txn, domainMetadata, sidecar]
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/insider_trading.delta/_delta_log/00000000000000000299.checkpoint.parquet` 1 MB 302 x 7 [add, remove, metaData, protocol, txn, domainMetadata, sidecar]
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2006/part-012.parquet` n=17 26 MB 69,404 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1994-05-27 to 2016-10-03
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2007/part-012.parquet` n=17 28 MB 63,795 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1994-06-02 to 2017-04-26
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2008/part-008.parquet` n=17 23 MB 60,015 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1998-03-23 to 2009-03-20
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2009/part-011.parquet` n=17 17 MB 28,895 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1991-07-30 to 2009-12-31
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2010/part-010.parquet` n=17 18 MB 30,099 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1992-12-09 to 2020-12-23
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2011/part-016.parquet` n=17 18 MB 29,532 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2001-05-12 to 2020-01-12
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2012/part-010.parquet` n=17 18 MB 29,526 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1999-12-31 to 2019-03-26
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2013/part-010.parquet` n=17 18 MB 30,420 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2002-02-14 to 2019-02-25
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2014/part-000.parquet` n=17 18 MB 28,221 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2006-06-14 to 2018-02-28
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2015/part-015.parquet` n=17 18 MB 26,242 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 1995-01-01 to 2021-06-30
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2016/part-016.parquet` n=17 17 MB 25,569 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2006-06-10 to 2017-01-02
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2017/part-010.parquet` n=17 17 MB 28,359 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2007-07-26 to 2017-12-29
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2018/part-013.parquet` n=17 17 MB 39,084 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2008-03-31 to 2019-12-13
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2019/part-010.parquet` n=17 16 MB 29,780 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2010-02-20 to 2019-12-30
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2020/part-010.parquet` n=17 17 MB 30,332 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2014-07-10 to 2022-06-08
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2021/part-010.parquet` n=17 19 MB 35,789 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2001-09-01 to 2021-12-30
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2022/part-010.parquet` n=17 17 MB 27,151 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2000-04-20 to 2022-12-30
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2023/part-007.parquet` n=17 16 MB 29,556 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2013-02-13 to 2033-03-17
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2024/part-010.parquet` n=17 17 MB 31,526 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2012-01-10 to 2027-02-17
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2025/part-010.parquet` n=17 16 MB 28,453 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2021-07-15 to 2026-12-17
+- `scripts/research/round19/us_factory/data/ZipLime/data/pit/knowledge_year=2026/part-000.parquet` 18 MB 384,069 x 35 [pit_event_id, operation, entity_id, event_date, knowledge_date, knowledge_estimated, knowledge_date_source, issuer_cik, ticker ...] event_date 2002-02-24 to 2036-08-03
+- `scripts/research/round19/us_factory/data/cat/000.parquet` n=996 50 MB 351,366 x 4 [cik, form, fd, an]
+- `scripts/research/round19/us_factory/data/defeatbeta/data/US/stock_dividend_events.parquet` 1 MB 312,218 x 3 [symbol, report_date, amount] report_date 1991-02-11 to 2026-12-21
+- `scripts/research/round19/us_factory/data/defeatbeta/data/US/stock_prices.parquet` 480 MB 37,885,267 x 7 [symbol, report_date, open, close, high, low, volume] report_date 1994-11-30 to 2026-12-21
+- `scripts/research/round19/us_factory/data/defeatbeta/data/US/stock_profile.parquet` 3 MB 11,800 x 12 [symbol, address, city, country, phone, zip, industry, sector, long_business_summary ...] full_time_employees 1 to 2100000
+- `scripts/research/round19/us_factory/data/defeatbeta/data/US/stock_shares_outstanding.parquet` 6 MB 1,178,375 x 3 [symbol, report_date, shares_outstanding] report_date 1984-01-31 to 2026-11-30
+- `scripts/research/round19/us_factory/data/facts/EntityCommonStockSharesOutstanding.parquet` 87 MB 381,098 x 13 [end, accn, fy, fp, form, filed, frame, label, description ...]
+- `scripts/research/round19/us_factory/data/facts/EntityPublicFloat.parquet` 65 MB 117,438 x 13 [end, accn, fy, fp, form, filed, frame, label, description ...]
+- `scripts/research/round19/us_factory/data/idx/00.parquet` n=16 72 MB 522,164 x 8 [cik, form, acc, fd, items, size, sic, an]
+- `scripts/research/round19/us_leverage/data/49_Industry_Portfolios_daily.csv` 21 MB
+- `scripts/research/round19/us_leverage/data/F-F_Momentum_Factor_daily.csv` 0 MB
+- `scripts/research/round19/us_leverage/data/F-F_Research_Data_Factors_daily.csv` 1 MB
+- `scripts/research/round19/us_leverage/data/cands.parquet` 3 MB 24,860 x 41 [dm|1|0.4, dm|1.5|0.4, dm|2|0.5, dm|3|0.6, dm|4|0.8, dip|1|0.4, dip|1.5|0.4, dip|2|0.5, dip|3|0.6 ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/extra.parquet` 0 MB 7,042 x 11 [('Open', 'XLF'), ('Open', 'XLV'), ('High', 'XLF'), ('High', 'XLV'), ('Low', 'XLF'), ('Low', 'XLV'), ('Close', 'XLF'), ('Close', 'XLV'), ('Adj Close', 'XLF') ...] Date 1998-12-22 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/fred.parquet` 1 MB 26,672 x 18 [DTB3, DFF, DGS2, DGS5, DGS10, DGS20, DGS30, NASDAQCOM, NASDAQ100 ...] observation_date 1948-01-01 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/panel.parquet` 1 MB 24,860 x 10 [SPX, NDX, SOX, LTB, ITB, GLD, cash, VIX, VIX3M ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/s1.parquet` 16 MB 24,860 x 169 [NDX sma0 b0 volNone t3.0, NDX sma0 b0 volNone t2.0, NDX sma0 b0 volNone t1.0, NDX sma0 b0 vol20 t0.25, NDX sma0 b0 vol20 t0.35, NDX sma0 b0 vol20 t0.5, NDX sma0 b0 vol60 t0.25, NDX sma0 b0 vol60 t0.35, NDX sma0 b0 vol60 t0.5 ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/s2.parquet` 5 MB 24,860 x 127 [dip NDX rsi5 xma5 all, dip NDX rsi5 xma5 sma200, dip NDX rsi5 xma5 un, dip NDX rsi5 xup all, dip NDX rsi5 xup sma200, dip NDX rsi5 xup un, dip NDX rsi5 xrsi60 all, dip NDX rsi5 xrsi60 sma200, dip NDX rsi5 xrsi60 un ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/s3.parquet` 2 MB 24,860 x 35 [vol always k-0.5 lag2, vol always k-0.5 lag1, vol ctg k-0.5 lag2, vol ctg k-0.5 lag1, vol ctg.95 k-0.5 lag2, vol ctg.95 k-0.5 lag1, vol ctg.9 k-0.5 lag2, vol ctg.9 k-0.5 lag1, vol fut>0 k-0.5 lag2 ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/s5.parquet` 8 MB 24,860 x 73 [dm 12 all k1 tv0.25, dm 12 all k1 tv0.4, dm 12 all k2 tv0.25, dm 12 all k2 tv0.4, dm 12 all k9 tv0.25, dm 12 all k9 tv0.4, dm 12 eq+gld k1 tv0.25, dm 12 eq+gld k1 tv0.4, dm 12 eq+gld k2 tv0.25 ...] Date 1928-01-03 to 2026-12-21
+- `scripts/research/round19/us_leverage/data/yahoo.parquet` 21 MB 26,673 x 521 [('Open', 'ERX'), ('Open', 'FAS'), ('Open', 'QLD'), ('Open', 'ROM'), ('Open', 'SOXL'), ('Open', 'SPXL'), ('Open', 'SSO'), ('Open', 'TECL'), ('Open', 'TMF') ...] Date 1927-12-30 to 2026-12-22
+- `scripts/research/round19/us_leverage/data/vx/old_2008_05.csv` n=286 4 MB
+- `scripts/research/round19/wildcard/data/cxf_asia.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.25129368 to 0.60056126
+- `scripts/research/round19/wildcard/data/cxf_benf.parquet` 3 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.05905693 to 0.47792950
+- `scripts/research/round19/wildcard/data/cxf_circ.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.03325195 to 0.29529550
+- `scripts/research/round19/wildcard/data/cxf_effic.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.1549007 to 0.13491690
+- `scripts/research/round19/wildcard/data/cxf_gini.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.05285818 to 0.09241938
+- `scripts/research/round19/wildcard/data/cxf_night.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.8913899 to 1.23181807
+- `scripts/research/round19/wildcard/data/cxf_pent.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.0 to 1.76826274
+- `scripts/research/round19/wildcard/data/cxf_us.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.20796559 to 0.43839418
+- `scripts/research/round19/wildcard/data/cxf_usret.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.7632463 to 0.70407164
+- `scripts/research/round19/wildcard/data/cxf_wknd.parquet` 4 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT 0.01255202 to 0.55819517
+- `scripts/research/round19/wildcard/data/ah/000002.SZ.parquet` n=220 35 MB 9,008 x 8 [open, high, low, close, volume, adj, div, __index_level_0__] __index_level_0__ 1991-01-02 to 2026-12-22
+- `scripts/research/round19/wildcard/data/cef/CEE.parquet` n=252 43 MB 9,271 x 8 [open, high, low, close, volume, adj, div, __index_level_0__] __index_level_0__ 1990-02-28 to 2026-12-21
+- `scripts/research/round19/wildcard/data/cef60/SPY.parquet` n=256 35 MB 5,097 x 6 [open, high, low, close, volume, __index_level_0__] __index_level_0__ 2024-01-25 to 2026-12-21
+- `scripts/research/round19/wildcard/data/cefnav/XCEEX.parquet` n=252 29 MB 7,049 x 8 [open, high, low, close, volume, adj, div, __index_level_0__] __index_level_0__ 1998-12-11 to 2026-12-21
+- `scripts/research/round19/wildcard/data/pfd/CTA-PB.parquet` n=502 33 MB 9,311 x 8 [open, high, low, close, volume, adj, div, __index_level_0__] __index_level_0__ 1990-01-02 to 2026-12-21
+- `scripts/research/round19/wildcard/data/upbit/KRW-BTC.parquet` n=307 13 MB 3,376 x 6 [date, o, h, l, c, qv] date 2017-09-25 to 2026-12-22
+- `scripts/research/round19/wildcard/data/us/AAPL.parquet` n=95 21 MB 9,311 x 8 [open, high, low, close, volume, adj, div, __index_level_0__] __index_level_0__ 1990-01-02 to 2026-12-21
+- `scripts/research/round19/wiring_ml/data/cells_ext.parquet` 4 MB 2,547 x 193 [0_100_7_mean, 0_100_7_soft2, 0_100_7_ridge3, 0_100_7_ridge10, 0_100_7_ridge30, 0_100_7_rff10, 0_100_7_rff100, 0_100_7_rff1000, 0_100_14_mean ...] __index_level_0__ 2020-01-01 to 2026-12-21
+- `scripts/research/round19/wiring_ml/data/ext.parquet` 2 MB 8,820 x 34 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-12-01 to 2026-12-21
+- `scripts/research/round19/wiring_ml/data/pick_cells_ext.parquet` 1 MB 2,547 x 49 [small_up30_10_7, small_up30_10_14, small_up30_10_28, small_up30_30_7, small_up30_30_14, small_up30_30_28, small_up100_10_7, small_up100_10_14, small_up100_10_28 ...] __index_level_0__ 2020-01-01 to 2026-12-21
+- `scripts/research/round19/wiring_ml/data/wide_ext.parquet` 116 MB 472,925 x 111 [d, s, tk1, tk3, L_tk7, tk7, tk14, tk28, nf3 ...]
+
+## scripts/research/round20
+
+- `scripts/research/round20/alpha_miner/data/vote_4idx_150_100_2.npy` n=38 384 MB
+- `scripts/research/round20/alpha_miner/data/s1_11new_150.npz` 218 MB
+- `scripts/research/round20/alpha_miner/data/s1_12_150.npz` 218 MB
+- `scripts/research/round20/alpha_miner/data/s1_1_150.npz` 364 MB
+- `scripts/research/round20/alpha_miner/data/s1_21idxabs_150.npz` 162 MB
+- `scripts/research/round20/alpha_miner/data/s1_22idxabs_150.npz` 162 MB
+- `scripts/research/round20/alpha_miner/data/s1_2new_150.npz` 162 MB
+- `scripts/research/round20/alpha_miner/data/s1_31new_150.npz` 133 MB
+- `scripts/research/round20/alpha_miner/data/s1_32new_150.npz` 133 MB
+- `scripts/research/round20/alpha_miner/data/s1_3neu_150.npz` 162 MB
+- `scripts/research/round20/alpha_miner/data/s1_4idx_150.npz` 279 MB
+- `scripts/research/round20/alpha_miner/data/s1_5idx_150.npz` 334 MB
+- `scripts/research/round20/alpha_miner/data/s5_1_150.parquet` 0 MB 2,526 x 22 [top200 .2 1, top200 .2 5, top200 .2 15, div40 .2 1, div40 .2 5, div40 .2 15, div100 .2 1, div100 .2 5, div100 .2 15 ...] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round20/alpha_miner/data/s5_2new_150.parquet` 0 MB 2,526 x 22 [top200 .2 1, top200 .2 5, top200 .2 15, div40 .2 1, div40 .2 5, div40 .2 15, div100 .2 1, div100 .2 5, div100 .2 15 ...] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round20/alpha_miner/data/s5_3neu_150.parquet` 0 MB 2,526 x 22 [top200 .2 1, top200 .2 5, top200 .2 15, div40 .2 1, div40 .2 5, div40 .2 15, div100 .2 1, div100 .2 5, div100 .2 15 ...] __index_level_0__ 2020-01-01 to 2026-11-30
+- `scripts/research/round20/alpha_miner/data/crypto/X.npy` 283 MB
+- `scripts/research/round20/alpha_miner/data/crypto/X_2526.npy` 281 MB
+- `scripts/research/round20/alpha_miner/data/crypto/X_2547.npy` 283 MB
+- `scripts/research/round20/alpha_miner/data/crypto/fp.npy` 7 MB
+- `scripts/research/round20/alpha_miner/data/crypto/med.npy` 7 MB
+- `scripts/research/round20/alpha_miner/data/crypto/net.npy` 7 MB
+- `scripts/research/round20/alpha_miner/data/crypto/rank.npy` 7 MB
+- `scripts/research/round20/alpha_miner/data/crypto/ret.npy` 7 MB
+- `scripts/research/round20/alpha_miner/data/crypto/uni.npy` 2 MB
+- `scripts/research/round20/alpha_miner/data/idx/X.npy` 488 MB
+- `scripts/research/round20/alpha_miner/data/idx/X_5801.npy` 488 MB
+- `scripts/research/round20/alpha_miner/data/idx/buy.npy` 20 MB
+- `scripts/research/round20/alpha_miner/data/idx/net.npy` 20 MB
+- `scripts/research/round20/alpha_miner/data/idx/rank.npy` 20 MB
+- `scripts/research/round20/alpha_miner/data/idx/ret.npy` 20 MB
+- `scripts/research/round20/alpha_miner/data/idx/sell.npy` 20 MB
+- `scripts/research/round20/alpha_miner/data/idx/uni.npy` 5 MB
+- `scripts/research/round20/asia_stocks/data/feat_jp.parquet` n=27 453 MB 1,000,912 x 41 [a20, px, age, gap1, r1, r5, r20, r60, r120 ...] date 2012-02-03 to 2026-12-18
+- `scripts/research/round20/asia_stocks/data/jp/2025-10.parquet` n=180 239 MB 94,508 x 10 [date, code, name, open, high, low, close, volume, mkt ...] date 2025-10-01 to 2025-10-31
+- `scripts/research/round20/asia_stocks/data/kr/095270.parquet` n=13 1 MB 4,452 x 7 [date, open, high, low, close, volume, frgn] date 2008-12-01 to 2026-12-22
+- `scripts/research/round20/asia_stocks/data/marcap/2025.parquet` n=24 468 MB 667,913 x 22 [Date, Code, Rank, Name, Market, Dept, MarketId, Open, High ...] Date 2025-01-02 to 2025-12-30
+- `scripts/research/round20/asia_stocks/data/panel/jp/A.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/jp/C.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/jp/H.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/jp/L.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/jp/O.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/jp/R.npy` 72 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/A.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/C.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/H.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/L.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/M.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/O.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/Q.npy` 24 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/R.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/kr/S.npy` 97 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/A.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/C.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/H.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/L.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/O.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/panel/vn/R.npy` 37 MB
+- `scripts/research/round20/asia_stocks/data/tw/px_2026-12.parquet` n=1299 92 MB 22,387 x 15 [date, code, name, vol, val, open, high, low, close ...] date 2026-12-01 to 2026-12-22
+- `scripts/research/round20/asia_stocks/data/tw/yahoo/6285.parquet` n=1413 120 MB 5,664 x 4 [c, o, a, __index_level_0__] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round20/asia_stocks/data/vn/raw.zip` 49 MB
+- `scripts/research/round20/asia_stocks/data/vn/unadj.zip` 37 MB
+- `scripts/research/round20/asia_stocks/data/vn/raw/CafeF.HNX.Upto22.12.2026.csv` 39 MB
+- `scripts/research/round20/asia_stocks/data/vn/raw/CafeF.HSX.Upto22.12.2026.csv` 73 MB
+- `scripts/research/round20/asia_stocks/data/vn/raw/CafeF.UPCOM.Upto22.12.2026.csv` 46 MB
+- `scripts/research/round20/asia_stocks/data/vn/unadj/CafeF.RAW_HNX.Upto22.12.2026.csv` 31 MB
+- `scripts/research/round20/asia_stocks/data/vn/unadj/CafeF.RAW_HSX.Upto22.12.2026.csv` 61 MB
+- `scripts/research/round20/asia_stocks/data/vn/unadj/CafeF.RAW_UPCOM.Upto22.12.2026.csv` 38 MB
+- `scripts/research/round20/attention/trials.csv` 2 MB
+- `scripts/research/round20/attention/data/red_us.csv` n=36 4 MB
+- `scripts/research/round20/attention/data/wiki_us_top.parquet` n=22 151 MB 7,078,233 x 5 [d, h, mob, id, __index_level_0__] __index_level_0__ 0 to 381540
+- `scripts/research/round20/attention/data/ek/2015.parquet` n=13 1 MB 9,093 x 4 [cik, t, rd, it]
+- `scripts/research/round20/attention/data/ekall/2015.parquet` 0 MB 37,109 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2016.parquet` 0 MB 35,457 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2017.parquet` 0 MB 34,398 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2018.parquet` 0 MB 34,554 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2019.parquet` 0 MB 33,054 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2020.parquet` 0 MB 35,538 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2021.parquet` 0 MB 36,437 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2022.parquet` 0 MB 32,044 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2023.parquet` 0 MB 31,372 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2024.parquet` 0 MB 30,841 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/ekall/2025.parquet` 0 MB 30,220 x 4 [cik, t, form, it]
+- `scripts/research/round20/attention/data/geo/2015.parquet` 1 MB 18,248 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2016.parquet` 1 MB 18,300 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2017.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2018.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2019.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2020.parquet` 1 MB 18,265 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2021.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2022.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2023.parquet` 1 MB 18,250 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2024.parquet` 1 MB 18,300 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2025.parquet` 1 MB 17,400 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/geo/2026.parquet` 1 MB 17,800 x 11 [c, d, n, m, tone, gold, mc, vc, prot ...]
+- `scripts/research/round20/attention/data/gkg/2018-01.parquet` n=139 54 MB 35,037 x 7 [d, n, nf, src, tone, tonef, id]
+- `scripts/research/round20/attention/data/hn/2021_1.parquet` n=24 2 MB 17,778 x 5 [nm, d, n, who, st]
+- `scripts/research/round20/attention/data/kr/185750.parquet` n=17 1 MB 2,939 x 6 [d, o, h, l, c, v]
+- `scripts/research/round20/attention/data/marcap/2015.parquet` 12 MB 490,187 x 11 [Date, Code, Name, Market, Open, High, Low, Close, Changes ...] Date 2015-01-02 to 2015-12-30
+- `scripts/research/round20/attention/data/marcap/2016.parquet` 6 MB 507,498 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2016-01-04 to 2016-12-29
+- `scripts/research/round20/attention/data/marcap/2017.parquet` 6 MB 515,693 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2017-01-02 to 2017-12-28
+- `scripts/research/round20/attention/data/marcap/2018.parquet` 6 MB 530,999 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2018-01-02 to 2018-12-28
+- `scripts/research/round20/attention/data/marcap/2019.parquet` 6 MB 555,287 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2019-01-02 to 2019-12-30
+- `scripts/research/round20/attention/data/marcap/2020.parquet` 6 MB 580,252 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2020-01-02 to 2020-12-30
+- `scripts/research/round20/attention/data/marcap/2021.parquet` 7 MB 603,794 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2021-01-04 to 2021-12-30
+- `scripts/research/round20/attention/data/marcap/2022.parquet` 7 MB 617,757 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2022-01-03 to 2022-12-29
+- `scripts/research/round20/attention/data/marcap/2023.parquet` 7 MB 637,754 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2023-01-02 to 2023-12-28
+- `scripts/research/round20/attention/data/marcap/2024.parquet` 7 MB 657,429 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2024-01-02 to 2024-12-30
+- `scripts/research/round20/attention/data/marcap/2025.parquet` 7 MB 667,913 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2025-01-02 to 2025-12-30
+- `scripts/research/round20/attention/data/marcap/2026.parquet` 7 MB 659,080 x 6 [Date, Code, Open, Close, Changes, Volume] Date 2026-01-02 to 2026-12-21
+- `scripts/research/round20/attention/data/prod/rank_2500.parquet` n=16 1 MB 11,081 x 3 [path, y, h]
+- `scripts/research/round20/attention/data/umb_coin/2022.parquet` 0 MB 29,043 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_coin/2023.parquet` 0 MB 33,913 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_coin/2024.parquet` 0 MB 35,332 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_coin/2025.parquet` 0 MB 34,622 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2017.parquet` 1 MB 97,544 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2018.parquet` 1 MB 104,753 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2019.parquet` 1 MB 106,644 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2020.parquet` 1 MB 94,020 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2021.parquet` 1 MB 105,348 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2022.parquet` 2 MB 115,099 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2023.parquet` 1 MB 109,377 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2024.parquet` 1 MB 104,564 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2025.parquet` 1 MB 103,365 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/umb_us/2026.parquet` 1 MB 91,687 x 6 [b, d, s, mr, n, nd]
+- `scripts/research/round20/attention/data/us/V_wiki_us_23_mob.npy` n=27 1,049 MB
+- `scripts/research/round20/attention/data/wiki_coin/0.parquet` 1 MB 114,975 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_coin/35.parquet` 0 MB 70,364 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_idx_en/0.parquet` 1 MB 170,405 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_idx_en/45.parquet` 0 MB 119,650 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_idx_id/0.parquet` 3 MB 592,768 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_idx_id/170.parquet` 2 MB 431,064 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_idx_id_old/0.parquet` 1 MB 345,593 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_kr/0.parquet` 2 MB 467,021 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_kr/120.parquet` 2 MB 451,665 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_kr/240.parquet` 1 MB 322,749 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_kr/360.parquet` 2 MB 414,276 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_kr/dead0.parquet` 1 MB 253,260 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_macro/0.parquet` 1 MB 170,160 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_macro/40.parquet` 1 MB 140,091 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/0.parquet` 4 MB 848,997 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/1100.parquet` 4 MB 867,789 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/1320.parquet` 4 MB 880,952 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/220.parquet` 4 MB 877,640 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/440.parquet` 4 MB 878,931 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/660.parquet` 4 MB 888,470 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_prod/880.parquet` 5 MB 888,551 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_us/0.parquet` 2 MB 419,139 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_us/100.parquet` 2 MB 422,888 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_us/200.parquet` 2 MB 421,802 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/data/wiki_us_top/720.parquet` n=20 34 MB 367,849 x 4 [d, h, mob, id]
+- `scripts/research/round20/attention/out/coin8_roll5.csv` n=30 1 MB
+- `scripts/research/round20/attention/out/idx11_mom.npy` 1 MB
+- `scripts/research/round20/attention/out/kr1.parquet` n=28 99 MB 2,569 x 641 [new250 time5 reg0 S5 a3>0.6, new250 time5 reg0 S10 a3>0.6, new250 time5 reg0 S5 a3>0.8, new250 time5 reg0 S10 a3>0.8, new250 time5 reg0 S5 a28>0.6, new250 time5 reg0 S10 a28>0.6, new250 time5 reg0 S5 a28>0.8, new250 time5 reg0 S10 a28>0.8, new250 time5 reg0 S5 yoy28>0.6 ...] new250 time5 reg0 S5 a3>0.6 -0.1497652 to 0.18115735
+- `scripts/research/round20/carry/data/p_spot_q.parquet` n=84 110 MB 2,579 x 685 [0G, CAT, CHEEMS, SATS, 1INCH, BABYDOGE, 2Z, A2Z, AAOIB ...] SATS 85039.6796 to 732922368.
+- `scripts/research/round20/carry/data/borrow/BERA.parquet` n=80 2 MB 5,800 x 2 [lend, t]
+- `scripts/research/round20/carry/data/okx_dec/BARD.parquet` n=80 0 MB 268 x 2 [t, r]
+- `scripts/research/round20/carry/data/okx_fund/LPT.parquet` n=352 17 MB 7,809 x 4 [instrument_name, funding_rate, funding_time, __index_level_0__] funding_time 1642348800 to 1796040000
+- `scripts/research/round20/carry/data/okx_px/TRX.parquet` n=95 7 MB 2,549 x 6 [open, high, low, close, quote_volume, t]
+- `scripts/research/round20/carry/data/sp_bs/FLOKI.parquet` n=129 5 MB 1,000 x 6 [open, high, low, close, quote_volume, t]
+- `scripts/research/round20/carry/data/sp_gs/A.parquet` n=235 10 MB 3,349 x 6 [open, high, low, close, quote_volume, t]
+- `scripts/research/round20/carry/data/sp_ks/USELESS.parquet` n=191 2 MB 100 x 6 [open, high, low, close, quote_volume, t]
+- `scripts/research/round20/check_flow_machine/data/T_base.parquet` 1 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.0351784 to 0.00755936
+- `scripts/research/round20/check_flow_machine/data/T_drop.parquet` 1 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.0346969 to 0.00739257
+- `scripts/research/round20/check_flow_machine/data/T_mask.parquet` 1 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.0348598 to 0.00691527
+- `scripts/research/round20/check_flow_machine/data/T_strict.parquet` 1 MB 2,526 x 683 [binance:0GUSDT, binance:1000000BOBUSDT, binance:1000000MOGUSDT, binance:1000BONKUSDT, binance:1000BTTCUSDT, binance:1000CATUSDT, binance:1000CHEEMSUSDT, binance:1000FLOKIUSDT, binance:1000LUNCUSDT ...] binance:BIGTIMEUSDT -0.0361517 to 0.00690999
+- `scripts/research/round20/crypto_regime/data/hr_uni80.npy` 2 MB
+- `scripts/research/round20/crypto_regime/data/tb.npz` 101 MB
+- `scripts/research/round20/crypto_regime/data/ad1.parquet` 1 MB 3,225 x 29 [40 dollar none, 40 dollar beat30<.5, 40 dollar beat30 ramp, 40 dollar beat90<.5, 40 dollar beat90 ramp, 40 dollar no pop 5d, 40 dollar beat30 ramp, no pop, 40 beta none, 40 beta beat30<.5 ...] __index_level_0__ 2018-02-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/facts.parquet` 1 MB 2,526 x 29 [disp7, disp30, breadth30, breadth50ma, btc7, altbtc7, btc30, altbtc30, btc90 ...] time 2020-01-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/hr_mk.parquet` 2 MB 61,368 x 5 [mk, up, n, btc, __index_level_0__] __index_level_0__ 2019-12-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/ls1.parquet` 1 MB 2,495 x 61 [2 24 hour, 2 24 hour_small, 2 24 hour_fund, 2 24 hour_small_fund, 2 24 small, 2 48 hour, 2 48 hour_small, 2 48 hour_fund, 2 48 hour_small_fund ...] __index_level_0__ 2020-02-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/macro_h.parquet` 1 MB 61,368 x 6 [NQ, ES, USDJPY, EURUSD, AUDUSD, __index_level_0__] __index_level_0__ 2019-12-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/tg.parquet` 3 MB 2,495 x 481 [2 12 all 0 none, 2 12 all 0 ix10, 2 12 all 0 ix30, 2 12 all 0 btc50, 2 12 all 1 none, 2 12 all 1 ix10, 2 12 all 1 ix30, 2 12 all 1 btc50, 2 12 hour5 0 none ...] __index_level_0__ 2020-02-01 to 2026-11-30
+- `scripts/research/round20/crypto_regime/data/zoo1.parquet` 2 MB 2,526 x 70 [rev1, resrev1, rev2, resrev2, rev3, resrev3, rev5, resrev5, rev7 ...] time 2020-01-01 to 2026-11-30
+- `scripts/research/round20/idx_improve/trials.csv` 0 MB
+- `scripts/research/round20/idx_improve/data/W_plain_N_only_no_overlay.npy` n=17 303 MB
+- `scripts/research/round20/idx_improve/data/causal_ref.npz` 18 MB
+- `scripts/research/round20/idx_improve/data/g_L_b.parquet` n=16 94 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/idx_improve/data/np/ma100.npy` n=53 633 MB
+- `scripts/research/round20/idx_links/data/ridge_h5.npy` n=14 98 MB
+- `scripts/research/round20/idx_links/data/breadth.npz` 1 MB
+- `scripts/research/round20/idx_links/data/flow.npz` 14 MB
+- `scripts/research/round20/idx_links/data/gmask.npz` 1 MB
+- `scripts/research/round20/idx_links/data/herd.npz` 9 MB
+- `scripts/research/round20/idx_links/data/linkf.npz` 53 MB
+- `scripts/research/round20/idx_links/data/peers.npz` 33 MB
+- `scripts/research/round20/idx_links/data/twin.npz` 1 MB
+- `scripts/research/round20/idx_links/data/b4_rets.parquet` 1 MB 4,831 x 17 [link20 own20, link20 own20 gate, out if link<-.5, link20 own60, link20 own60 gate, out if link<-.5, link60 own20, link60 own20 gate, out if link<-.5, link60 own60, link60 own60 gate, out if link<-.5, link120 own20 ...] __index_level_0__ 2007-01-02 to 2026-12-18
+- `scripts/research/round20/idx_links/data/complex.parquet` 0 MB 5,318 x 7 [coal, nickel, cpo, gold, oil, metal, __index_level_0__] __index_level_0__ 2005-01-03 to 2026-12-21
+- `scripts/research/round20/idx_links/data/h3_rets.parquet` 1 MB 3,864 x 29 [base_lgb_r20_0|keep4 gate, base_lgb_r20_0|trail gate, base_ridge_r20_0|keep4 gate, base_ridge_r20_0|trail gate, base_ridge_x60_0|keep4 gate, base_ridge_x60_0|trail gate, both_lgb_r20_0|keep4 gate, both_lgb_r20_0|trail gate, both_ridge_r20_0|keep4 gate ...] __index_level_0__ 2011-01-03 to 2026-12-18
+- `scripts/research/round20/idx_links/data/h4_rets.parquet` 0 MB 3,864 x 12 [base, +0.15 ridge links, +0.3 ridge links, +0.5 ridge links, +1.0 ridge links, +0.3 all links, ridge links alone, +0.3 shuffled 0, +0.3 shuffled 1 ...] __index_level_0__ 2011-01-03 to 2026-12-18
+- `scripts/research/round20/idx_links/data/h6_rets.parquet` 0 MB 3,864 x 10 [neural, +0.15 links, +0.3 links, +0.5 links, +0.15 ahead of peers, +0.3 ahead of peers, +0.3 shuffled 0, +0.3 shuffled 1, +0.3 shuffled 2 ...] __index_level_0__ 2011-01-03 to 2026-12-18
+- `scripts/research/round20/idx_links/data/links_long.parquet` 64 MB 870,723 x 41 [peer1, peer5k1, peer5, peer5k5, peer20, peer5k20, peer60, peer5k60, g_peer20 ...]
+- `scripts/research/round20/idx_links/data/s1_rets.parquet` 2 MB 4,585 x 49 [basket|3|1.5|3|all, basket|3|1.5|5|all, basket|3|1.5|10|all, basket|3|1.5|20|all, basket|3|2.0|3|all, basket|3|2.0|5|all, basket|3|2.0|10|all, basket|3|2.0|20|all, basket|3|2.5|3|all ...] __index_level_0__ 2008-01-02 to 2026-12-18
+- `scripts/research/round20/idx_links/data/s2_rets.parquet` 1 MB 4,585 x 81 [0.006|4|2.0|5|no gate, 0.006|4|2.0|5|breadth>.4, 0.006|4|2.0|5|breadth>.3, 0.006|4|2.0|5|name>50d, 0.006|4|2.0|5|name>50d+br.4, 0.006|4|2.0|10|no gate, 0.006|4|2.0|10|breadth>.4, 0.006|4|2.0|10|breadth>.3, 0.006|4|2.0|10|name>50d ...] __index_level_0__ 2008-01-02 to 2026-12-18
+- `scripts/research/round20/idx_links/data/rem/2020-02.parquet` n=84 3 MB 13,618 x 6 [date, code, rem, wfi, listed, idx_ind] date 2020-02-03 to 2020-02-28
+- `scripts/research/round20/idx_links/data/world/_HSI.parquet` n=105 17 MB 5,661 x 6 [date, open, close, volume, adj, __index_level_0__] date 2004-01-02 to 2026-12-21
+- `scripts/research/round20/idx_ownership/trials.csv` 0 MB
+- `scripts/research/round20/idx_ownership/data/p_value.parquet` n=49 114 MB 1,681 x 989 [AADI, AALI, ABBA, ABDA, ABMM, ACES, ACRO, ACST, ADCP ...] DAYA 19800.0 to 2676007424
+- `scripts/research/round20/idx_ownership/data/ksei/BalanceposEfek20260630.zip` n=158 13 MB
+- `scripts/research/round20/idx_ownership/data/lk/todo.csv` 1 MB
+- `scripts/research/round20/idx_ownership/data/lk/todo2.csv` 1 MB
+- `scripts/research/round20/idx_ownership/data/lk/parsed.parquet` 1 MB 5,363 x 17 [t, code, url, val, name, who, insider, pos, nat ...] __index_level_0__ 0 to 2598
+- `scripts/research/round20/idx_ownership/out/q8.csv` n=13 0 MB
+- `scripts/research/round20/idx_regime/data/ve1_ret.parquet` n=13 231 MB 4,708 x 2665 [none|no|lead|N5|t2.5|any, none|no|lead|N5|t2.5|nc, none|no|lead|N5|t3.5|any, none|no|lead|N5|t3.5|nc, none|no|lead|N10|t2.5|any, none|no|lead|N10|t2.5|nc, none|no|lead|N10|t3.5|any, none|no|lead|N10|t3.5|nc, none|no|lead|N15|t2.5|any ...] __index_level_0__ 2007-07-02 to 2026-12-21
+- `scripts/research/round20/idx_regime/data/asia/SG%5EHK-2008.csv` n=105 1 MB
+- `scripts/research/round20/idx_regime/data/y/_JKSE.parquet` n=79 18 MB 7,780 x 7 [Open, High, Low, Close, Adj Close, Volume, Date] Date 1995-01-02 to 2026-12-22
+- `scripts/research/round20/insider_crypto/trials.csv` 0 MB
+- `scripts/research/round20/insider_crypto/data/hub_new_hub50_180.csv` n=26 1 MB
+- `scripts/research/round20/insider_crypto/data/met.jsonl` 1 MB
+- `scripts/research/round20/insider_crypto/data/tg_OnchainLens.jsonl` 3 MB
+- `scripts/research/round20/insider_crypto/data/tg_ai_9684xtpa.jsonl` 3 MB
+- `scripts/research/round20/insider_crypto/data/tg_lookonchainchannel.jsonl` 3 MB
+- `scripts/research/round20/insider_crypto/data/tg_theblockbeats.jsonl` 22 MB
+- `scripts/research/round20/insider_crypto/data/gmx_groups.npz` 6 MB
+- `scripts/research/round20/insider_crypto/data/gmx_moves.parquet` n=35 80 MB 1,497,893 x 6 [t, b, ai, c, dq, p]
+- `scripts/research/round20/insider_crypto/data/bfx/board_btc.parquet` 24 MB 2,847,350 x 5 [t, user, rank, v, __index_level_0__] __index_level_0__ 0 to 9997
+- `scripts/research/round20/insider_crypto/data/bfx/pos_BTCUSD_long.parquet` 1 MB 61,540 x 3 [t, v, __index_level_0__] __index_level_0__ 0 to 9999
+- `scripts/research/round20/insider_crypto/data/bfx/pos_BTCUSD_short.parquet` 1 MB 61,541 x 3 [t, v, __index_level_0__] __index_level_0__ 0 to 9999
+- `scripts/research/round20/insider_crypto/data/chain/IDEX.json.gz` n=215 13 MB
+- `scripts/research/round20/insider_crypto/data/gate/ETH.parquet` n=559 27 MB 1,170 x 11 [top_lsr_size, top_lsr_account, lsr_account, long_users, short_users, top_long_account, top_short_account, open_interest_usd, long_liq_usd ...]
+- `scripts/research/round20/insider_crypto/data/gmx/arbitrum_0009.parquet` n=17 35 MB 99,893 x 8 [t, a, m, c, l, s, p, __index_level_0__] __index_level_0__ 0 to 998
+- `scripts/research/round20/insider_crypto/data/okx/SOL.parquet` n=178 5 MB 3,068 x 3 [col, t, v]
+- `scripts/research/round20/macro_new/data/yf.parquet` n=50 105 MB 8,308 x 331 [BDRY|Open, BDRY|Close, BDRY|Volume, BWET|Open, BWET|Close, BWET|Volume, TNK|Open, TNK|Close, TNK|Volume ...] Date 1995-01-03 to 2026-12-23
+- `scripts/research/round20/macro_new/data/Y/weather_premium_short_everything.parquet` n=911 100 MB 13,821 x 2 [ret, __index_level_0__] __index_level_0__ 1973-01-02 to 2026-12-21
+- `scripts/research/round20/macro_new/data/Y2/weather_premium_short_everything.parquet` n=789 90 MB 13,821 x 2 [ret, __index_level_0__] __index_level_0__ 1973-01-02 to 2026-12-21
+- `scripts/research/round20/macro_new/data/lse/calendar.parquet` n=25 29 MB 135,905 x 17 [id, date, time, datetime, region_code, event, period_hint, actual, previous ...] date 2016-12-23 to 2026-12-31
+- `scripts/research/round20/macro_new/data/raw/eia_weekly.jsonl` 9 MB
+- `scripts/research/round20/macro_new/data/raw/bis_cpi.zip` 1 MB
+- `scripts/research/round20/macro_new/data/raw/bis_eer.zip` 7 MB
+- `scripts/research/round20/macro_new/data/raw/bis_pol.zip` 4 MB
+- `scripts/research/round20/macro_new/data/raw/bis_xru.zip` 10 MB
+- `scripts/research/round20/macro_new/data/raw/usdm/CO_2018.csv` n=48 2 MB
+- `scripts/research/round20/macro_new/data/raw/vhi/USA_35_WHEA.csv` n=24 2 MB
+- `scripts/research/round20/onchain/trials.csv` 1 MB
+- `scripts/research/round20/onchain/data/us_dvol.parquet` n=14 2 MB 3,011 x 29 [CLSK, HUT, HIVE, WULF, CIFR, CORZ, IREN, BTBT, CAN ...] Date 2015-01-02 to 2026-12-22
+- `scripts/research/round20/onchain/data/cex/bitfinex.parquet` 1 MB 149,464 x 4 [sym, qty, usd, day] day 2022-11-11 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/bitget.parquet` 4 MB 443,579 x 4 [sym, qty, usd, day] day 2022-12-12 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/bybit.parquet` 4 MB 369,540 x 4 [sym, qty, usd, day] day 2022-11-16 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/crypto-com.parquet` 1 MB 110,971 x 4 [sym, qty, usd, day] day 2022-11-12 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/gate.parquet` 9 MB 921,089 x 4 [sym, qty, usd, day] day 2022-11-28 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/htx.parquet` 3 MB 362,360 x 4 [sym, qty, usd, day] day 2022-11-18 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/kucoin.parquet` 4 MB 447,514 x 4 [sym, qty, usd, day] day 2022-12-22 to 2026-12-23
+- `scripts/research/round20/onchain/data/cex/okx.parquet` 4 MB 406,623 x 4 [sym, qty, usd, day] day 2022-11-11 to 2026-12-23
+- `scripts/research/round20/onchain/data/cm/btc.parquet` n=90 22 MB 6,564 x 27 [asset, AdrActCnt, AdrBalCnt, AssetEODCompletionTime, CapMVRVCur, CapMrktCurUSD, CapMrktEstUSD, FeeTotNtv, FlowInExNtv ...] AssetEODCompletionTime 1614334883 to 1797908523
+- `scripts/research/round20/onchain/data/cmp/qnt_14_0.gz` 1 MB
+- `scripts/research/round20/onchain/data/cmp/qnt_14_1.gz` 0 MB
+- `scripts/research/round20/onchain/data/cmp/qnt_14_2.gz` 1 MB
+- `scripts/research/round20/onchain/data/cmp/qnt_14_3.gz` 1 MB
+- `scripts/research/round20/onchain/data/cmp/xrp_9_0.gz` 1 MB
+- `scripts/research/round20/onchain/data/cmp/xrp_9_1.gz` 1 MB
+- `scripts/research/round20/onchain/data/cmp/xrp_9_2.gz` 0 MB
+- `scripts/research/round20/onchain/data/ll/stablecoins_llama_fi_stablecoincharts_Ethereum.gz` n=52 2 MB
+- `scripts/research/round20/portfolio/data/D.parquet` 1 MB 3,987 x 49 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2016-01-01 to 2026-11-30
+- `scripts/research/round20/portfolio/data/R.parquet` 1 MB 10,583 x 49 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 1998-01-02 to 2026-12-23
+- `scripts/research/round20/review_alpha_miner/data/own_1_new_mask_150.npy` n=14 97 MB
+- `scripts/research/round20/review_alpha_miner/data/spot.parquet` n=25 75 MB 2,547 x 682 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 23347.0273 to 23424684.0
+- `scripts/research/round20/review_alpha_miner/lab_base/data/bag_new_31new_150_3000.npy` n=22 148 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_11new_150.npz` 218 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_12_150.npz` 218 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_1_150.npz` 364 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_2new_150.npz` 162 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_31new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/s1_32new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/X.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/X_2547.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/fp.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/med.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/net.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/rank.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/ret.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_base/data/crypto/uni.npy` 2 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/bag_new_31new_150_3000.npy` n=22 148 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_11new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_12_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_1_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_2new_150.npz` 89 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_31new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/s1_32new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/X.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/X_2526.npy` 281 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/X_2547.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/fp.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/med.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/net.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/rank.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/ret.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_drop/data/crypto/uni.npy` 2 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/bag_new_31new_150_3000.npy` n=22 148 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_11new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_12_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_1_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_2new_150.npz` 89 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_31new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/s1_32new_150.npz` 133 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/X.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/X_2526.npy` 281 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/X_2547.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/fp.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/med.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/net.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/rank.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/ret.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_mask/data/crypto/uni.npy` 2 MB
+- `scripts/research/round20/review_alpha_miner/lab_repro/data/bag_new_31new_150_3000.npy` n=22 148 MB
+- `scripts/research/round20/review_alpha_miner/lab_repro/data/s1_12_150.npz` 218 MB
+- `scripts/research/round20/review_alpha_miner/lab_repro/data/s1_1_150.npz` 364 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/X.npy` 283 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/X_2526.npy` 281 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/fp.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/med.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/net.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/rank.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/ret.npy` 7 MB
+- `scripts/research/round20/review_alpha_miner/lab_shape/data/crypto/uni.npy` 2 MB
+- `scripts/research/round20/review_asia_stocks/data/px_otc.parquet` 6 MB 271,511 x 14 [date, code, name, vol, val, open, high, low, close ...] date 2012-01-11 to 2026-12-14
+- `scripts/research/round20/review_asia_stocks/data/px_sii.parquet` 15 MB 471,332 x 16 [date, code, name, vol, val, open, high, low, close ...] date 2004-02-11 to 2026-12-14
+- `scripts/research/round20/review_asia_stocks/data/rev_otc.parquet` 8 MB 220,295 x 13 [code, name, rev, rev_pm, rev_py, mom, yoy, ytd, ytd_py ...]
+- `scripts/research/round20/review_asia_stocks/data/rev_sii.parquet` 11 MB 266,751 x 13 [code, name, rev, rev_pm, rev_py, mom, yoy, ytd, ytd_py ...]
+- `scripts/research/round20/review_attention/data/idx_grid.parquet` n=23 31 MB 2,527 x 641 [h250 a3 0.6 b0 h5 s5, h250 a3 0.6 b0 h5 s10, h250 a3 0.6 b0 h10 s5, h250 a3 0.6 b0 h10 s10, h250 a3 0.6 b0 h21 s5, h250 a3 0.6 b0 h21 s10, h250 a3 0.6 b0 ma20 s5, h250 a3 0.6 b0 ma20 s10, h250 a3 0.6 b0 ma50 s5 ...] __index_level_0__ 2016-07-01 to 2026-12-22
+- `scripts/research/round20/review_carry/data/okx_f.parquet` 2 MB 934 x 345 [FARTCOIN, RESOLV, BERA, GOAT, SUI, HMSTR, IMX, BCH, SWARMS ...] SATS -0.0012017 to 0.00216736
+- `scripts/research/round20/review_crypto_regime/data/bars_BTC.parquet` 6 MB 900,391 x 10 [exp, day, n, h, K, cp, high, low, close ...] day 2019-06-18 to 2026-12-22
+- `scripts/research/round20/review_crypto_regime/data/bars_ETH.parquet` 4 MB 633,156 x 10 [exp, day, n, h, K, cp, high, low, close ...] day 2019-06-18 to 2026-12-22
+- `scripts/research/round20/review_crypto_regime/data/trades_BTC.parquet` 1 MB 8,232 x 19 [c, day, exp, n, k, S0, live, cr_pre, cr_post ...] day 2019-06-18 to 2026-12-21
+- `scripts/research/round20/review_crypto_regime/data/trades_ETH.parquet` 1 MB 8,176 x 19 [c, day, exp, n, k, S0, live, cr_pre, cr_post ...] day 2019-06-18 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/data/net_lab.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/net_p.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/net_q.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/net_r.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/net_s.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/net_u.npy` 22 MB
+- `scripts/research/round20/review_idx_improve/data/final_W.npz` 22 MB
+- `scripts/research/round20/review_idx_improve/data/panel.npz` 237 MB
+- `scripts/research/round20/review_idx_improve/data/votes_0.npz` 17 MB
+- `scripts/research/round20/review_idx_improve/data/votes_1.npz` 20 MB
+- `scripts/research/round20/review_idx_improve/data/weights_0.npz` 37 MB
+- `scripts/research/round20/review_idx_improve/data/weights_1.npz` 43 MB
+- `scripts/research/round20/review_idx_improve/labfix/data/W_1g.npy` 18 MB
+- `scripts/research/round20/review_idx_improve/labfix/data/W_1gfix.npy` 18 MB
+- `scripts/research/round20/review_idx_improve/labfix/data/W_g.npy` 18 MB
+- `scripts/research/round20/review_idx_improve/labfix/data/g_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/g_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/g_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/g_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/g_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/g_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/gfix_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round20/review_idx_improve/labfix/data/np/ma100.npy` n=54 651 MB
+- `scripts/research/round20/review_idx_links/px.parquet` 18 MB 591,116 x 14 [date, code, prev, open, high, low, close, volume, value ...] date 2000-03-30 to 2026-12-22
+- `scripts/research/round20/review_idx_ownership/data/g288_exch.parquet` 1 MB 1,683 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] date 2020-01-02 to 2026-12-23
+- `scripts/research/round20/review_idx_ownership/data/g288_yahoo.parquet` 1 MB 2,933 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] day 2009-01-05 to 2021-02-15
+- `scripts/research/round20/review_idx_ownership/data/ksei.parquet` 8 MB 114,298 x 26 [asof, made, code, sec, price, Local IS, Local CP, Local PF, Local IB ...] __index_level_0__ 0 to 1006
+- `scripts/research/round20/review_insider_crypto/data/full.npz` 25 MB
+- `scripts/research/round20/review_insider_crypto/data/my_versions.npz` 2 MB
+- `scripts/research/round20/review_insider_crypto/data/my_weights.npz` 2 MB
+- `scripts/research/round20/review_insider_crypto/data/panel.npz` 29 MB
+- `scripts/research/round20/review_macro_new/data/esr.parquet` 1 MB 19,006 x 9 [w, exp, acc, net, out, nnet, nout, c, __index_level_0__] __index_level_0__ 0 to 1882
+- `scripts/research/round20/review_macro_new/data/fut.parquet` 2 MB 9,783 x 24 [CORN, SOYBEAN, SOYMEAL, SOYOIL, WHEAT, REDWHEAT, COTTON2, RICE, LIVECOW ...] __index_level_0__ 1989-01-03 to 2026-12-21
+- `scripts/research/round20/review_onchain/data/my_W.npy` 3 MB
+- `scripts/research/round20/review_onchain/data/my_etf.npz` 1 MB
+- `scripts/research/round20/review_onchain/data/fund.parquet` 2 MB 1,665 x 599 [LYNUSDT, NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, YBUSDT, COMBOUSDT, AUDIOUSDT ...] BIGTIMEUSDT -0.1196846 to 0.00607659
+- `scripts/research/round20/review_onchain/data/hourly.parquet` 1 MB 25,584 x 7 [BTCUSDT_open, BTCUSDT_close, ETHUSDT_open, ETHUSDT_close, SOLUSDT_open, SOLUSDT_close, time] time 2023-12-01 to 2026-10-31
+- `scripts/research/round20/review_onchain/data/my_versions.parquet` 1 MB 1,665 x 91 [bitfinex|30|7, bitfinex|30|21, bitfinex|30|42, bitget|30|7, bitget|30|21, bitget|30|42, bybit|30|7, bybit|30|21, bybit|30|42 ...] __index_level_0__ 2022-06-01 to 2026-12-21
+- `scripts/research/round20/review_onchain/data/perp_close.parquet` 4 MB 1,665 x 647 [LYNUSDT, DATAIPUSDT, NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, YBUSDT, COMBOUSDT ...] BIGTIMEUSDT 0.00478 to 0.8289
+- `scripts/research/round20/review_onchain/data/perp_qv.parquet` 3 MB 1,665 x 647 [LYNUSDT, DATAIPUSDT, NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, YBUSDT, COMBOUSDT ...] BIGTIMEUSDT 579124.875 to 1852219392
+- `scripts/research/round20/review_onchain/data/spot_close.parquet` 4 MB 1,665 x 664 [NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, WENBUSDT, YBUSDT, COMBOUSDT, AUDIOUSDT ...] BIGTIMEUSDT 0.00379 to 0.08865
+- `scripts/research/round20/review_onchain/data/spot_qv.parquet` 4 MB 1,665 x 664 [NOMUSDT, STXUSDT, ARPAUSDT, WLFIUSDT, MAVUSDT, WENBUSDT, YBUSDT, COMBOUSDT, AUDIOUSDT ...] BIGTIMEUSDT 23347.0273 to 23424684.0
+- `scripts/research/round20/review_statarb/data/V_ev_0.001_0.npy` 8 MB
+- `scripts/research/round20/review_statarb/data/V_ev_0.001_1.npy` 8 MB
+- `scripts/research/round20/review_statarb/data/V_ev_0.01_0.npy` 8 MB
+- `scripts/research/round20/review_statarb/data/V_ev_0.02_0.npy` 8 MB
+- `scripts/research/round20/review_statarb/data/V_labweights.npy` 8 MB
+- `scripts/research/round20/review_statarb/data/days.parquet` 11 MB 633,522 x 7 [day, v, med, age, ex, sym, __index_level_0__] day 2020-01-31 to 2026-11-30
+- `scripts/research/round20/review_statarb/data/ev_0.001_0.parquet` 4 MB 27,909 x 45 [ex, sym, ts, mi, rk, n, ref, lim, low ...] ts 1580996700 to 1796076000
+- `scripts/research/round20/review_statarb/data/ev_0.001_0_memes.parquet` 4 MB 27,938 x 45 [ex, sym, ts, mi, rk, n, ref, lim, low ...] ts 1580996700 to 1796027400
+- `scripts/research/round20/review_statarb/data/ev_0.001_1.parquet` 7 MB 53,626 x 45 [ex, sym, ts, mi, rk, n, ref, lim, low ...] ts 1580996700 to 1796076900
+- `scripts/research/round20/review_statarb/data/ev_0.01_0.parquet` 3 MB 21,288 x 45 [ex, sym, ts, mi, rk, n, ref, lim, low ...] ts 1580996700 to 1796027400
+- `scripts/research/round20/review_statarb/data/ev_0.02_0.parquet` 2 MB 16,848 x 45 [ex, sym, ts, mi, rk, n, ref, lim, low ...] ts 1581580800 to 1795985100
+- `scripts/research/round20/review_statarb/data/uni.parquet` 5 MB 225,343 x 9 [day, v, med, age, ex, sym, rk, n, __index_level_0__] day 2020-01-31 to 2026-11-30
+- `scripts/research/round20/review_statarb/data/uni_memes.parquet` 5 MB 225,599 x 9 [day, v, med, age, ex, sym, rk, n, __index_level_0__] day 2020-01-31 to 2026-11-30
+- `scripts/research/round20/review_statarb/data/bookdepth/SNXXUSDT-2026-11-21.parquet` n=108 29 MB 11,520 x 5 [timestamp, percentage, depth, notional, __index_level_0__] timestamp 2026-11-21 to 2026-11-21
+- `scripts/research/round20/review_statarb/data/dec15/BLESSUSDT.parquet` n=81 8 MB 2,112 x 8 [open, high, low, close, volume, quote_volume, fund, t]
+- `scripts/research/round20/review_us_fundamentals/data/ra.npy` 2 MB
+- `scripts/research/round20/review_us_fundamentals/data/cmp.npz` 2 MB
+- `scripts/research/round20/review_us_fundamentals/data/evL_a.npz` 198 MB
+- `scripts/research/round20/review_us_fundamentals/data/evL_p.npz` 55 MB
+- `scripts/research/round20/review_us_fundamentals/data/ev_a.npz` 198 MB
+- `scripts/research/round20/review_us_fundamentals/data/ev_p.npz` 55 MB
+- `scripts/research/round20/review_us_fundamentals/data/grand.npz` 14 MB
+- `scripts/research/round20/review_us_fundamentals/data/run1.npz` 2 MB
+- `scripts/research/round20/review_us_fundamentals/data/scores.npz` 12 MB
+- `scripts/research/round20/review_us_text/data/fee.npy` 108 MB
+- `scripts/research/round20/review_us_text/data/fix.npz` 1 MB
+- `scripts/research/round20/review_us_text/data/mine.npz` 1 MB
+- `scripts/research/round20/review_us_text/data/p.npz` 868 MB
+- `scripts/research/round20/review_us_text/data/meas2.parquet` n=31 127 MB 604,336 x 21 [i, k, r42, g42, r63, g63, r84, g84, st ...]
+- `scripts/research/round20/review_wildcard/data/avg.npy` 0 MB
+- `scripts/research/round20/review_wildcard/data/alt15.npz` 1 MB
+- `scripts/research/round20/review_wildcard/data/fan_E.parquet` 0 MB 3,061 x 17 [s, id, ko, h, kind, home, o, f6, f24 ...]
+- `scripts/research/round20/review_wildcard/data/prize_R.parquet` 2 MB 2,578 x 163 [('start', '9999', '48', 'be', 'eq'), ('start', '9999', '48', 'be', 'vol'), ('start', '9999', '48', 'alt', 'eq'), ('start', '9999', '48', 'alt', 'vol'), ('start', '9999', '48', 'no', 'eq'), ('start', '9999', '48', 'no', 'vol'), ('start', '9999', '96', 'be', 'eq'), ('start', '9999', '96', 'be', 'vol'), ('start', '9999', '96', 'alt', 'eq') ...] __index_level_0__ 2019-12-01 to 2026-12-21
+- `scripts/research/round20/review_wildcard/data/up_R.parquet` 2 MB 2,578 x 151 [('all', '12', 'be', 'eq'), ('all', '12', 'be', 'vol'), ('all', '12', 'alt', 'eq'), ('all', '12', 'alt', 'vol'), ('all', '12', 'no', 'eq'), ('all', '12', 'no', 'vol'), ('all', '24', 'be', 'eq'), ('all', '24', 'be', 'vol'), ('all', '24', 'alt', 'eq') ...] __index_level_0__ 2019-12-01 to 2026-12-21
+- `scripts/research/round20/statarb/data/X.npy` n=22 1,763 MB
+- `scripts/research/round20/statarb/data/Y.npz` 11 MB
+- `scripts/research/round20/statarb/data/peers.npz` 22 MB
+- `scripts/research/round20/statarb/data/pred_ridge.npz` 44 MB
+- `scripts/research/round20/statarb/data/cand.parquet` n=14 45 MB 340,446 x 14 [k, t, i, p, x, raw, n_moved, top, corr ...]
+- `scripts/research/round20/statarb/data/fx1h/PAXGUSDT.parquet` 2 MB 54,833 x 6 [o, h, l, c, v, __index_level_0__] __index_level_0__ 2020-08-28 to 2026-11-30
+- `scripts/research/round20/statarb/data/spot15/BTCUSDT.parquet` n=117 115 MB 100,219 x 6 [open, high, low, close, quote_volume, t]
+- `scripts/research/round20/us_arb/data/cef_books.npz` 3 MB
+- `scripts/research/round20/us_arb/data/cef_panel.npz` 35 MB
+- `scripts/research/round20/us_arb/data/tilt_W.npz` 8 MB
+- `scripts/research/round20/us_arb/data/forms.parquet` n=63 14 MB 251,300 x 7 [cik, form, fd, acc, i, j, __index_level_0__] __index_level_0__ 0 to 233620
+- `scripts/research/round20/us_arb/data/yh/%5EFTMC.parquet` n=438 75 MB 9,475 x 9 [open, high, low, close, volume, adj, div, split, d]
+- `scripts/research/round20/us_fundamentals/data/fac.npz` n=24 1,255 MB
+- `scripts/research/round20/us_fundamentals/data/live/0001437925.parquet` n=1208 28 MB 22 x 52 [accession_number, period_end, quarters, form, filed_date, accounts_payable, accounts_receivable, total_assets, current_assets ...] filed_date 2026-07-29 to 2026-11-10
+- `scripts/research/round20/us_fundamentals/data/wide/2012_11.parquet` n=288 127 MB 12,505 x 62 [cik, accession_number, period_end, quarters, period_kind, form, fiscal_year, fiscal_period, filed_date ...] filed_date 2012-02-13 to 2023-09-29
+- `scripts/research/round20/us_fundamentals/data_live/live_grand.npy` 1 MB
+- `scripts/research/round20/us_fundamentals/data_live/base.npz` 253 MB
+- `scripts/research/round20/us_fundamentals/data_live/ev.npz` 88 MB
+- `scripts/research/round20/us_fundamentals/data_live/evt.npz` 68 MB
+- `scripts/research/round20/us_fundamentals/data_live/evt2.npz` 75 MB
+- `scripts/research/round20/us_fundamentals/data_live/fac.npz` 525 MB
+- `scripts/research/round20/us_fundamentals/data_live/wide/zz_live.parquet` n=289 128 MB 14,185 x 62 [cik, accession_number, period_end, quarters, period_kind, form, fiscal_year, fiscal_period, filed_date ...] filed_date 2026-10-02 to 2026-12-23
+- `scripts/research/round20/us_text/data/lm10x.csv` 197 MB
+- `scripts/research/round20/us_text/data/CS.npy` n=28 1,119 MB
+- `scripts/research/round20/us_text/data/fcat.npz` n=16 637 MB
+- `scripts/research/round20/us_text/data/lib_e.parquet` n=49 687 MB 795,974 x 34 [j, k, p, mc, dv20, sd60, m5, m21, m126 ...] day0 -4.6051702 to 1.69191408
+- `scripts/research/round20/us_text/data/borrow/x.parquet` 0 MB unreadable: ArrowInvalid
+- `scripts/research/round20/us_text/data/docs/documents-10k.parquet` 24 MB 228,803 x 28 [accession_number, cik, sequence, doc_type, grammar, filed_year, profile_era, profile_publisher, agent_cik ...] n_candidates 0 to 438
+- `scripts/research/round20/us_text/data/docs/documents-10q.parquet` 69 MB 736,835 x 28 [accession_number, cik, sequence, doc_type, grammar, filed_year, profile_era, profile_publisher, agent_cik ...] n_candidates 0 to 254
+- `scripts/research/round20/us_text/data/fts/subpoena_2021.parquet` n=527 6 MB 5,757 x 7 [cik, an, fd, form, ftype, items, __index_level_0__] __index_level_0__ 0 to 5757
+- `scripts/research/round20/us_text/data/k8/filings_part-00026.parquet` n=37 138 MB 50,000 x 40 [accession_no, form, cik, co_registrant_ciks, co_registrant_count, entity_id, company_name, filing_date, report_date ...] filing_date 2004-08-23 to 2026-12-21
+- `scripts/research/round20/wildcard/data/mkt.npy` 0 MB
+- `scripts/research/round20/wildcard/data/alt15.npz` 1 MB
+- `scripts/research/round20/wildcard/data/fan_grid.npz` 5 MB
+- `scripts/research/round20/wildcard/data/idx_rm.parquet` n=21 54 MB 1,170,700 x 16 [s, rm, prev, o, h, l, c, v, val ...] __index_level_0__ 0 to 967
+- `scripts/research/round20/wildcard/data/boros/markets.jsonl` 1 MB
+- `scripts/research/round20/wildcard/data/cong/all.parquet` 11 MB 280,498 x 39 [id, chamber, bioguide_id, member_name, member_first_name, member_last_name, party, state, state_district ...] transaction_date 1934-12-30 to 3031-04-30
+- `scripts/research/round20/wildcard/data/cong/ev.parquet` 13 MB 67,362 x 45 [j, k, buy, bioguide_id, chamber, party, opt, amt, n ...] day0 -0.6972022 to 0.69314718
+- `scripts/research/round20/wildcard/data/cong/trades-house.parquet` 5 MB 270,782 x 39 [id, chamber, bioguide_id, member_name, member_first_name, member_last_name, party, state, state_district ...] transaction_date 1934-12-30 to 3031-04-30
+- `scripts/research/round20/wildcard/data/fan/BTC.csv` n=14 56 MB
+- `scripts/research/round20/wildcard/data/foot/foot.parquet` 2 MB 15,261 x 26 [id, ko, sea, lg, ha, gf, ga, opp, st ...] day 2003-08-01 to 2026-12-04
+- `scripts/research/round20/wildcard/data/foot/foot2.parquet` 2 MB 13,492 x 40 [id, ko, sea, lg, ha, gf, ga, opp, st ...] day 2004-01-02 to 2026-12-04
+- `scripts/research/round20/wildcard/data/gate/AFC.csv` 2 MB
+- `scripts/research/round20/wildcard/data/gate/ARG.csv` 2 MB
+- `scripts/research/round20/wildcard/data/gate/AVL.csv` 1 MB
+- `scripts/research/round20/wildcard/data/gate/FB.csv` 1 MB
+- `scripts/research/round20/wildcard/data/gate/INTER.csv` 2 MB
+- `scripts/research/round20/wildcard/data/gate/NAP.csv` 2 MB
+- `scripts/research/round20/wildcard/data/gate/POR.csv` 2 MB
+- `scripts/research/round20/wildcard/data/gate/SPURS.csv` 1 MB
+- `scripts/research/round20/wildcard/data/gate/TRA.csv` 2 MB
+
+## scripts/research/round21
+
+- `scripts/research/round21/calendar_money/data/ecb.csv` 1 MB
+- `scripts/research/round21/calendar_money/data/jgb.csv` 1 MB
+- `scripts/research/round21/calendar_money/data/tr_o.parquet` n=14 22 MB 26,679 x 243 [ERX, FAS, QLD, ROM, SOXL, SPXL, SSO, TECL, TMF ...] JETS 11.6511154 to 33.6100006
+- `scripts/research/round21/calm_coins/data/grid_vol30.parquet` n=14 10 MB 2,548 x 41 [vol30|100|0.1|0|14, vol30|100|0.1|0|28, vol30|100|0.1|0.25|14, vol30|100|0.1|0.25|28, vol30|100|0.1|0.5|14, vol30|100|0.1|0.5|28, vol30|100|0.2|0|14, vol30|100|0.2|0|28, vol30|100|0.2|0.25|14 ...] __index_level_0__ 2020-01-01 to 2026-12-22
+- `scripts/research/round21/calm_coins/data/spotbtc/ETHBTC.parquet` n=489 10 MB 1,267 x 6 [open, high, low, close, qv, t]
+- `scripts/research/round21/coin_calendar/data/cal2_1.npz` 1 MB
+- `scripts/research/round21/coin_calendar/data/coindar.parquet` n=14 12 MB 54,079 x 4 [id, ts, edited, text] ts 2020-02-29 to 2026-12-23
+- `scripts/research/round21/coin_calendar/data/ctrl/kc_BTT_1648216800000.csv` n=350 4 MB
+- `scripts/research/round21/coin_calendar/data/fp/BTC.csv` n=14 13 MB
+- `scripts/research/round21/coin_calendar/data/fresh/kc_BTT_1643032800000.csv` n=567 2 MB
+- `scripts/research/round21/coin_calendar/data/tg/Bitget_Announcements/18362.html.gz` n=808 16 MB
+- `scripts/research/round21/coin_calendar/data/tg/binance_announcements/3762.html.gz` n=455 8 MB
+- `scripts/research/round21/coin_calendar/data/tg/bithumb_notice/25755.html.gz` n=884 7 MB
+- `scripts/research/round21/coin_calendar/data/tg/coindar/22312.html.gz` n=2777 43 MB
+- `scripts/research/round21/coin_calendar/data/tg/upbit_news/164.html.gz` n=109 1 MB
+- `scripts/research/round21/etf_flows/data/historical_nav.csv` 53 MB
+- `scripts/research/round21/etf_flows/data/ES_marks.parquet` 0 MB 2,585 x 20 [09:30, 10:00, 12:00, 14:00, 14:30, 15:00, 15:30, 15:45, 15:50 ...] day 2017-01-02 to 2026-12-11
+- `scripts/research/round21/etf_flows/data/NQ_marks.parquet` 0 MB 2,585 x 20 [09:30, 10:00, 12:00, 14:00, 14:30, 15:00, 15:30, 15:45, 15:50 ...] day 2017-01-02 to 2026-12-11
+- `scripts/research/round21/etf_flows/data/all_20211130090355.parquet` 5 MB 384,414 x 4 [s, d, aum, nav]
+- `scripts/research/round21/etf_flows/data/all_20230321161950.parquet` 8 MB 409,547 x 5 [s, d, aum, nav, __index_level_0__] __index_level_0__ 0 to 409547
+- `scripts/research/round21/etf_flows/data/all_20230602093928.parquet` 8 MB 416,534 x 5 [s, d, aum, nav, __index_level_0__] __index_level_0__ 0 to 416534
+- `scripts/research/round21/etf_flows/data/nav.parquet` 12 MB 537,115 x 6 [d, s, nav, prior, sh, aum]
+- `scripts/research/round21/etf_flows/data/real_close.parquet` 1 MB 7,008 x 32 [SPX, NDX, DJI, RUT, MID, TEC, SEM, FIN, ENE ...] Date 2005-01-03 to 2026-12-22
+- `scripts/research/round21/etf_flows/data/real_open.parquet` 2 MB 7,008 x 32 [SPX, NDX, DJI, RUT, MID, TEC, SEM, FIN, ENE ...] Date 2005-01-03 to 2026-12-22
+- `scripts/research/round21/etf_flows/data/yh_etf.parquet` 3 MB 140,990 x 7 [sym, d, o, h, l, c, v]
+- `scripts/research/round21/etf_flows/data/wb/all_20230602093928.csv` n=21 121 MB
+- `scripts/research/round21/filing_drift_2/data/ev_pr.npz` n=62 588 MB
+- `scripts/research/round21/filing_drift_2/data/pr_rows.parquet` 3 MB 20,729 x 42 [cik, accession_number, period_end, quarters, form, accepted_at, src, i, mc ...] cash_and_equivalents -55904000. to 2424790000
+- `scripts/research/round21/filing_drift_2/data/releases.parquet` 5 MB 148,159 x 6 [j, k, an, et, r, __index_level_0__] __index_level_0__ 6 to 292589
+- `scripts/research/round21/filing_drift_2/data/times.parquet` 3 MB 160,810 x 3 [et, an, form]
+- `scripts/research/round21/filing_drift_2/data/tok013_all.parquet` 14 MB 1,428 x 5 [accession, document_type, filing_date, sequence, tokens] filing_date 2025-09-11 to 2026-09-11
+- `scripts/research/round21/filing_drift_2/data/ex/00040.parquet` n=112 190 MB 896 x 8 [accession_no, cik, exhibit_type, exhibit_number, description, text, linked_item_codes, accepted_at]
+- `scripts/research/round21/filing_drift_2/data/pr/base.npz` 253 MB
+- `scripts/research/round21/filing_drift_2/data/pr/ev.npz` 88 MB
+- `scripts/research/round21/filing_drift_2/data/pr/fac.npz` 525 MB
+- `scripts/research/round21/filing_drift_2/data/pr/wide/pr.parquet` n=289 129 MB 19,804 x 62 [cik, accession_number, period_end, quarters, period_kind, form, fiscal_year, fiscal_period, filed_date ...] filed_date 2015-12-23 to 2026-09-28
+- `scripts/research/round21/filing_drift_2/data/tok/025.parquet` n=47 104 MB 380 x 5 [accession, document_type, filing_date, sequence, tokens] filing_date 2022-01-25 to 2023-10-27
+- `scripts/research/round21/hourly_miner/trials.csv` 1 MB
+- `scripts/research/round21/hourly_miner/data/v_null1.parquet` n=15 84 MB 2,160 x 568 [0.2 0 0.001 1 1 0, 0.2 0 0.001 1 1 1, 0.2 0 0.001 1 1 2, 0.2 0 0.001 1 8 0, 0.2 0 0.001 1 8 1, 0.2 0 0.001 1 8 2, 0.2 0 0.001 0 1 0, 0.2 0 0.001 0 1 1, 0.2 0 0.001 0 1 2 ...] __index_level_0__ 2021-01-01 to 2026-11-30
+- `scripts/research/round21/hourly_miner/data/c2020/X.npy` 102 MB
+- `scripts/research/round21/hourly_miner/data/c2020/net.npy` 2 MB
+- `scripts/research/round21/hourly_miner/data/c2020/rank.npy` 2 MB
+- `scripts/research/round21/hourly_miner/data/c2020/ret.npy` 2 MB
+- `scripts/research/round21/hourly_miner/data/c2020/state.npy` 0 MB
+- `scripts/research/round21/hourly_miner/data/c2020/uni.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2021/X.npy` 218 MB
+- `scripts/research/round21/hourly_miner/data/c2021/net.npy` 5 MB
+- `scripts/research/round21/hourly_miner/data/c2021/rank.npy` 5 MB
+- `scripts/research/round21/hourly_miner/data/c2021/ret.npy` 5 MB
+- `scripts/research/round21/hourly_miner/data/c2021/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2021/uni.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2022/X.npy` 261 MB
+- `scripts/research/round21/hourly_miner/data/c2022/net.npy` 6 MB
+- `scripts/research/round21/hourly_miner/data/c2022/rank.npy` 6 MB
+- `scripts/research/round21/hourly_miner/data/c2022/ret.npy` 6 MB
+- `scripts/research/round21/hourly_miner/data/c2022/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2022/uni.npy` 2 MB
+- `scripts/research/round21/hourly_miner/data/c2023/X.npy` 355 MB
+- `scripts/research/round21/hourly_miner/data/c2023/net.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/c2023/rank.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/c2023/ret.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/c2023/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2023/uni.npy` 2 MB
+- `scripts/research/round21/hourly_miner/data/c2024/X.npy` 441 MB
+- `scripts/research/round21/hourly_miner/data/c2024/net.npy` 10 MB
+- `scripts/research/round21/hourly_miner/data/c2024/rank.npy` 10 MB
+- `scripts/research/round21/hourly_miner/data/c2024/ret.npy` 10 MB
+- `scripts/research/round21/hourly_miner/data/c2024/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2024/uni.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/c2025/X.npy` 623 MB
+- `scripts/research/round21/hourly_miner/data/c2025/net.npy` 14 MB
+- `scripts/research/round21/hourly_miner/data/c2025/rank.npy` 14 MB
+- `scripts/research/round21/hourly_miner/data/c2025/ret.npy` 14 MB
+- `scripts/research/round21/hourly_miner/data/c2025/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2025/uni.npy` 4 MB
+- `scripts/research/round21/hourly_miner/data/c2026/X.npy` 558 MB
+- `scripts/research/round21/hourly_miner/data/c2026/net.npy` 13 MB
+- `scripts/research/round21/hourly_miner/data/c2026/rank.npy` 13 MB
+- `scripts/research/round21/hourly_miner/data/c2026/ret.npy` 13 MB
+- `scripts/research/round21/hourly_miner/data/c2026/state.npy` 1 MB
+- `scripts/research/round21/hourly_miner/data/c2026/uni.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2021.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2022.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2023.npy` 4 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2024.npy` 5 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2025.npy` 7 MB
+- `scripts/research/round21/hourly_miner/data/fast_all_1_0/2026.npy` 6 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2021.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2022.npy` 3 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2023.npy` 4 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2024.npy` 5 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2025.npy` 7 MB
+- `scripts/research/round21/hourly_miner/data/fast_neu_4_0/2026.npy` 6 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_all_1_7_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_all_2_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_all_5_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_all_6_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_neu_4_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_new_3_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_8_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2021.npy` 8 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2022.npy` 9 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2023.npy` 12 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2024.npy` 15 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2025.npy` 22 MB
+- `scripts/research/round21/hourly_miner/data/m_wk_9_0_0/2026.npy` 19 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_1_7/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_2_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_5_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_all_6_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_neu_4_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_new_3_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_8_0/2026.npz` 5 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2020.npz` 3 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2021.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2022.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2023.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2024.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2025.npz` 6 MB
+- `scripts/research/round21/hourly_miner/data/s_wk_9_0/2026.npz` 5 MB
+- `scripts/research/round21/idx_fast_strength/data/quoted.npy` n=16 241 MB
+- `scripts/research/round21/idx_fast_strength/data/c2_1.parquet` 62 MB 4,975 x 2593 [r20|0.8|high|0.0|2.0|5|w, r20|0.8|high|0.0|2.0|5|d, r20|0.8|high|0.0|2.0|10|w, r20|0.8|high|0.0|2.0|10|d, r20|0.8|high|0.0|2.0|15|w, r20|0.8|high|0.0|2.0|15|d, r20|0.8|high|0.0|2.0|20|w, r20|0.8|high|0.0|2.0|20|d, r20|0.8|high|0.0|2.5|5|w ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round21/idx_fast_strength/data/d1.parquet` 1 MB 3,865 x 21 [0.0|none, 0.0|up5, 0.0|up10, 0.0|upfast10, 0.15|none, 0.15|up5, 0.15|up10, 0.15|upfast10, 0.25|none ...] __index_level_0__ 2011-01-03 to 2026-12-21
+- `scripts/research/round21/idx_fast_strength/data/r20_regen/W_L_voters_only.npy` 18 MB
+- `scripts/research/round21/idx_fast_strength/data/r20_regen/W_N_voters_only.npy` 18 MB
+- `scripts/research/round21/idx_fast_strength/data/r20_regen/W_plain_L_only_no_overlay.npy` 18 MB
+- `scripts/research/round21/idx_fast_strength/data/r20_regen/W_plain_N_only_no_overlay.npy` 18 MB
+- `scripts/research/round21/idx_fast_strength/data/r20_regen/W_vote.npy` 18 MB
+- `scripts/research/round21/idx_reports/data/W30.npy` 18 MB
+- `scripts/research/round21/idx_reports/data/quoted.npy` 18 MB
+- `scripts/research/round21/idx_reports/data/events.parquet` n=18 95 MB 15,103 x 154 [code, year, per, ar, ar_ye, assets, assets_ye, audit, board ...] assets 7507.0 to 4.5289026e
+- `scripts/research/round21/idx_reports/data/facts/1798073416.parquet` n=21 36 MB 211,980 x 7 [tag, ctx, val, code, year, per, __index_level_0__] __index_level_0__ 0 to 1239
+- `scripts/research/round21/index_options/trials.csv` 1 MB
+- `scripts/research/round21/index_options/data/panel.parquet` 2 MB 10,322 x 42 [spx, rf, VIX, VIX3M, VIX6M, VIX9D, VVIX, SKEW, COR1M ...] Date 1986-01-02 to 2026-12-21
+- `scripts/research/round21/index_options/data/px.parquet` 2 MB 287,224 x 5 [Close, Dividends, Stock Splits, t, Date] Stock Splits -0.0 to 50.0
+- `scripts/research/round21/index_options/data/volpx.parquet` 2 MB 89,681 x 6 [Open, Close, Adj Close, Volume, t, Date] Date 2004-01-02 to 2026-12-24
+- `scripts/research/round21/index_options/data/cboe/VIX.csv` n=30 6 MB
+- `scripts/research/round21/index_options/data/second_agent/trials.csv` 1 MB
+- `scripts/research/round21/index_options/data/spy2b/2025-10-29.parquet` n=36 0 MB 300 x 9 [date, act_symbol, expiration, strike, call_put, bid, ask, vol, delta] date 2025-10-29 to 2025-12-24
+- `scripts/research/round21/monthly_sales/data/tw.npz` 95 MB
+- `scripts/research/round21/monthly_sales/data/ev.parquet` 2 MB 52,439 x 11 [m, i, lead, sc, gap, day1, toentry, after, up ...] day1 -0.1572128 to 0.22088241
+- `scripts/research/round21/monthly_sales/data/pe_otc.parquet` 1 MB 135,570 x 6 [date, code, pe, dy, pb, __index_level_0__] date 2012-01-11 to 2026-12-11
+- `scripts/research/round21/monthly_sales/data/peers.parquet` 3 MB 99,441 x 8 [m, back, i, sig, old, mom, own, ret]
+- `scripts/research/round21/monthly_sales/data/stamps.parquet` 2 MB 109,722 x 7 [pub, code, t, exact, v, y, __index_level_0__] __index_level_0__ 0 to 115830
+- `scripts/research/round21/monthly_sales/data/cn/2026-06.parquet` n=167 23 MB 4,376 x 5 [id, t, code, title, rev]
+- `scripts/research/round21/monthly_sales/data/px/1563.parquet` n=534 27 MB 3,653 x 4 [c, o, a, __index_level_0__] __index_level_0__ 2012-01-02 to 2026-12-23
+- `scripts/research/round21/monthly_sales/data/pxfm/8183.parquet` n=159 6 MB 3,601 x 4 [o, c, v, __index_level_0__] __index_level_0__ 2012-01-02 to 2026-09-22
+- `scripts/research/round21/monthly_sales/data/us/_8k.parquet` n=122 21 MB 37,620 x 3 [sym, items, acc]
+- `scripts/research/round21/more_venues/data/p3_base.npz` 1 MB
+- `scripts/research/round21/more_venues/data/p3_listed.npz` 4 MB
+- `scripts/research/round21/more_venues/data/p3_three.npz` 2 MB
+- `scripts/research/round21/more_venues/data/w_1-100_gate+okx.npz` 0 MB
+- `scripts/research/round21/more_venues/data/w_1-100_gate.npz` 1 MB
+- `scripts/research/round21/more_venues/data/w_1-100_okx.npz` 0 MB
+- `scripts/research/round21/more_venues/data/w_101-300_gate+okx.npz` 0 MB
+- `scripts/research/round21/more_venues/data/w_101-300_gate.npz` 1 MB
+- `scripts/research/round21/more_venues/data/w_101-300_okx.npz` 0 MB
+- `scripts/research/round21/more_venues/data/w_all_gate+okx.npz` 1 MB
+- `scripts/research/round21/more_venues/data/w_all_gate.npz` 1 MB
+- `scripts/research/round21/more_venues/data/w_all_okx.npz` 1 MB
+- `scripts/research/round21/more_venues/data/m1all.parquet` n=20 48 MB 1,091,759 x 17 [t, ao, ah, al, ac, aq, atb, bo, bh ...]
+- `scripts/research/round21/more_venues/data/fund_gate/API3.parquet` n=336 9 MB 10,864 x 3 [t, r, __index_level_0__] __index_level_0__ 0 to 743
+- `scripts/research/round21/more_venues/data/fund_kucoin/ADA.parquet` n=26 1 MB 6,523 x 3 [t, r, __index_level_0__] __index_level_0__ 0 to 6540
+- `scripts/research/round21/more_venues/data/fund_mexc/LA.parquet` n=360 9 MB 6,655 x 2 [t, r]
+- `scripts/research/round21/more_venues/data/gstat/CORE.parquet` n=72 3 MB 1,171 x 9 [top_lsr_size, top_lsr_account, lsr_account, long_users, short_users, open_interest_usd, long_liq_usd, short_liq_usd, t]
+- `scripts/research/round21/more_venues/data/m1/2024041320_OMUSDT.parquet` n=4549 118 MB 240 x 12 [t, ao, ah, al, ac, aq, atb, bo, bh ...]
+- `scripts/research/round21/more_venues/data/okx/BTC.parquet` n=110 3 MB 3,071 x 3 [col, t, v]
+- `scripts/research/round21/more_venues/data/px_gate/DOGE.parquet` n=589 28 MB 1,999 x 6 [t, o, h, l, c, q]
+- `scripts/research/round21/more_venues/data/px_gspot/BTC.parquet` n=353 29 MB 3,995 x 7 [t, o, h, l, c, q, __index_level_0__] __index_level_0__ 0 to 3994
+- `scripts/research/round21/more_venues/data/px_kucoin/ADA.parquet` n=517 27 MB 2,200 x 7 [t, o, h, l, c, q, __index_level_0__] __index_level_0__ 0 to 2199
+- `scripts/research/round21/more_venues/data/px_mexc/DOGE.parquet` n=540 26 MB 1,990 x 6 [t, o, h, l, c, q]
+- `scripts/research/round21/more_venues/data/tick/2024-03-05_1000BONKUSDT.npz` n=36 27 MB
+- `scripts/research/round21/one_account/data/UR_snapback_shield.csv` n=31 1 MB
+- `scripts/research/round21/one_account/data/bask.npy` 1 MB
+- `scripts/research/round21/one_account/data/g4.npz` 93 MB
+- `scripts/research/round21/one_account/data/maker4.npz` 118 MB
+- `scripts/research/round21/one_account/data/maker4_hard.npz` 118 MB
+- `scripts/research/round21/one_account/data/net_perp.npz` 29 MB
+- `scripts/research/round21/one_account/data/T_miner.parquet` n=33 15 MB 2,547 x 630 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT -0.0203302 to 0.01445825
+- `scripts/research/round21/physical_weekly/data/px.parquet` n=23 25 MB 8,047 x 244 [GPRE|Open, GPRE|Close, GPRE|Volume, REX|Open, REX|Close, REX|Volume, ALTO|Open, ALTO|Close, ALTO|Volume ...] Date 1995-01-03 to 2026-12-23
+- `scripts/research/round21/portfolio/data/D.parquet` 2 MB 3,987 x 75 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2016-01-01 to 2026-11-30
+- `scripts/research/round21/portfolio/data/R.parquet` 2 MB 17,158 x 75 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 1980-01-02 to 2026-12-23
+- `scripts/research/round21/portfolio/data/R2.parquet` 2 MB 17,158 x 75 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 1980-01-02 to 2026-12-23
+- `scripts/research/round21/reachable_asia/data/my_list.csv` n=13 2 MB
+- `scripts/research/round21/reachable_asia/data/au_panel.npz` 979 MB
+- `scripts/research/round21/reachable_asia/data/hk_panel.npz` 165 MB
+- `scripts/research/round21/reachable_asia/data/my_panel.npz` 232 MB
+- `scripts/research/round21/reachable_asia/data/sg_panel.npz` 540 MB
+- `scripts/research/round21/reachable_asia/data/au.parquet` n=16 124 MB 7,521,100 x 7 [code, date, o, h, l, c, v] date 1997-01-02 to 2020-07-17
+- `scripts/research/round21/reachable_asia/data/asic/20220525.csv` n=862 48 MB
+- `scripts/research/round21/reachable_asia/data/au/1997-2006.zip` n=34 99 MB
+- `scripts/research/round21/reachable_asia/data/sg/01300.parquet` n=74 143 MB 170,771 x 16 [date, name, rem, cur, high, low, last, chg, vol ...] date 2007-08-29 to 2008-01-21
+- `scripts/research/round21/reachable_asia/data/yh/%5EHSI.parquet` n=2214 219 MB 9,336 x 9 [open, high, low, close, volume, adj, div, split, d]
+- `scripts/research/round21/review_calm_coins/data/V_all.parquet` 2 MB 2,366 x 121 [30/100/0.2/0.5/always, 30/100/0.2/0.5/bull, 30/100/0.2/0.5/bear, 30/100/0.2/0.5/broad, 30/100/0.2/0.5/narrow, 30/100/0.2/0/always, 30/100/0.2/0/bull, 30/100/0.2/0/bear, 30/100/0.2/0/broad ...] __index_level_0__ 2020-07-01 to 2026-12-22
+- `scripts/research/round21/review_calm_coins/data/V_lab.parquet` 2 MB 2,366 x 121 [30/100/0.2/0.5/always, 30/100/0.2/0.5/bull, 30/100/0.2/0.5/bear, 30/100/0.2/0.5/broad, 30/100/0.2/0.5/narrow, 30/100/0.2/0/always, 30/100/0.2/0/bull, 30/100/0.2/0/bear, 30/100/0.2/0/broad ...] __index_level_0__ 2020-07-01 to 2026-12-22
+- `scripts/research/round21/review_calm_coins/data/close.parquet` 5 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 0.00478 to 0.8289
+- `scripts/research/round21/review_calm_coins/data/fund.parquet` 4 MB 2,524 x 609 [0GUSDT, 1000000BOBUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT -0.1196846 to 0.0060766
+- `scripts/research/round21/review_calm_coins/data/high.parquet` 5 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 0.004909 to 0.9966
+- `scripts/research/round21/review_calm_coins/data/low.parquet` 5 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 0.004579 to 0.7168
+- `scripts/research/round21/review_calm_coins/data/nb.parquet` 0 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 10.0 to 24.0
+- `scripts/research/round21/review_calm_coins/data/open.parquet` 5 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 0.004782 to 0.8291
+- `scripts/research/round21/review_calm_coins/data/qv.parquet` 6 MB 2,496 x 658 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000BTTCUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT ...] BIGTIMEUSDT 579124.878 to 1852219363
+- `scripts/research/round21/review_filing_drift_2/data/attack.npz` 14 MB
+- `scripts/research/round21/review_filing_drift_2/data/ev.npz` 78 MB
+- `scripts/research/round21/review_filing_drift_2/data/run1.npz` 4 MB
+- `scripts/research/round21/review_filing_drift_2/data/scores.npz` 12 MB
+- `scripts/research/round21/review_filing_drift_2/data/sel.npz` 5 MB
+- `scripts/research/round21/review_hourly_miner/data/M.npy` 1 MB
+- `scripts/research/round21/review_hourly_miner/data/S.npy` 3 MB
+- `scripts/research/round21/review_hourly_miner/data/mk.npy` 0 MB
+- `scripts/research/round21/review_hourly_miner/data/w_all1.npz` 6 MB
+- `scripts/research/round21/review_hourly_miner/data/w_all2.npz` 6 MB
+- `scripts/research/round21/review_hourly_miner/data/w_all5.npz` 6 MB
+- `scripts/research/round21/review_hourly_miner/data/w_all6.npz` 6 MB
+- `scripts/research/round21/review_hourly_miner/data/w_wk8.npz` 6 MB
+- `scripts/research/round21/review_hourly_miner/data/w_wk9.npz` 6 MB
+- `scripts/research/round21/review_idx_fast_strength/data/FW.npy` 22 MB
+- `scripts/research/round21/review_idx_fast_strength/data/FW_avg.npy` 22 MB
+- `scripts/research/round21/review_idx_fast_strength/data/PW.npy` 22 MB
+- `scripts/research/round21/review_idx_fast_strength/data/lab_W_avg.npy` 18 MB
+- `scripts/research/round21/review_idx_reports/data/ev_G.npy` 9 MB
+- `scripts/research/round21/review_idx_reports/data/px.npz` 62 MB
+- `scripts/research/round21/review_idx_reports/data/ev.parquet` 6 MB 15,106 x 84 [code, year, per, q, time, n, late, eps, ni ...] time 2019-04-10 to 2026-12-18
+- `scripts/research/round21/review_idx_reports/data/ev_scored.parquet` 3 MB 7,362 x 86 [code, year, per, q, time, n, late, eps, ni ...] time 2019-04-18 to 2026-12-18
+- `scripts/research/round21/review_index_options/data/VIX.csv` 0 MB
+- `scripts/research/round21/review_index_options/data/px.parquet` 2 MB 98,826 x 5 [Date, Ticker, Close, Adj Close, Volume] Date 1998-12-01 to 2026-12-23
+- `scripts/research/round21/review_index_options/data/vx/2008-05.csv` n=276 4 MB
+- `scripts/research/round21/review_monthly_sales/data/lab_rawfactor.npy` 30 MB
+- `scripts/research/round21/review_monthly_sales/data/b.npz` 153 MB
+- `scripts/research/round21/review_more_venues/data/rf.npz` 6 MB
+- `scripts/research/round21/review_more_venues/data/w.npz` 4 MB
+- `scripts/research/round21/review_one_account/data/px_binance.npz` 83 MB
+- `scripts/research/round21/review_one_account/data/px_bybit.npz` 23 MB
+- `scripts/research/round21/review_physical_weekly/data/esr.parquet` 3 MB 329,541 x 9 [date, commodity, country, wkexportscmy, netsalescmy, outsalescmy, netsalesnmy, outsalesnmy, __index_level_0__] date 1999-06-03 to 2026-12-10
+- `scripts/research/round21/review_physical_weekly/data/insp.parquet` 1 MB 143,866 x 6 [date, grain, class, destination, mt, __index_level_0__] date 1983-01-06 to 2026-12-17
+- `scripts/research/round21/review_physical_weekly/data/yf.parquet` 5 MB 8,311 x 199 [Adj Close|AGCO, Adj Close|AGU, Adj Close|AVD, Adj Close|CF, Adj Close|CNH, Adj Close|CORN, Adj Close|CTVA, Adj Close|DE, Adj Close|FMC ...] Date 1994-01-03 to 2026-12-23
+- `scripts/research/round21/review_portfolio/R.parquet` 0 MB 8,391 x 14 [flow2, flow1, lean, flowlist, leanlist, vote, nthree, engineA, filing ...] __index_level_0__ 2004-01-02 to 2026-12-22
+- `scripts/research/round21/review_portfolio/Rc.parquet` 0 MB 8,391 x 16 [flow2, flow1, lean, flowlist, leanlist, vote, nthree, engineA, filing ...] __index_level_0__ 2004-01-02 to 2026-12-22
+- `scripts/research/round21/review_reachable_asia/data/hk_V.parquet` 0 MB 4,170 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, d]
+- `scripts/research/round21/review_reachable_asia/data/hkdrift_V.parquet` 0 MB 4,170 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, d]
+- `scripts/research/round21/review_reachable_asia/data/my_V.parquet` 0 MB 5,388 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, d]
+- `scripts/research/round21/review_reachable_asia/data/mydrift_V.parquet` 0 MB 5,388 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, d]
+- `scripts/research/round21/review_reachable_asia/data/sg_V.parquet` 0 MB 6,520 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, __index_level_0__] __index_level_0__ 2001-01-02 to 2026-12-23
+- `scripts/research/round21/review_reachable_asia/data/sgalive_V.parquet` 0 MB 6,520 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, __index_level_0__] __index_level_0__ 2001-01-02 to 2026-12-23
+- `scripts/research/round21/review_reachable_asia/data/sgalivedrift_V.parquet` 0 MB 6,520 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, __index_level_0__] __index_level_0__ 2001-01-02 to 2026-12-23
+- `scripts/research/round21/review_reachable_asia/data/sgdrift_V.parquet` 0 MB 6,520 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, __index_level_0__] __index_level_0__ 2001-01-02 to 2026-12-23
+- `scripts/research/round21/review_reachable_asia/data/sgzerodrift_V.parquet` 1 MB 6,520 x 9 [20 rank always, 20 rank gate, 20 ret always, 20 ret gate, 40 rank always, 40 rank gate, 40 ret always, 40 ret gate, __index_level_0__] __index_level_0__ 2001-01-02 to 2026-12-23
+- `scripts/research/round21/review_slow_money/data/dollar.csv` 0 MB
+- `scripts/research/round21/review_slow_money/data/dollar_goldlag.csv` 0 MB
+- `scripts/research/round21/review_slow_money/data/baskets.parquet` 0 MB 6,388 x 7 [y1_20of100, y3_20of100, y1_15of60, y3_15of60, y1_30of150, y3_30of150, __index_level_0__] __index_level_0__ 2000-07-11 to 2026-12-21
+- `scripts/research/round21/review_vetoes/data/i6_rescue.parquet` n=37 10 MB 1,440 x 68 [base, full, ACES, AKRA, AMMS, AMRT, ANJT, ARCI, ASSA ...] __index_level_0__ 2021-01-04 to 2026-12-22
+- `scripts/research/round21/slow_money/returns_slow_dollar.csv` 0 MB
+- `scripts/research/round21/slow_money/trials.csv` 1 MB
+- `scripts/research/round21/slow_money/trials_usd2_btc0.0.csv` 0 MB
+- `scripts/research/round21/slow_money/trials_usd2_btc0.05.csv` 0 MB
+- `scripts/research/round21/slow_money/data/c4_no_1.0.csv` n=38 11 MB
+- `scripts/research/round21/slow_money/data/idx_books.parquet` 2 MB 5,802 x 36 [yield|100|20|3, steady|100|20|3, yield+calm|100|20|3, yield+mom|100|20|3, calm|100|20|3, mom|100|20|3, all|100|20|3, yield|60|15|3, steady|60|15|3 ...] __index_level_0__ 2002-12-27 to 2026-12-21
+- `scripts/research/round21/slow_money/data/ind.parquet` 1 MB 15,710 x 9 [equal0, trend0, mom5, mom10, mom15, calm10, calm15, calm+mom10, Date] Date 1964-06-01 to 2026-10-30
+- `scripts/research/round21/slow_money/data/rets.parquet` 1 MB 14,727 x 10 [SPX, NDX, LTB, ITB, cash, GLD, BTC, IDR, JK ...] Date 1968-06-18 to 2026-12-21
+- `scripts/research/round21/vetoes/data/changed_neural3.csv` n=16 0 MB
+- `scripts/research/round21/vetoes/data/idx_placebo.npz` 19 MB
+- `scripts/research/round21/vetoes/data/idxp_vote.parquet` n=79 92 MB 1,441 x 601 [dirsell|block|0, dirsell|exit|0, dirsell|block|1, dirsell|exit|1, dirsell|block|2, dirsell|exit|2, dirsell|block|3, dirsell|exit|3, dirsell|block|4 ...] __index_level_0__ 2020-12-30 to 2026-12-22
+- `scripts/research/round21/wildcard/data/wxq.parquet` 3 MB 143,337 x 23 [t, ts, bid, ask, bidh, bidl, askh, askl, pl ...] ts 1767110400 to 1793779200
+- `scripts/research/round21/wildcard/data/b15/bets.parquet` 1 MB 93,917 x 8 [pl, c, o, side, k, ed, nm, t]
+
+## scripts/research/round22
+
+- `scripts/research/round22/bets/data/live2_1224_2013.jsonl` 4 MB
+- `scripts/research/round22/bets/data/live3_1224_2047.jsonl` 1 MB
+- `scripts/research/round22/bets/data/live_1224_1931.jsonl` 12 MB
+- `scripts/research/round22/bets/data/panel.parquet` n=92 330 MB 621,936 x 39 [t, bid, ask, lo, hi, mean, vol, k, bid1 ...]
+- `scripts/research/round22/bets/data/q/c_2026-11-17.parquet` n=284 33 MB 13,716 x 8 [t, ts, bid, ask, lo, hi, mean, vol] ts 1794873660 to 1794960000
+- `scripts/research/round22/bets/data/wide/list.jsonl` 9 MB
+- `scripts/research/round22/bets/data/wide/list.parquet` 1 MB 44,056 x 15 [s, cat, fee, mult, t, e, open, close, r ...]
+- `scripts/research/round22/bets/data/wide/list_comm.parquet` 4 MB 349,486 x 13 [s, freq, t, e, open, close, r, st, f ...]
+- `scripts/research/round22/bets/data/wide/q.parquet` 1 MB 364,019 x 5 [t, ts, bid, ask, vol] ts 1793613600 to 1798056000
+- `scripts/research/round22/bets/data/wide/q_state.parquet` 0 MB 121,388 x 6 [t, ts, bid, ask, mean, vol] ts 1794319200 to 1798110000
+- `scripts/research/round22/coin_books_2/data/okx_listed.npy` 1 MB
+- `scripts/research/round22/coin_books_2/data/w_crowd.npy` 5 MB
+- `scripts/research/round22/coin_books_2/data/panel.npz` n=20 411 MB
+- `scripts/research/round22/coin_books_2/data/c4.parquet` n=28 22 MB 1,816 x 721 [B|1|0|0.1|3, B|1|0|0.1|7, B|1|0|0.1|14, B|1|0|0.2|3, B|1|0|0.2|7, B|1|0|0.2|14, B|1|0|0.3|3, B|1|0|0.3|7, B|1|0|0.3|14 ...] __index_level_0__ 2022-01-01 to 2026-12-21
+- `scripts/research/round22/crypto_new/trials.csv` 0 MB
+- `scripts/research/round22/crypto_new/data/tmp_supply_avg.csv` n=18 1 MB
+- `scripts/research/round22/crypto_new/data/W_270.npy` 3 MB
+- `scripts/research/round22/crypto_new/data/W_avg.npy` 3 MB
+- `scripts/research/round22/crypto_new/data/panel.npz` 102 MB
+- `scripts/research/round22/crypto_new/data/venue_share.npz` 5 MB
+- `scripts/research/round22/crypto_new/data/gate_liq.parquet` n=19 56 MB 423,154 x 10 [t, long_liq_usd, short_liq_usd, open_interest_usd, lsr_account, top_lsr_size, long_users, short_users, coin ...] __index_level_0__ 0 to 1168
+- `scripts/research/round22/crypto_new/data/bd/2026-09-06.parquet` n=182 4 MB 120 x 16 [sym, first, last, snaps, b5, b4, b3, b2, b1 ...]
+- `scripts/research/round22/crypto_new/data/bfx/1652273141337_1652332443127.parquet` n=28 7 MB 9,980 x 8 [id, t, sym, amt, px, match, sold, __index_level_0__] __index_level_0__ 0 to 9999
+- `scripts/research/round22/crypto_new/data/cb/ZRX.parquet` n=240 13 MB 2,700 x 6 [ts, low, high, open, close, vol] ts 1564876800 to 1798070400
+- `scripts/research/round22/crypto_new/data/gate_all/BTC.parquet` n=631 67 MB 1,171 x 25 [lsr_taker, lsr_account, long_liq_size, short_liq_size, open_interest, short_liq_usd, mark_price, top_lsr_size, top_long_size ...]
+- `scripts/research/round22/crypto_new/data/gx_all/SLP.parquet` n=1165 98 MB 1,990 x 32 [o, v, c, l, h, sum, lsr_taker, lsr_account, long_liq_size ...]
+- `scripts/research/round22/crypto_new/data/gx_crypto/SLP.parquet` n=583 35 MB 1,990 x 32 [o, v, c, l, h, sum, lsr_taker, lsr_account, long_liq_size ...]
+- `scripts/research/round22/crypto_new/data/gx_stocks/CAT.parquet` n=495 21 MB 851 x 32 [o, v, c, l, h, sum, lsr_taker, lsr_account, long_liq_size ...]
+- `scripts/research/round22/crypto_new/data/kr/BTC.parquet` n=396 12 MB 1,738 x 7 [liq, agg, vol, oi, nl, ns, __index_level_0__] __index_level_0__ 2022-03-23 to 2026-12-24
+- `scripts/research/round22/crypto_new/data/oi_rec/gate-io-futures_2026-11.parquet` n=77 2 MB 1,080 x 8 [symbol, oi_first, oi, n, mark, last, funding, until]
+- `scripts/research/round22/crypto_new/data/opt/2026-11.parquet` n=36 61 MB 102,318 x 10 [id, t, ins, side, px, mark, index, iv, amt ...] index 0.293257 to 81103.98
+- `scripts/research/round22/crypto_new/data/td/binance-futures_2025-12.csv.gz` n=351 82 MB
+- `scripts/research/round22/green_days/data/R1.parquet` 1 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/green_days/data/R2.parquet` 1 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/green_days/data/careful.parquet` 1 MB 1,815 x 49 [all ratio erc 2, all ratio erc 3+, all ratio half 2, all ratio half 3+, all ratio money 2, all ratio money 3+, all ratio edge 2, all ratio edge 3+, all plan erc 2 ...] __index_level_0__ 2022-01-01 to 2026-12-20
+- `scripts/research/round22/green_days/data/recipes.parquet` 3 MB 2,911 x 109 [all|erc|12|2, all|erc|12|3, all|erc|12|3+, all|erc|24|2, all|erc|24|3, all|erc|24|3+, all|erc|45|2, all|erc|45|3, all|erc|45|3+ ...] __index_level_0__ 2019-01-01 to 2026-12-20
+- `scripts/research/round22/green_days/data/stag.parquet` 0 MB 1,815 x 28 [calm hedged, all ways, calm hedged, calm ways, calm hedged, dollars, calm all, all ways, calm all, calm ways, calm all, dollars, calm all + hedged, all ways, calm all + hedged, calm ways, calm all + hedged, dollars ...] __index_level_0__ 2022-01-01 to 2026-12-20
+- `scripts/research/round22/idx_books_2/data/sooner_new_cx2.csv` n=26 6 MB
+- `scripts/research/round22/idx_books_2/data/flag_broad.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/flag_cheap.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/flag_growth.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/flag_quality.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/lab_on_new.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_kind_g.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_kind_gs.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_kind_react.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_sector_g.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_sector_gs.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/peer_sector_react.npy` 22 MB
+- `scripts/research/round22/idx_books_2/data/issue.npz` 1 MB
+- `scripts/research/round22/idx_books_2/data/q.npz` 65 MB
+- `scripts/research/round22/idx_books_2/data/band_new.parquet` 1 MB 5,457 x 27 [both 0.5, both 1, both 1.5, both 2, both 2.5, both 3, both 3.5, both 4, both 4.5 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/idx_books_2/data/band_old.parquet` 1 MB 5,458 x 27 [both 0.5, both 1, both 1.5, both 2, both 2.5, both 3, both 3.5, both 4, both 4.5 ...] __index_level_0__ 2004-06-01 to 2026-12-22
+- `scripts/research/round22/idx_books_2/data/ksei_debt.parquet` 1 MB 152,805 x 8 [asof, Code, type, num, price, loc, fgn, retail]
+- `scripts/research/round22/idx_books_2/data/ksei_sh.parquet` 3 MB 114,298 x 8 [asof, Code, type, num, price, loc, fgn, retail]
+- `scripts/research/round22/idx_books_2/data/summary_2021_2026.parquet` 40 MB 1,098,836 x 19 [date, code, prev, open, first, high, low, close, volume ...] date 2021-11-23 to 2026-12-22
+- `scripts/research/round22/idx_books_2/data/issi/z/2026-12-21_2612_pengumuman_evaluasi_indeks_issi-_jii-_jii70-_idxshagrow-_dan_idxmesbumn.zip` n=14 18 MB
+- `scripts/research/round22/idx_books_2/data/lab/ma100.npy` n=40 671 MB
+- `scripts/research/round22/idx_books_2/data/mix/ma100.npy` n=39 650 MB
+- `scripts/research/round22/idx_books_2/data/new/ma100.npy` n=39 650 MB
+- `scripts/research/round22/idx_books_2/data/old/ma100.npy` n=38 628 MB
+- `scripts/research/round22/idx_books_2/data/ss/20260304.gz` n=1326 108 MB
+- `scripts/research/round22/idx_dead/returns_neural_three_repaired.csv` n=18 1 MB
+- `scripts/research/round22/idx_dead/data/kaggle.parquet` 4 MB 464,502 x 7 [day, open, low, high, close, volume, code] day 2001-04-16 to 2023-01-06
+- `scripts/research/round22/idx_dead/data/official.parquet` 27 MB 1,429,815 x 10 [date, code, prev, open, high, low, close, volume, value ...] date 2020-01-02 to 2026-12-23
+- `scripts/research/round22/idx_dead/data/kaggle_daily/TLKM.csv` n=128 15 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/data/cache/IDX-COMPOSITE_1d_1c2efdffc4e3.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/data/cache/brief/idx_official.parquet` 31 MB 1,097,890 x 19 [date, code, name, prev, open, high, low, close, volume ...] date 2021-11-23 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round14/w1_idx_bear/cache/divs.parquet` 8 MB 2,473,106 x 4 [day, close_raw, dividend, sym] day 2000-03-30 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round14/w1_idx_bear/cache/panel.parquet` 51 MB 2,542,629 x 7 [open, high, low, close, volume, day, sym] day 2000-03-30 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round18/idx_new/cache/ss_202109.parquet` n=101 24 MB 16,525 x 23 [code, prev, open, first, high, low, close, volume, value ...] date 2021-09-01 to 2021-09-30
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/casc_paths.npz` 2 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/m1_paths.npz` 9 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/basket_1h.parquet` 2 MB 59,880 x 3 [1-40, 41-100, __index_level_0__] __index_level_0__ 2020-02-01 to 2026-11-30
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/cascade_chain.parquet` 0 MB 43,080 x 2 [ret, __index_level_0__] __index_level_0__ 2022-01-01 to 2026-11-30
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/fund_events.parquet` 4 MB 30,074 x 18 [sym, t, rate, gap, qv24, p24, p1, r1, r2 ...] __index_level_0__ 0 to 333
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/fund_path.parquet` 3 MB 17,416 x 21 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...] __index_level_0__ 0 to 266
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/idx_daily.parquet` 1 MB 10,911 x 22 [ID, US, NQ, HK, JP, KR, TW, SG, MY ...] __index_level_0__ 1990-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/m1_events.parquet` 1 MB 4,929 x 20 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/idx_ann/2024-04.parquet` n=42 10 MB 9,819 x 7 [Id2, TglPengumuman, code, JudulPengumuman, PerihalPengumuman, Form_Id, JenisPengumuman]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/m1/RAVEUSDT_2026-04-18.parquet` n=2842 156 MB 1,440 x 6 [t, o, h, l, c, qv]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/events/data/peg/BTCUSDT.parquet` n=38 28 MB 69,325 x 6 [o, h, l, c, qv, t]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/trials.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/btc.csv` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/ecb.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/gld.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/gold.csv` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/jkse.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/qqq.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/spy.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g1_inv.parquet` 17 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g1_ret.parquet` 18 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g2_inv.parquet` 17 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g2_ret.parquet` 18 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g3_inv.parquet` 42 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g3_ret.parquet` 43 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4k2_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4k2_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4lag_inv.parquet` 36 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/g4lag_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/idx52w/data/np/F_hi.npy` n=40 527 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/pred_s2_x60m.npy` n=63 219 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/px.npz` 203 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_base.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_late.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_nbase.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_nlate.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_nx2.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/grid_x2.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/long.parquet` 93 MB 870,723 x 71 [i, j, mom1, mom5, mom10, mom21, mom63, mom126, mom252 ...]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/ml_idx/data/xlong.parquet` 31 MB 870,723 x 32 [q_fnet_val5, q_fnet_val20, q_fnet_val60, q_fnet_cap20, q_fnet_cap60, q_fnet_cap120, q_fdays20, q_fshare20, q_fshare_chg ...] q_fdays20 0.00216919 to 1.0
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_ml.npy` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/us_pred.npy` 41 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx.npz` 284 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_off.npz` 61 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_tr.npz` 7 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_tr_off.npz` 3 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/state.npz` 20 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/state_off.npz` 5 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/us.npz` 288 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/er.parquet` 1 MB 118,547 x 2 [sym, acc]
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_ev.parquet` 2 MB 112,202 x 10 [rule, exit, s, j, e, x, net, r, day ...] day 2000-10-30 to 2026-12-10
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/idx_grid.parquet` 26 MB 5,795 x 937 [all|t60tr3|5|resmom|none, all|t60tr3|5|resmom|bull, all|t60tr3|5|mom|none, all|t60tr3|5|mom|bull, all|t60tr3|5|lowvol|none, all|t60tr3|5|lowvol|bull, all|t60tr3|5|votes|none, all|t60tr3|5|votes|bull, all|t60tr3|5|val|none ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/panel_off.parquet` 14 MB 972,265 x 8 [day, sym, open, high, low, close, volume, raw] day 2021-11-23 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/us_ev.parquet` 45 MB 196,150 x 48 [t, j, day, sym, big, ndx, r, gap, intra ...] day 2008-06-16 to 2026-12-17
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/us_mlbook.parquet` 0 MB 3,763 x 10 [big10, big20, big50, ndx10, ndx20, ndx50, all10, all20, all50 ...] __index_level_0__ 2012-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/us_yaml.parquet` 1 MB 56,865 x 12 [t, e, x, j, net, R, spy, u, rule ...] day 2004-01-30 to 2026-12-17
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/rescue_stocks/data/px/01560.parquet` n=43 181 MB 227,920 x 8 [sym, day, o, h, l, c, ac, v] day 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_events/data/bask.npy` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_idx52w/data/panel.npz` 186 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_idx52w/data/m4.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_idx52w/data/m4k2.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_idx52w/data/m4vw.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/roll_MOON_e.csv` n=54 7 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_a.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_b.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_c.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_d.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_e.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_p.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_q.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_r.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_s.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/pred_u.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/facts.npz` 233 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/panel.npz` 211 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_ml_idx/data/grid_a.parquet` n=13 39 MB 4,107 x 145 [sm|3|week2|always, sm|3|week2|br40, sm|3|week2|bearout, sm|3|week4|always, sm|3|week4|br40, sm|3|week4|bearout, sm|3|month2.5|always, sm|3|month2.5|br40, sm|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/off.npz` 43 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/splice.npz` 162 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/yh.npz` 137 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/grid_off.parquet` 2 MB 1,401 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2021-03-01 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/grid_rescue.parquet` 7 MB 5,798 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/grid_splice.parquet` 7 MB 5,798 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round19/review_rescue_stocks/data/grid_yh.parquet` 7 MB 5,792 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_lab.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_p.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_q.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_r.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_s.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/net_u.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/final_W.npz` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/panel.npz` 237 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/votes_0.npz` 17 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/votes_1.npz` 20 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/weights_0.npz` 37 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/data/weights_1.npz` 43 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/W_1g.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/W_1gfix.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/W_g.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/g_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/gfix_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_improve/labfix/data/np/ma100.npy` n=54 651 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_ownership/data/g288_exch.parquet` 1 MB 1,683 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] date 2020-01-02 to 2026-12-23
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_ownership/data/g288_yahoo.parquet` 1 MB 2,933 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] day 2009-01-05 to 2021-02-15
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round20/review_idx_ownership/data/ksei.parquet` 8 MB 114,298 x 26 [asof, made, code, sec, price, Local IS, Local CP, Local PF, Local IB ...] __index_level_0__ 0 to 1006
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round21/vetoes/data/changed_neural3.csv` n=16 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round21/vetoes/data/idx_placebo.npz` 19 MB
+- `scripts/research/round22/idx_dead/data/mirror/new/scripts/research/round21/vetoes/data/idxp_vote.parquet` n=79 92 MB 1,441 x 601 [dirsell|block|0, dirsell|exit|0, dirsell|block|1, dirsell|exit|1, dirsell|block|2, dirsell|exit|2, dirsell|block|3, dirsell|exit|3, dirsell|block|4 ...] __index_level_0__ 2020-12-30 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/data/cache/IDX-COMPOSITE_1d_1c2efdffc4e3.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/data/cache/brief/idx_official.parquet` 31 MB 1,097,890 x 19 [date, code, name, prev, open, high, low, close, volume ...] date 2021-11-23 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round14/w1_idx_bear/cache/divs.parquet` 7 MB 2,170,323 x 4 [day, close_raw, dividend, sym] day 2000-03-30 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round14/w1_idx_bear/cache/panel.parquet` 48 MB 2,239,846 x 7 [open, high, low, close, volume, day, sym] day 2000-03-30 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round18/idx_new/cache/ss_202109.parquet` n=101 24 MB 16,525 x 23 [code, prev, open, first, high, low, close, volume, value ...] date 2021-09-01 to 2021-09-30
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/casc_paths.npz` 2 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/m1_paths.npz` 9 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/basket_1h.parquet` 2 MB 59,880 x 3 [1-40, 41-100, __index_level_0__] __index_level_0__ 2020-02-01 to 2026-11-30
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/cascade_chain.parquet` 0 MB 43,080 x 2 [ret, __index_level_0__] __index_level_0__ 2022-01-01 to 2026-11-30
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/fund_events.parquet` 4 MB 30,074 x 18 [sym, t, rate, gap, qv24, p24, p1, r1, r2 ...] __index_level_0__ 0 to 333
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/fund_path.parquet` 3 MB 17,416 x 21 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...] __index_level_0__ 0 to 266
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/idx_daily.parquet` 1 MB 10,911 x 22 [ID, US, NQ, HK, JP, KR, TW, SG, MY ...] __index_level_0__ 1990-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/m1_events.parquet` 1 MB 4,929 x 20 [sym, t, prev, prev2, nrate, gap, qv24, o-16, o-12 ...]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/idx_ann/2024-04.parquet` n=42 10 MB 9,819 x 7 [Id2, TglPengumuman, code, JudulPengumuman, PerihalPengumuman, Form_Id, JenisPengumuman]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/m1/RAVEUSDT_2026-04-18.parquet` n=2842 156 MB 1,440 x 6 [t, o, h, l, c, qv]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/events/data/peg/BTCUSDT.parquet` n=38 28 MB 69,325 x 6 [o, h, l, c, qv, t]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/trials.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/btc.csv` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/ecb.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/gld.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/gold.csv` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/jkse.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/qqq.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/spy.csv` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g1_inv.parquet` 17 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g1_ret.parquet` 18 MB 5,075 x 841 [v10|r0|base|1%|p0, v10|r0|base|1%|p2, v10|r0|base|2%|p0, v10|r0|base|2%|p2, v10|r0|base|N5|p0, v10|r0|base|N5|p2, v10|r0|base|N10|p0, v10|r0|base|N10|p2, v10|r0|t5|1%|p0 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g2_inv.parquet` 17 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g2_ret.parquet` 18 MB 5,075 x 769 [res|q9|h85|bull|t3m100|N5, res|q9|h85|bull|t3m100|N10, res|q9|h85|bull|t3m100|2%, res|q9|h85|bull|t5m100|N5, res|q9|h85|bull|t5m100|N10, res|q9|h85|bull|t5m100|2%, res|q9|h85|bull|m100|N5, res|q9|h85|bull|m100|N10, res|q9|h85|bull|m100|2% ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g3_inv.parquet` 42 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g3_ret.parquet` 43 MB 5,075 x 1921 [mom|0.9|none|all|t2.5|N7, mom|0.9|none|all|t2.5|N10, mom|0.9|none|all|t2.5|N15, mom|0.9|none|all|t2.5|2%, mom|0.9|none|all|t3|N7, mom|0.9|none|all|t3|N10, mom|0.9|none|all|t3|N15, mom|0.9|none|all|t3|2%, mom|0.9|none|all|t4|N7 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4k2_inv.parquet` 37 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4k2_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4lag_inv.parquet` 36 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/g4lag_ret.parquet` 38 MB 5,075 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|p0|nc|s3|t2.5, 0.85|none|N5|p0|nc|s3|t3, 0.85|none|N5|p0|nc|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/idx52w/data/np/F_hi.npy` n=40 527 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/pred_s2_x60m.npy` n=63 219 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/px.npz` 203 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_base.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_late.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_nbase.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_nlate.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_nx2.parquet` 9 MB 4,110 x 433 [neta|3|week2|always, neta|3|week2|br40, neta|3|week2|bearout, neta|3|week4|always, neta|3|week4|br40, neta|3|week4|bearout, neta|3|month2.5|always, neta|3|month2.5|br40, neta|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/grid_x2.parquet` 9 MB 4,110 x 433 [rank|5|week2|always, rank|5|week2|br40, rank|5|week2|bearout, rank|5|week4|always, rank|5|week4|br40, rank|5|week4|bearout, rank|5|month2.5|always, rank|5|month2.5|br40, rank|5|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/long.parquet` 93 MB 870,723 x 71 [i, j, mom1, mom5, mom10, mom21, mom63, mom126, mom252 ...]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/ml_idx/data/xlong.parquet` 31 MB 870,723 x 32 [q_fnet_val5, q_fnet_val20, q_fnet_val60, q_fnet_cap20, q_fnet_cap60, q_fnet_cap120, q_fdays20, q_fshare20, q_fshare_chg ...] q_fdays20 0.00216919 to 1.0
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_ml.npy` 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/us_pred.npy` 41 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx.npz` 284 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_off.npz` 61 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_tr.npz` 7 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_tr_off.npz` 3 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/state.npz` 20 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/state_off.npz` 5 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/us.npz` 288 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/er.parquet` 1 MB 118,547 x 2 [sym, acc]
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_ev.parquet` 2 MB 112,202 x 10 [rule, exit, s, j, e, x, net, r, day ...] day 2000-10-30 to 2026-12-10
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/idx_grid.parquet` 26 MB 5,795 x 937 [all|t60tr3|5|resmom|none, all|t60tr3|5|resmom|bull, all|t60tr3|5|mom|none, all|t60tr3|5|mom|bull, all|t60tr3|5|lowvol|none, all|t60tr3|5|lowvol|bull, all|t60tr3|5|votes|none, all|t60tr3|5|votes|bull, all|t60tr3|5|val|none ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/panel_off.parquet` 14 MB 972,265 x 8 [day, sym, open, high, low, close, volume, raw] day 2021-11-23 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/us_ev.parquet` 45 MB 196,150 x 48 [t, j, day, sym, big, ndx, r, gap, intra ...] day 2008-06-16 to 2026-12-17
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/us_mlbook.parquet` 0 MB 3,763 x 10 [big10, big20, big50, ndx10, ndx20, ndx50, all10, all20, all50 ...] __index_level_0__ 2012-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/us_yaml.parquet` 1 MB 56,865 x 12 [t, e, x, j, net, R, spy, u, rule ...] day 2004-01-30 to 2026-12-17
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/rescue_stocks/data/px/01560.parquet` n=43 181 MB 227,920 x 8 [sym, day, o, h, l, c, ac, v] day 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_events/data/bask.npy` 1 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_idx52w/data/panel.npz` 186 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_idx52w/data/m4.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_idx52w/data/m4k2.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_idx52w/data/m4vw.parquet` 38 MB 5,073 x 1441 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/roll_MOON_e.csv` n=54 7 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_a.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_b.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_c.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_d.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_e.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_p.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_q.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_r.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_s.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/pred_u.npy` 21 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/facts.npz` 218 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/panel.npz` 211 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_ml_idx/data/grid_a.parquet` n=13 39 MB 4,107 x 145 [sm|3|week2|always, sm|3|week2|br40, sm|3|week2|bearout, sm|3|week4|always, sm|3|week4|br40, sm|3|week4|bearout, sm|3|month2.5|always, sm|3|month2.5|br40, sm|3|month2.5|bearout ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/off.npz` 43 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/splice.npz` 162 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/yh.npz` 137 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/grid_off.parquet` 2 MB 1,401 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2021-03-01 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/grid_rescue.parquet` 7 MB 5,798 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/grid_splice.parquet` 7 MB 5,798 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round19/review_rescue_stocks/data/grid_yh.parquet` 7 MB 5,792 x 145 [mom|7|0|0|0, mom|7|0|0|1, mom|7|0|0|2, mom|7|0|0|3, mom|7|0|1|0, mom|7|0|1|1, mom|7|0|1|2, mom|7|0|1|3, mom|7|1|0|0 ...] __index_level_0__ 2003-01-02 to 2026-12-11
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_lab.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_p.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_q.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_r.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_s.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/net_u.npy` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/final_W.npz` 22 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/panel.npz` 237 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/votes_0.npz` 17 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/votes_1.npz` 20 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/weights_0.npz` 37 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/data/weights_1.npz` 43 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/W_1g.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/W_1gfix.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/W_g.npy` 18 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/g_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_L_1.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_L_2.parquet` 22 MB 4,975 x 865 [0.85|none|5|any|3.0|2.5, 0.85|none|5|any|3.0|3.0, 0.85|none|5|any|3.0|4.0, 0.85|none|5|any|5.0|2.5, 0.85|none|5|any|5.0|3.0, 0.85|none|5|any|5.0|4.0, 0.85|none|5|nc|3.0|2.5, 0.85|none|5|nc|3.0|3.0, 0.85|none|5|nc|3.0|4.0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_N_1.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_N_2.parquet` 1 MB 4,110 x 61 [netsm|3|2.0|none, netsm|3|2.0|br4, netsm|3|4.0|none, netsm|3|4.0|br4, netsm|5|2.0|none, netsm|5|2.0|br4, netsm|5|4.0|none, netsm|5|4.0|br4, netsm|8|2.0|none ...] __index_level_0__ 2010-01-04 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_T_1.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/gfix_T_2.parquet` 2 MB 4,975 x 73 [mom|7|0|0, mom|7|0|1, mom|7|1|0, mom|7|1|1, mom|7|2|0, mom|7|2|1, mom|7|3|0, mom|7|3|1, mom|10|0|0 ...] __index_level_0__ 2006-06-01 to 2026-12-21
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_improve/labfix/data/np/ma100.npy` n=54 651 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_ownership/data/g288_exch.parquet` 1 MB 1,683 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] date 2020-01-02 to 2026-12-23
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_ownership/data/g288_yahoo.parquet` 1 MB 2,933 x 289 [mom|0|5|10, mom|0|5|20, mom|0|10|10, mom|0|10|20, mom|0|15|10, mom|0|15|20, mom|0|20|10, mom|0|20|20, val+mom|0|5|10 ...] day 2009-01-05 to 2021-02-15
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round20/review_idx_ownership/data/ksei.parquet` 8 MB 114,298 x 26 [asof, made, code, sec, price, Local IS, Local CP, Local PF, Local IB ...] __index_level_0__ 0 to 1006
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round21/vetoes/data/changed_neural3.csv` n=16 0 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round21/vetoes/data/idx_placebo.npz` 19 MB
+- `scripts/research/round22/idx_dead/data/mirror/old/scripts/research/round21/vetoes/data/idxp_vote.parquet` n=79 92 MB 1,441 x 601 [dirsell|block|0, dirsell|exit|0, dirsell|block|1, dirsell|exit|1, dirsell|block|2, dirsell|exit|2, dirsell|block|3, dirsell|exit|3, dirsell|block|4 ...] __index_level_0__ 2020-12-30 to 2026-12-22
+- `scripts/research/round22/idx_dead/data/out/L_new_none_0.85.parquet` n=61 89 MB 5,072 x 481 [0.85|none|N5|p0|any|s3|t2.5, 0.85|none|N5|p0|any|s3|t3, 0.85|none|N5|p0|any|s3|t4, 0.85|none|N5|p0|any|s5|t2.5, 0.85|none|N5|p0|any|s5|t3, 0.85|none|N5|p0|any|s5|t4, 0.85|none|N5|py|any|s3|t2.5, 0.85|none|N5|py|any|s3|t3, 0.85|none|N5|py|any|s3|t4 ...] __index_level_0__ 2006-01-02 to 2026-12-21
+- `scripts/research/round22/nasdaq_small/data/HS.npy` 220 MB
+- `scripts/research/round22/nasdaq_small/data/hsmed.npy` 1 MB
+- `scripts/research/round22/nasdaq_small/data/k8_x.npz` n=15 274 MB
+- `scripts/research/round22/nasdaq_small/data/dnh.parquet` 0 MB 8,642 x 11 [j, k, t, z63, mc, ent, y, known, ticker ...] __index_level_0__ 0 to 1822
+- `scripts/research/round22/nasdaq_small/data/dnh_ev.parquet` 9 MB 374,849 x 8 [j, k, t, p, mc, z63, ent, __index_level_0__] __index_level_0__ 0 to 400430
+- `scripts/research/round22/nasdaq_small/data/ern_small.parquet` 12 MB 88,735 x 27 [j, k, up, p, mc, dv20, sd60, m5, m21 ...] day0 -3.0604259 to 2.31020903
+- `scripts/research/round22/nasdaq_small/data/ern_tab.parquet` 14 MB 111,969 x 30 [j, k, p0, mc, dv20, day0, gap, vs, print0 ...] day0 -1.9162540 to 2.31020903
+- `scripts/research/round22/nasdaq_small/data/ev_small.parquet` 100 MB 744,752 x 29 [j, k, p, mc, dv20, sd60, m5, m21, m126 ...] day0 -4.6051702 to 6.68336105
+- `scripts/research/round22/nasdaq_small/data/flags.parquet` 10 MB 1,476,397 x 4 [j, k, t, __index_level_0__] __index_level_0__ 0 to 2349121
+- `scripts/research/round22/nasdaq_small/data/k8_tab.parquet` 39 MB 271,276 x 53 [j, k, ni, am, i1.01, i1.02, i2.01, i2.02, i2.03 ...] day0 -4.6051702 to 3.52046060
+- `scripts/research/round22/nasdaq_small/data/raise.parquet` 1 MB 2,735 x 45 [j, k, items, since, an, et, p, mc, dv20 ...] day0 -1.0055218 to 0.75660777
+- `scripts/research/round22/nasdaq_small/data/fts/rsplit_2024.parquet` n=459 6 MB 6,302 x 7 [cik, an, fd, form, ftype, items, __index_level_0__] __index_level_0__ 0 to 6304
+- `scripts/research/round22/ndx_earnings/data/peer_w.npy` n=17 1,129 MB
+- `scripts/research/round22/ndx_earnings/data/f2_n21.npz` 40 MB
+- `scripts/research/round22/ndx_earnings/data/f2_n5.npz` 40 MB
+- `scripts/research/round22/ndx_earnings/data/f2_n63.npz` 40 MB
+- `scripts/research/round22/ndx_earnings/data/f2_x0.npz` 38 MB
+- `scripts/research/round22/ndx_earnings/data/m1_n21.npz` 3 MB
+- `scripts/research/round22/ndx_earnings/data/m1_n5.npz` 3 MB
+- `scripts/research/round22/ndx_earnings/data/m1_n63.npz` 3 MB
+- `scripts/research/round22/ndx_earnings/data/m1_x0.npz` 3 MB
+- `scripts/research/round22/ndx_earnings/data/pan.npz` 21 MB
+- `scripts/research/round22/ndx_earnings/data/nr.parquet` n=21 775 MB 1,132,988 x 36 [t, q, r1, p1, r3, p3, r5, p5, r10 ...]
+- `scripts/research/round22/ndx_earnings/data/min/2023-08.parquet` n=18 31 MB 204,105 x 7 [s, d, k, open, close, volume, __index_level_0__] __index_level_0__ 300 to 1048573
+- `scripts/research/round22/ndx_earnings/data/min2/2014-07.parquet` 2 MB 179,003 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 26440
+- `scripts/research/round22/ndx_earnings/data/min2/2015-11.parquet` 1 MB 137,022 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 25273
+- `scripts/research/round22/ndx_earnings/data/min2/2016-01.parquet` 2 MB 141,056 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 25195
+- `scripts/research/round22/ndx_earnings/data/min2/2016-05.parquet` 1 MB 156,506 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 27831
+- `scripts/research/round22/ndx_earnings/data/min2/2016-07.parquet` 1 MB 178,583 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 30633
+- `scripts/research/round22/ndx_earnings/data/min2/2020-01.parquet` 2 MB 214,398 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 31278
+- `scripts/research/round22/ndx_earnings/data/min2/2020-04.parquet` 2 MB 231,976 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 36858
+- `scripts/research/round22/ndx_earnings/data/min2/2020-07.parquet` 3 MB 262,062 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 35879
+- `scripts/research/round22/ndx_earnings/data/min2/2021-02.parquet` 4 MB 377,908 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 43208
+- `scripts/research/round22/ndx_earnings/data/min2/2022-04.parquet` 3 MB 254,437 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 35627
+- `scripts/research/round22/ndx_earnings/data/min2/2023-08.parquet` 3 MB 345,399 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 43022
+- `scripts/research/round22/ndx_earnings/data/min2/2024-07.parquet` 3 MB 299,894 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 35752
+- `scripts/research/round22/ndx_earnings/data/min3/2026-02.parquet` n=159 256 MB 623,266 x 7 [s, t, k, open, close, volume, __index_level_0__] __index_level_0__ 0 to 63650
+- `scripts/research/round22/ndx_earnings/data/mr/2014-07.parquet` 1 MB 4,901 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 4944
+- `scripts/research/round22/ndx_earnings/data/mr/2015-11.parquet` 0 MB 4,175 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 4210
+- `scripts/research/round22/ndx_earnings/data/mr/2016-01.parquet` 1 MB 4,038 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 4075
+- `scripts/research/round22/ndx_earnings/data/mr/2016-05.parquet` 1 MB 4,774 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 4815
+- `scripts/research/round22/ndx_earnings/data/mr/2020-01.parquet` 1 MB 6,258 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 2 to 6299
+- `scripts/research/round22/ndx_earnings/data/mr/2020-04.parquet` 1 MB 9,516 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 9557
+- `scripts/research/round22/ndx_earnings/data/mr/2020-07.parquet` 1 MB 9,739 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 9782
+- `scripts/research/round22/ndx_earnings/data/mr/2021-02.parquet` 2 MB 14,113 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 14150
+- `scripts/research/round22/ndx_earnings/data/mr/2022-04.parquet` 1 MB 8,709 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 8748
+- `scripts/research/round22/ndx_earnings/data/mr/2023-08.parquet` 1 MB 10,406 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 10451
+- `scripts/research/round22/ndx_earnings/data/mr/2024-07.parquet` 1 MB 9,258 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 9301
+- `scripts/research/round22/ndx_earnings/data/mr3/2026-02.parquet` n=117 98 MB 16,985 x 41 [t, o30, c30, o31, o32, o35, o45, o60, cl ...] __index_level_0__ 0 to 17022
+- `scripts/research/round22/ndx_earnings/data/old/echo4.parquet` 23 MB 146,461 x 52 [t, q, sg, sB, s, wm, n, top, lead ...]
+- `scripts/research/round22/ndx_earnings/data/old/echo4_daily.parquet` 21 MB 632,142 x 11 [t, q, gd, sd_sign, asg, oc, be, mc, dv ...]
+- `scripts/research/round22/ndx_rotation/data/feat.npz` n=16 748 MB
+- `scripts/research/round22/ndx_rules/data/memb.npy` 110 MB
+- `scripts/research/round22/ndx_rules/data/W.npz` 0 MB
+- `scripts/research/round22/ndx_rules/data/ext.npz` 5 MB
+- `scripts/research/round22/ndx_rules/data/line_legs.npz` 0 MB
+- `scripts/research/round22/ndx_rules/data/mc2.npz` 21 MB
+- `scripts/research/round22/ndx_rules/data/cand_2021_2022.parquet` n=26 160 MB 488,780 x 22 [s, j, lm, pr, to, q1, ttm, since, age ...]
+- `scripts/research/round22/ndx_stocks_in_play/returns_loo_nasdaq_100m.csv` n=14 1 MB
+- `scripts/research/round22/ndx_stocks_in_play/data/fut.npz` 16 MB
+- `scripts/research/round22/ndx_stocks_in_play/data/grid.npz` 62 MB
+- `scripts/research/round22/ndx_stocks_in_play/data/panel.parquet` n=29 2,787 MB 6,406,843 x 47 [sym, d, o, h, l, c, v, pc, no ...] pday -0.9271264 to 13.3000011
+- `scripts/research/round22/ndx_stocks_in_play/data/auction3/part_1798114094.parquet` n=30 8 MB 36,390 x 6 [price, size, s, d, ls, __index_level_0__] __index_level_0__ 0 to 5019
+- `scripts/research/round22/ndx_stocks_in_play/data/auction5/part_1798112703.parquet` 0 MB 32,200 x 6 [price, size, s, d, ls, __index_level_0__] __index_level_0__ 0 to 3130
+- `scripts/research/round22/ndx_stocks_in_play/data/auction5/part_1798113782.parquet` 0 MB 33,052 x 6 [price, size, s, d, ls, __index_level_0__] __index_level_0__ 0 to 5186
+- `scripts/research/round22/ndx_stocks_in_play/data/auction5/part_1798115178.parquet` 0 MB 27,112 x 6 [price, size, s, d, ls, __index_level_0__] __index_level_0__ 0 to 6902
+- `scripts/research/round22/ndx_stocks_in_play/data/min/part_1798099164.parquet` n=81 37 MB 78,455 x 10 [time, open, high, low, close, volume, trades, d, ls ...] time 2017-01-20 to 2026-12-11
+- `scripts/research/round22/ndx_stocks_in_play/data/min5/part_1798129191.parquet` n=104 8 MB 3,991 x 10 [time, open, high, low, close, volume, trades, d, ls ...] time 2019-03-01 to 2026-12-15
+- `scripts/research/round22/nq_day/data/grid_DOW.npz` 9 MB
+- `scripts/research/round22/nq_day/data/grid_ES.npz` 9 MB
+- `scripts/research/round22/nq_day/data/grid_ES_fresh.npz` 1 MB
+- `scripts/research/round22/nq_day/data/grid_NQ.npz` 10 MB
+- `scripts/research/round22/nq_day/data/grid_NQ_fresh.npz` 1 MB
+- `scripts/research/round22/nq_day/data/grid_RTY.npz` 9 MB
+- `scripts/research/round22/nq_day/data/MNQ_1m_sample.parquet` n=22 27 MB 88,077 x 7 [time, open, high, low, close, volume, trades] time 2025-03-02 to 2025-05-30
+- `scripts/research/round22/paper_gap/data/stale_nav.csv` 0 MB
+- `scripts/research/round22/paper_gap/data/minutes.parquet` n=13 8 MB 3,300 x 516 [0GUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT, 1000RATSUSDT ...] BIGTIMEUSDT 0.003679 to 0.003979
+- `scripts/research/round22/paper_gap/data/cache/history.parquet` 0 MB 9,929 x 7 [QQQ, SPY, GLD, SMH, TLT, BTC-USD, __index_level_0__] __index_level_0__ 1993-01-29 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/big_money_lean/ratios.parquet` 1 MB 44,195 x 6 [venue, sym, day, ttp, tta, ls] day 2026-08-01 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/bounce_short/close_4h.parquet` 1 MB 42,246 x 4 [sym, hour, close, __index_level_0__] __index_level_0__ 1 to 42283
+- `scripts/research/round22/paper_gap/data/cache/bounce_short/qv.parquet` 0 MB 40 x 512 [ETCUSDT, DASHUSDT, XTZUSDT, ATOMUSDT, ONTUSDT, IOTAUSDT, BATUSDT, VETUSDT, NEOUSDT ...] BIGTIMEUSDT 694290.082 to 611622114.
+- `scripts/research/round22/paper_gap/data/cache/coin_rotation/spot_1d.parquet` 1 MB 63,990 x 4 [sym, day, close, qv] day 2018-10-19 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/crowd_clock/history.parquet` 0 MB 18,875 x 4 [day, fund, nav, aum] day 2023-12-20 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/flow_machine/hourly.parquet` 1 MB 9,847 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-10-03 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/flow_v2/funding.parquet` 1 MB 82 x 856 [0GUSDT, 1000000MOGUSDT, 1000BONKUSDC, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDC ...] BIGTIMEUSDT -0.1176702 to 0.00030000
+- `scripts/research/round22/paper_gap/data/cache/flow_v2/metrics.parquet` 1 MB 14,383 x 7 [sym, day, oi, oiv, ls, tta, src] day 2026-10-03 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/idx_panel/bars.parquet` 8 MB 669,317 x 9 [day, open, high, low, close, volume, div, split, sym] day 2023-07-12 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/lean_okx/ratios.parquet` 1 MB 50,731 x 6 [venue, sym, day, ttp, tta, ls] day 2026-08-01 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/miner_all/days.parquet` 6 MB 236,494 x 8 [sym, day, open, high, low, close, qv, taker] day 2025-09-30 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/miner_all/funding.parquet` 2 MB 441 x 939 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT -0.1176702 to 0.00030000
+- `scripts/research/round22/paper_gap/data/cache/miner_all/hours.parquet` 13 MB 115,968 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-02-17 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/miner_all/spot.parquet` 1 MB 78,510 x 5 [sym, day, s_close, s_qv, s_tb] day 2026-02-17 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/ml_crypto/days.parquet` 3 MB 117,371 x 7 [sym, day, high, low, close, qv, taker] day 2026-05-06 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/ml_crypto/hours.parquet` 2 MB 21,833 x 22 [sym, day, sf, hqv, sf_dn, qv_dn, sf_up, qv_up, nbuy ...] day 2026-10-25 to 2026-12-23
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/celo/2026-12-22.json.gz` 0 MB
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/convex-finance/2026-12-22.json.gz` 0 MB
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/filecoin/2026-12-22.json.gz` 1 MB
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/initia/2026-12-22.json.gz` 0 MB
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/lista-dao/2026-12-22.json.gz` 0 MB
+- `scripts/research/round22/paper_gap/data/cache/unlock_short/files/the-graph/2026-12-22.json.gz` 0 MB
+- `scripts/research/round22/paper_gap/data/min/23_SKYAIUSDT.parquet` n=1030 48 MB 1,860 x 7 [t, open, high, low, close, qv, sym]
+- `scripts/research/round22/paper_gap/vf/data/late.csv` n=13 1 MB
+- `scripts/research/round22/picks_coins/data/base_flowmix.csv` n=15 1 MB
+- `scripts/research/round22/picks_coins/data/blind_score.npy` 9 MB
+- `scripts/research/round22/picks_coins/data/blind_score_clean.npy` 9 MB
+- `scripts/research/round22/picks_coins/data/flowmix_score_clean.npy` 9 MB
+- `scripts/research/round22/picks_coins/data/hourly.npy` 404 MB
+- `scripts/research/round22/picks_coins/data/facts_clean.npz` 320 MB
+- `scripts/research/round22/picks_coins/data/fwd.npz` 151 MB
+- `scripts/research/round22/picks_coins/data/p04.npz` 18 MB
+- `scripts/research/round22/picks_coins/data/pat_0.npz` 4 MB
+- `scripts/research/round22/picks_coins/data/pat_1.npz` 4 MB
+- `scripts/research/round22/picks_coins/data/pat_2.npz` 4 MB
+- `scripts/research/round22/picks_coins/data/pat_3.npz` 4 MB
+- `scripts/research/round22/picks_coins/data/scores.npz` 178 MB
+- `scripts/research/round22/picks_coins/data/scores_clean.npz` 18 MB
+- `scripts/research/round22/picks_coins/data/f1.parquet` n=17 43 MB 1,967 x 433 [flow+floww|None|None|7|5|equal, flow+floww|None|None|7|5|range, flow+floww|None|None|7|10|equal, flow+floww|None|None|7|10|range, flow+floww|None|None|14|5|equal, flow+floww|None|None|14|5|range, flow+floww|None|None|14|10|equal, flow+floww|None|None|14|10|range, flow+floww|None|0.9|7|5|equal ...] __index_level_0__ 2021-08-02 to 2026-12-20
+- `scripts/research/round22/picks_commodities/data/funds.parquet` 4 MB 5,637 x 196 [ALUM.L|Open, ALUM.L|Close, ALUM.L|Volume, COPA.L|Open, COPA.L|Close, COPA.L|Volume, NICK.L|Open, NICK.L|Close, NICK.L|Volume ...] Date 2005-01-03 to 2026-12-24
+- `scripts/research/round22/picks_commodities/data/cn/AG.parquet` n=62 16 MB 23,582 x 10 [d, o, h, l, c, v, p, s, k ...] __index_level_0__ 0 to 246
+- `scripts/research/round22/picks_commodities/data/cot/CORN.csv` n=25 3 MB
+- `scripts/research/round22/picks_idx/models_2027.npz` 0 MB
+- `scripts/research/round22/picks_idx/data/breadth.csv` n=14 1 MB
+- `scripts/research/round22/picks_idx/data/grid2.npy` n=28 513 MB
+- `scripts/research/round22/picks_idx/data/grid.npz` 151 MB
+- `scripts/research/round22/picks_idx/data/persist.npz` 2 MB
+- `scripts/research/round22/picks_idx/data/top2.npz` 1 MB
+- `scripts/research/round22/picks_idx/data/uni.parquet` n=16 191 MB 760,898 x 40 [i, j, neural, vote, calmstr, r20, r5, r1, high ...] date 2009-01-05 to 2026-12-21
+- `scripts/research/round22/portfolio/same.csv` n=22 1 MB
+- `scripts/research/round22/portfolio/data/R.parquet` 4 MB 17,159 x 125 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] nqday -0.0487680 to 0.05854350
+- `scripts/research/round22/portfolio/data/R2.parquet` 4 MB 17,159 x 125 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] nqday -0.0488385 to 0.05847306
+- `scripts/research/round22/portfolio/data/pairs_idx.parquet` 1 MB 3,862 x 19 [vote_new, vote_new1, vote_old, three_old0, three_old1, three_old2, three_old3, three_old4, three_new ...] __index_level_0__ 2011-01-03 to 2026-12-21
+- `scripts/research/round22/review_bets/data/panel.parquet` 1 MB 49,371 x 19 [d0, h, T, F, s, n, w1, w2, w3 ...]
+- `scripts/research/round22/review_bets/data/panel_b.parquet` 1 MB 49,371 x 20 [d0, h, T, F, s, n, w1, w2, w3 ...]
+- `scripts/research/round22/review_coin_books_2/data/w_B2023.npy` 5 MB
+- `scripts/research/round22/review_coin_books_2/data/w_crowd.npy` 5 MB
+- `scripts/research/round22/review_coin_books_2/data/w_crowd_labsets.npy` 5 MB
+- `scripts/research/round22/review_coin_books_2/data/panel.npz` 25 MB
+- `scripts/research/round22/review_coin_books_2/data/w.npz` 3 MB
+- `scripts/research/round22/review_coin_books_2/data/w_sets.npz` 7 MB
+- `scripts/research/round22/review_crypto_new/data/W_my.npy` 4 MB
+- `scripts/research/round22/review_crypto_new/data/W_strict.npy` 4 MB
+- `scripts/research/round22/review_crypto_new/data/labW.npz` 3 MB
+- `scripts/research/round22/review_crypto_new/data/panel.npz` 47 MB
+- `scripts/research/round22/review_crypto_new/data/R118.parquet` 1 MB 1,149 x 119 [+oi3, -oi3, +share3, -share3, +daysgn3, -daysgn3, +vol3, -vol3, +zsum3 ...] +daysgn3 -0.0992462 to 0.12363274
+- `scripts/research/round22/review_crypto_new/data/gate.parquet` 11 MB 423,602 x 11 [t, long_liq_usd, short_liq_usd, open_interest_usd, long_users, short_users, lsr_account, top_long_account, top_short_account ...] __index_level_0__ 0 to 1169
+- `scripts/research/round22/review_crypto_new/data/miner_tail.parquet` 1 MB 43,498 x 8 [sym, day, open, high, low, close, qv, taker] day 2026-10-01 to 2026-12-23
+- `scripts/research/round22/review_crypto_new/data/p_c.parquet` 3 MB 1,310 x 673 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT 0.00478000 to 0.82889997
+- `scripts/research/round22/review_crypto_new/data/p_f.parquet` 2 MB 1,311 x 671 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT -0.0166815 to 0.00607659
+- `scripts/research/round22/review_crypto_new/data/p_h.parquet` 3 MB 1,310 x 673 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT 0.00490899 to 0.99659997
+- `scripts/research/round22/review_crypto_new/data/p_nb.parquet` 0 MB 1,310 x 673 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT 10.0 to 24.0
+- `scripts/research/round22/review_crypto_new/data/p_o.parquet` 3 MB 1,310 x 673 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT 0.00478200 to 0.82910001
+- `scripts/research/round22/review_crypto_new/data/p_q.parquet` 3 MB 1,310 x 673 [0GUSDT, 1000000BOBUSDT, 1000000MOGUSDT, 1000BONKUSDT, 1000CATUSDT, 1000CHEEMSUSDT, 1000FLOKIUSDT, 1000LUNCUSDT, 1000PEPEUSDT ...] BIGTIMEUSDT 579124.875 to 1852219392
+- `scripts/research/round22/review_green_days/data/ecb_HKD.csv` n=75 5 MB
+- `scripts/research/round22/review_green_days/data/F1.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_green_days/data/F2.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_green_days/data/P1.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_green_days/data/P2.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_green_days/data/S1.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_green_days/data/S2.parquet` 2 MB 8,393 x 74 [flow2, flow1, listing2, listing1, unlock, rotcore, bounce, mlbook, picker ...] __index_level_0__ 2004-01-01 to 2026-12-23
+- `scripts/research/round22/review_idx_books_2/data/oldW_rev_pqrsu.npy` n=31 346 MB
+- `scripts/research/round22/review_idx_books_2/data/W3_new_refit.npz` 65 MB
+- `scripts/research/round22/review_idx_books_2/data/new_new_lab.npz` 22 MB
+- `scripts/research/round22/review_idx_books_2/data/new_new_pqrsu.npz` 22 MB
+- `scripts/research/round22/review_idx_books_2/data/new_new_refit.npz` 22 MB
+- `scripts/research/round22/review_idx_books_2/data/new_rev_lab.npz` 22 MB
+- `scripts/research/round22/review_idx_books_2/data/new_rev_pqrsu.npz` 22 MB
+- `scripts/research/round22/review_nasdaq_small/data/blind.npz` 5 MB
+- `scripts/research/round22/review_nasdaq_small/data/lab_in_mine.npz` 5 MB
+- `scripts/research/round22/review_nasdaq_small/data/paths.npz` 24 MB
+- `scripts/research/round22/review_nasdaq_small/data/paths_b.npz` 22 MB
+- `scripts/research/round22/review_nasdaq_small/data/repaired.npz` 5 MB
+- `scripts/research/round22/review_nasdaq_small/data/repaired_labfacts.npz` 5 MB
+- `scripts/research/round22/review_nasdaq_small/data/ev.parquet` 8 MB 59,110 x 27 [j, k, mins, an, items, q0, cap, p0, pk ...] day 2010-04-20 to 2026-12-18
+- `scripts/research/round22/review_nasdaq_small/data/ev2.parquet` 9 MB 59,110 x 31 [j, k, mins, an, items, q0, cap, p0, pk ...] day 2010-04-20 to 2026-12-18
+- `scripts/research/round22/review_nasdaq_small/data/ev_b.parquet` 6 MB 54,137 x 24 [j, k, k0, kind, b, cap, p0, jump, sd60 ...] day 2011-02-10 to 2026-12-17
+- `scripts/research/round22/review_nasdaq_small/data/fresh.parquet` 4 MB 30,186 x 17 [j, k, cap, p0, jump, sd60, r5, r21, r63 ...] day 2005-04-06 to 2009-12-01
+- `scripts/research/round22/review_nasdaq_small/data/t6.parquet` 1 MB 5,609 x 39 [j, k, k0, kind, b, cap, p0, jump, sd60 ...] day 2012-09-12 to 2026-12-15
+- `scripts/research/round22/review_ndx_earnings/data/base.npz` 742 MB
+- `scripts/research/round22/review_ndx_earnings/data/ev.parquet` 2 MB 189,470 x 5 [i, t, pre, et, gap]
+- `scripts/research/round22/review_ndx_earnings/data/lead.parquet` 2 MB 164,080 x 9 [t, i, dg, p924, npre, k924, bad, pm, have]
+- `scripts/research/round22/review_ndx_earnings/data/lead2.parquet` 2 MB 164,080 x 9 [t, i, dg, p924, npre, k924, bad, pm, have]
+- `scripts/research/round22/review_ndx_earnings/data/lead3.parquet` 2 MB 164,080 x 9 [t, i, dg, p924, npre, k924, bad, pm, have]
+- `scripts/research/round22/review_ndx_earnings/data/links.parquet` 56 MB 6,209,324 x 5 [t0, i, j, w, __index_level_0__] __index_level_0__ 0 to 53049
+- `scripts/research/round22/review_ndx_earnings/data/links2.parquet` 56 MB 6,169,790 x 5 [t0, i, j, w, __index_level_0__] __index_level_0__ 0 to 52863
+- `scripts/research/round22/review_ndx_earnings/data/m.parquet` 19 MB 897,383 x 18 [s, t, npre, p924, k924, o1, ko, p929, p931 ...] __index_level_0__ 0 to 17022
+- `scripts/research/round22/review_ndx_earnings/data/sig.parquet` 67 MB 1,040,018 x 38 [t, i, pm, dg, n, nd, wmax, since, dv ...]
+- `scripts/research/round22/review_ndx_earnings/data/sig2.parquet` 67 MB 1,040,018 x 38 [t, i, pm, dg, n, nd, wmax, since, dv ...]
+- `scripts/research/round22/review_ndx_earnings/data/sig3.parquet` 69 MB 1,055,330 x 38 [t, i, pm, dg, n, nd, wmax, since, dv ...]
+- `scripts/research/round22/review_ndx_earnings/data/tr.parquet` 56 MB 618,405 x 45 [t, i, pm, dg, n, nd, wmax, since, dv ...]
+- `scripts/research/round22/review_ndx_rotation/data/grid.npz` 10 MB
+- `scripts/research/round22/review_ndx_rotation/data/panel.npz` 16 MB
+- `scripts/research/round22/review_ndx_rotation/data/src_db.parquet` 11 MB 820,239 x 5 [s, d, o, c, v]
+- `scripts/research/round22/review_ndx_rotation/data/src_ftd.parquet` 0 MB 67,521 x 4 [sy, cu, s, p]
+- `scripts/research/round22/review_ndx_rotation/data/src_shares.parquet` 0 MB 43,011 x 3 [symbol, report_date, shares_outstanding] report_date 1984-01-31 to 2026-11-30
+- `scripts/research/round22/review_ndx_rotation/data/src_yh.parquet` 14 MB 921,135 x 5 [s, d, o, c, v]
+- `scripts/research/round22/review_ndx_rotation/data/yh/AAPL.parquet` n=203 47 MB 7,037 x 9 [open, high, low, close, adj_close, volume, dividends, stock_splits, __index_level_0__] stock_splits -0.0 to 7.0
+- `scripts/research/round22/review_ndx_rules/data/line.parquet` 1 MB 29,435 x 11 [me, d, symbol, nm, adr, mc, rk, n, sd ...] __index_level_0__ 7 to 263641
+- `scripts/research/round22/review_ndx_rules/data/mcap.parquet` 8 MB 263,656 x 11 [symbol, d, c, n, sd, mc, dv, f0, sector ...]
+- `scripts/research/round22/review_ndx_rules/data/px/^NDX.parquet` n=238 33 MB 4,169 x 9 [open, high, low, close, adj_close, volume, dividends, stock_splits, Date] stock_splits -0.0 to 0.0
+- `scripts/research/round22/review_ndx_stocks_in_play/data/day_own_D.csv` n=18 2 MB
+- `scripts/research/round22/review_ndx_stocks_in_play/data/day2_2013.npz` n=42 7 MB
+- `scripts/research/round22/review_ndx_stocks_in_play/data/p.parquet` n=88 1,140 MB 4,192,342 x 43 [sym, j, d, o, h, l, c, v, pc ...] pday -0.9236534 to 13.3000011
+- `scripts/research/round22/review_nq_day/data/ES.npz` 11 MB
+- `scripts/research/round22/review_nq_day/data/NQ.npz` 11 MB
+- `scripts/research/round22/review_paper_gap/data/open.npy` 165 MB
+- `scripts/research/round22/review_paper_gap/data/cn_ev_0.001.npz` 105 MB
+- `scripts/research/round22/review_paper_gap/data/cn_ev_0.01.npz` 78 MB
+- `scripts/research/round22/review_paper_gap/data/cn_ev_0.02.npz` 60 MB
+- `scripts/research/round22/review_paper_gap/data/cn_ev_dec.npz` 1 MB
+- `scripts/research/round22/review_paper_gap/data/vf_paths.npz` 4 MB
+- `scripts/research/round22/review_paper_gap/data/cn_days.parquet` n=13 16 MB 225,327 x 7 [day, med, v, age, sym, rk, __index_level_0__] day 2020-02-01 to 2026-11-30
+- `scripts/research/round22/review_paper_gap/data/dec/15m/AKEUSDT.parquet` n=190 81 MB 12,576 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2026-08-15 to 2026-12-23
+- `scripts/research/round22/review_paper_gap/data/dec/1h/AKEUSDT.parquet` n=190 25 MB 3,144 x 6 [open, high, low, close, quote_volume, __index_level_0__] __index_level_0__ 2026-08-15 to 2026-12-23
+- `scripts/research/round22/review_paper_gap/data/dec/funding/BARDUSDT.parquet` n=190 1 MB 374 x 2 [rate, __index_level_0__] __index_level_0__ 2026-12-01 to 2026-12-24
+- `scripts/research/round22/review_picks_coins/data/Z.npy` 111 MB
+- `scripts/research/round22/review_picks_coins/data/ds.npy` 1 MB
+- `scripts/research/round22/review_picks_coins/data/ranks.npy` 125 MB
+- `scripts/research/round22/review_picks_coins/data/fwd.npz` 41 MB
+- `scripts/research/round22/review_picks_coins/data/panel.npz` 18 MB
+- `scripts/research/round22/review_picks_coins/data/slice.npz` 2 MB
+- `scripts/research/round22/review_picks_coins/data/shapes.parquet` 1 MB 2,180 x 28 [stop None target None n 5, stop None target None n 10, stop None target None n 20, stop None target 0.9 n 5, stop None target 0.9 n 10, stop None target 0.9 n 20, stop None target 0.95 n 5, stop None target 0.95 n 10, stop None target 0.95 n 20 ...] __index_level_0__ 2021-01-01 to 2026-12-20
+- `scripts/research/round22/review_picks_coins/data/trades.parquet` 13 MB 580,800 x 10 [i, sym, side, wt, ret, kind, b, pnl, y ...] __index_level_0__ 0 to 36299
+- `scripts/research/round22/review_picks_idx/data/f20.npy` 22 MB
+- `scripts/research/round22/review_picks_idx/data/f20late.npy` 22 MB
+- `scripts/research/round22/review_picks_idx/data/fixed_grid.npy` 2 MB
+- `scripts/research/round22/review_picks_idx/data/lgb_1.npy` 15 MB
+- `scripts/research/round22/review_picks_idx/data/liq24.npy` 5 MB
+- `scripts/research/round22/review_picks_idx/data/p24_1.npy` 12 MB
+- `scripts/research/round22/review_picks_idx/data/p24_2.npy` 12 MB
+- `scripts/research/round22/review_picks_idx/data/p24_3.npy` 12 MB
+- `scripts/research/round22/review_picks_idx/data/base.npz` 151 MB
+- `scripts/research/round22/review_picks_idx/data/labscores.npz` 135 MB
+- `scripts/research/round22/review_picks_idx/data/scores.npz` 151 MB
+- `scripts/research/round22/review_picks_idx/data/d1_1.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_123.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_2.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_3.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_blind.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_lab.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/d1_lab_1_0_open.parquet` 2 MB 5,457 x 129 [six 5%|1|20|0.0, six 5%|1|20|0.4, six 5%|1|40|0.0, six 5%|1|40|0.4, six 5%|5|20|0.0, six 5%|5|20|0.4, six 5%|5|40|0.0, six 5%|5|40|0.4, six 5%|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/grid_1.parquet` 2 MB 5,457 x 129 [count|1|20|0.0, count|1|20|0.4, count|1|40|0.0, count|1|40|0.4, count|5|20|0.0, count|5|20|0.4, count|5|40|0.0, count|5|40|0.4, count|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/rows.parquet` 52 MB 926,569 x 28 [i, j, m1, m5, m10, m20, m60, m120, m250 ...]
+- `scripts/research/round22/review_picks_idx/data/rows24.parquet` 51 MB 746,962 x 27 [i, j, calmstr, r20, r5, r1, high, atr, rvol ...]
+- `scripts/research/round22/review_picks_idx/data/wide_123.parquet` 12 MB 5,457 x 705 [six 0.9|1|20|0.0, six 0.9|1|20|0.4, six 0.9|1|40|0.0, six 0.9|1|40|0.4, six 0.9|5|20|0.0, six 0.9|5|20|0.4, six 0.9|5|40|0.0, six 0.9|5|40|0.4, six 0.9|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_picks_idx/data/wide_lab.parquet` 12 MB 5,457 x 705 [six 0.9|1|20|0.0, six 0.9|1|20|0.4, six 0.9|1|40|0.0, six 0.9|1|40|0.4, six 0.9|5|20|0.0, six 0.9|5|20|0.4, six 0.9|5|40|0.0, six 0.9|5|40|0.4, six 0.9|10|20|0.0 ...] __index_level_0__ 2004-06-01 to 2026-12-21
+- `scripts/research/round22/review_refill/returns_commodity_mix_no_curve_one_account.csv` n=20 1 MB
+- `scripts/research/round22/review_rule_files/data/feat.npz` 304 MB
+- `scripts/research/round22/review_rule_files/data/orb_new.npz` 129 MB
+- `scripts/research/round22/review_rule_files/data/orb_old.npz` 154 MB
+- `scripts/research/round22/review_rule_files/data/p.npz` 177 MB
+- `scripts/research/round22/review_rule_files/data/h_new.parquet` 22 MB 2,339,885 x 7 [time, open, high, low, close, volume, sym] time 2024-12-03 to 2026-11-27
+- `scripts/research/round22/review_rule_files/data/h_old.parquet` 28 MB 4,044,130 x 7 [time, open, low, high, close, volume, sym] time 2020-04-16 to 2023-01-06
+- `scripts/research/round22/review_sure_calls/data/y_IRX.csv` n=13 7 MB
+- `scripts/research/round22/review_sure_calls/data/grid.npz` 6 MB
+- `scripts/research/round22/review_us_books_2/data/day.npz` 3 MB
+- `scripts/research/round22/review_us_books_2/data/fd1.npz` 22 MB
+- `scripts/research/round22/review_us_books_2/data/rd1.npz` 5 MB
+- `scripts/research/round22/review_us_books_2/data/eve.parquet` 2 MB 104,349 x 22 [e, s, t, eve, mn, nb, k5, p5, k15 ...]
+- `scripts/research/round22/review_us_dead/data/ins_lost_new.csv` 1 MB
+- `scripts/research/round22/review_us_dead/data/ins_lost_old.csv` 1 MB
+- `scripts/research/round22/review_us_dead/data/Rs_new.npy` n=31 1,616 MB
+- `scripts/research/round22/review_us_dead/data/evpx.npz` n=44 115 MB
+- `scripts/research/round22/review_us_dead/data/E_lab.parquet` 10 MB 160,810 x 19 [j, a, a0, e0, eo, mc, px, hs, nohs ...]
+- `scripts/research/round22/review_us_dead/data/E_new.parquet` 12 MB 180,762 x 19 [j, a, a0, e0, eo, mc, px, hs, nohs ...]
+- `scripts/research/round22/review_us_dead/data/E_old.parquet` 11 MB 160,810 x 19 [j, a, a0, e0, eo, mc, px, hs, nohs ...]
+- `scripts/research/round22/review_us_dead/data/ins_new.parquet` 9 MB 44,558 x 45 [k, p, mc, nins, nod, noff, val30, gap, m21 ...]
+- `scripts/research/round22/review_us_dead/data/ins_old.parquet` 9 MB 41,698 x 45 [k, p, mc, nins, nod, noff, val30, gap, m21 ...]
+- `scripts/research/round22/review_us_dead/data/snap_hsmd.parquet` 57 MB 2,695,934 x 9 [s, d, o, h, l, c, v, r, __index_level_0__] __index_level_0__ 0 to 12074
+- `scripts/research/round22/review_us_dead/data/snap_sm2020.parquet` 60 MB 2,709,338 x 9 [s, d, o, h, l, c, v, r, __index_level_0__] __index_level_0__ 0 to 14662
+- `scripts/research/round22/review_us_dead/data/snap_sm2022.parquet` 37 MB 1,572,645 x 9 [s, d, o, h, l, c, v, r, __index_level_0__] __index_level_0__ 0 to 13355
+- `scripts/research/round22/review_us_dead/data/snap_wiki.parquet` 61 MB 2,273,665 x 9 [s, d, o, h, l, c, v, r, __index_level_0__] __index_level_0__ 2523 to 15384773
+- `scripts/research/round22/review_us_dead/data/times.parquet` 2 MB 267,376 x 1 [et]
+- `scripts/research/round22/review_us_dead/data/ext/hsmd/x.zip` 516 MB
+- `scripts/research/round22/review_us_dead/data/ext/sm2020/x.zip` 548 MB
+- `scripts/research/round22/review_us_dead/data/ext/sm2022/x.zip` 1,109 MB
+- `scripts/research/round22/review_us_dead/data/ext/wiki/x.zip` 463 MB
+- `scripts/research/round22/review_wildcard/data/bookdepth/KORUUSDT-2026-12-07.parquet` n=90 25 MB 11,520 x 5 [timestamp, percentage, depth, notional, __index_level_0__] timestamp 2026-12-07 to 2026-12-07
+- `scripts/research/round22/rule_files/trials.csv` n=15 1 MB
+- `scripts/research/round22/rule_files/data/sig_new-year-high-leaders.npz` n=45 204 MB
+- `scripts/research/round22/rule_files/data/base_idx.parquet` 0 MB 4,110 x 19 [idx-52w-high-hold-alt-v3, idx-52w-high-hold-alt-v4, idx-52w-high-hold-v10, idx-52w-high-hold-v8, idx-52w-high-hold-v9, idx-calm-uptrend-v3, idx-calm-uptrend-v4, idx-calm-uptrend-v5, idx-daily-gap-down-reversal ...] idx-daily-prior-day-high-break -0.0774440 to 0.06760562
+- `scripts/research/round22/rule_files/data/chain_idx.parquet` 1 MB 3,375 x 55 [idx-52w-high-hold-alt-v3|as written, idx-52w-high-hold-alt-v3|own choice, idx-52w-high-hold-alt-v3|shared choice, idx-52w-high-hold-alt-v4|as written, idx-52w-high-hold-alt-v4|own choice, idx-52w-high-hold-alt-v4|shared choice, idx-52w-high-hold-v10|as written, idx-52w-high-hold-v10|own choice, idx-52w-high-hold-v10|shared choice ...] idx-daily-prior-day-high-break|as written -0.0985996 to 0.06419324
+- `scripts/research/round22/sure_calls/data/returns_after_a_scare.csv` n=32 0 MB
+- `scripts/research/round22/sure_calls/data/s5_Z.npy` 86 MB
+- `scripts/research/round22/sure_calls/data/s6b_p.npy` 18 MB
+- `scripts/research/round22/sure_calls/data/s3_fwd.npz` 89 MB
+- `scripts/research/round22/sure_calls/data/s3b_fwd.npz` 409 MB
+- `scripts/research/round22/sure_calls/data/s3c_marks.npz` 53 MB
+- `scripts/research/round22/sure_calls/data/s3c_scores.npz` 27 MB
+- `scripts/research/round22/sure_calls/data/s5_lower_63.parquet` n=74 421 MB 867,429 x 10 [t, end, p, hit, net, j, block, mc, stock ...] __index_level_0__ 52 to 968705
+- `scripts/research/round22/us_books_2/data/RX.npy` 220 MB
+- `scripts/research/round22/us_books_2/data/blend.npy` 1 MB
+- `scripts/research/round22/us_books_2/data/dayblend.npy` 1 MB
+- `scripts/research/round22/us_books_2/data/fd_reldl.npy` 1 MB
+- `scripts/research/round22/us_books_2/data/g2.npy` 1 MB
+- `scripts/research/round22/us_books_2/data/rel_age.npy` 1 MB
+- `scripts/research/round22/us_books_2/data/sc_A.npz` n=57 40 MB
+- `scripts/research/round22/us_books_2/data/ah_ev.parquet` 1 MB 6,844 x 21 [book, j, i, et, score, mc, hs, px, eo ...] day 2013-02-05 to 2026-12-18
+- `scripts/research/round22/us_books_2/data/ins.parquet` 5 MB 37,352 x 28 [cik, j, i, q3, q5, q10, mc, dv20, hs ...]
+- `scripts/research/round22/us_books_2/data/rd_eve.parquet` 2 MB 15,885 x 27 [a, mn, last, op, k31, c, nev, b5, w5 ...]
+- `scripts/research/round22/us_books_2/data/rd_min.parquet` 3 MB 29,402 x 22 [a, last, e17, ev, pm, op, k31, k35, k45 ...]
+- `scripts/research/round22/us_books_2/data/rel.parquet` 6 MB 154,776 x 14 [j, et, items, am, d, dl, since, s, op ...]
+- `scripts/research/round22/us_books_2/data/ah/2025-05.parquet` n=38 30 MB 218,372 x 6 [high, low, close, volume, ticker, t]
+- `scripts/research/round22/wildcard/data/sv.parquet` n=27 100 MB 4,008,888 x 5 [s, j, sv, tv, __index_level_0__] __index_level_0__ 0 to 6535
+- `scripts/research/round22/wildcard/data/agg/SOXSUSDT-2026-11-23.zip` n=220 277 MB
+- `scripts/research/round22/wildcard/data/f13/features_2026.parquet` n=28 113 MB 1,132,454 x 14 [knowledge_date, ticker, cusip, issuer_cik, period_of_report, n_managers, n_new, n_exits, n_increased ...] knowledge_date 2026-01-01 to 2026-12-23
+- `scripts/research/round22/wildcard/data/hl4/xyz_XYZ100.parquet` n=205 9 MB 2,622 x 6 [t, o, h, l, c, v]
+- `scripts/research/round22/wildcard/data/mexc/META.parquet` n=261 52 MB 13,997 x 8 [time, open, high, low, close, vol, amount, __index_level_0__] time 1753448400 to 1803834000
+- `scripts/research/round22/wildcard/data/si/20260930.csv` n=215 402 MB

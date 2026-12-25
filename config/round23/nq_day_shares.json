@@ -1,0 +1,5 @@
+{"note": "Bands and nights by mean over variance of each piece's return on all earlier years from 2017; the fades that paid share 1 equally. 2027 was chosen on data to 2026-12-24.",
+ "weights": {
+  "2026": {"band_QQQ": 0.43445, "band_SPY": 0.56555, "night_QQQ": 0.439289, "night_SPY": 0.560711, "fade_QQQ": 0.5, "fade_SPY": 0.5},
+  "2027": {"band_QQQ": 0.436777, "band_SPY": 0.563223, "night_QQQ": 0.414438, "night_SPY": 0.585562, "fade_QQQ": 0.5, "fade_SPY": 0.5}
+ }}

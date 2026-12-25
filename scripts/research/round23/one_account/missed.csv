@@ -1,0 +1,77 @@
+without,missed,lo,hi,sharpe_left
+crypto-calm-bulls,-0.62,-1.10,-0.00,6.42
+- only us-filing-drift-fast-hedged,-0.46,-0.70,-0.30,6.37
+crypto-unlock-jump-short,-0.36,-1.00,0.20,6.34
+crypto-miner-all,-0.23,-0.50,0.10,6.30
+- only crypto-venue-fade,-0.23,-0.60,0.20,6.30
+crypto-listing-short-2,-0.21,-0.80,0.40,6.29
+idx-quarter-opener,-0.19,-0.50,0.10,6.29
+- only crypto-crash-net,-0.18,-0.30,-0.10,6.28
+"crypto-failed-bounce-short, crypto-coin-pick-book",-0.18,-0.40,0.10,6.28
+"crypto-coin-rotation, crypto-coin-rotation-trend",-0.15,-0.40,0.10,6.27
+"crypto-venue-fade, crypto-venue-fade-all",-0.15,-1.20,0.80,6.27
+- only us-filing-drift-fast,-0.14,-0.30,-0.00,6.27
+"crypto-flow-book-v2, crypto-flow-machine, crypto-shared-coin-account, crypto-flow-book-v2-ban",-0.10,-0.40,0.20,6.26
+"us-leveraged-engine-a, us-leveraged-engine-b",-0.07,-0.30,0.20,6.25
+- only tw-sales-tpex,-0.06,-0.10,0.00,6.25
+- only us-leveraged-engine-a,-0.06,-0.20,0.10,6.24
+- only idx-rescue-pool,-0.05,-0.10,-0.00,6.24
+idx-event-book,-0.05,-0.50,0.40,6.24
+- only crypto-shared-coin-account,-0.05,-0.20,0.10,6.24
+- only idx-trend-state,-0.05,-0.10,-0.00,6.24
+- only crypto-failed-bounce-short,-0.03,-0.30,0.20,6.23
+- only us-discount-snapback,-0.03,-0.10,0.00,6.23
+- only crypto-winner-picker,-0.02,-0.10,0.10,6.23
+crypto-upgrade-fade,-0.02,-0.30,0.30,6.23
+- only crypto-coin-rotation-trend,-0.01,-0.10,0.00,6.23
+- only crypto-lean-okx,-0.01,-0.00,0.00,6.23
+- only idx-neural-rank,-0.01,-0.00,0.00,6.23
+- only idx-nine-books,-0.00,-0.00,0.00,6.23
+- only crypto-big-money-lean,-0.00,-0.00,0.00,6.22
+- only crypto-lean-all-exchanges,0.00,-0.00,0.00,6.22
+- only us-snapback-shield,0.01,-0.00,0.00,6.22
+- only idx-neural-three,0.01,-0.00,0.00,6.22
+- only crypto-big-money-lean-ban,0.01,-0.00,0.00,6.22
+- only crypto-venue-fade-all,0.01,-0.50,0.50,6.22
+- only crypto-flow-book-v2,0.01,-0.00,0.10,6.22
+- only crypto-flow-book-v2-ban,0.01,-0.00,0.10,6.22
+- only idx-52w-leaders,0.01,-0.00,0.00,6.22
+- only idx-nine-do-not-hold,0.02,0.00,0.00,6.22
+watched-winners,0.02,-0.20,0.30,6.22
+- only idx-vote-book,0.02,0.00,0.00,6.22
+- only idx-leaders-five,0.02,-0.00,0.10,6.22
+- only us-winter-shield,0.03,-0.00,0.10,6.22
+- only idx-vote-early,0.03,0.00,0.00,6.22
+- only tw-sales-publication,0.03,-0.00,0.10,6.21
+crypto-ml-book,0.03,-0.30,0.40,6.21
+- only crypto-flow-machine,0.04,-0.00,0.10,6.21
+crypto-gate-crowd-book,0.04,-0.20,0.30,6.21
+crypto-team-fund-exit,0.04,-0.10,0.20,6.21
+- only tw-sales-main,0.05,-0.00,0.10,6.21
+us-lockup-fade,0.05,-0.10,0.20,6.21
+- only us-leveraged-engine-b,0.06,-0.10,0.20,6.21
+- only crypto-coin-pick-book,0.06,-0.10,0.30,6.21
+- only crypto-winner-picker-ban,0.07,-0.00,0.20,6.20
+us-insider-scorecard,0.08,-0.10,0.30,6.20
+"us-discount-snapback, us-winter-shield, us-snapback-shield",0.11,-0.10,0.30,6.19
+crypto-hlp-vault,0.12,0.00,0.20,6.19
+crypto-cascade-rebound,0.15,0.00,0.30,6.18
+crypto-reopen-fade,0.16,-0.50,0.90,6.17
+us-auction-clock,0.16,-0.10,0.40,6.17
+crypto-as-one-seller,0.19,0.10,0.30,6.16
+crypto-prize-fade,0.19,-0.20,0.60,6.16
+- only crypto-crash-net-all,0.20,0.10,0.30,6.16
+crypto-kickoff-short,0.21,0.10,0.30,6.16
+- only us-filing-drift,0.27,0.10,0.40,6.14
+"tw-sales-main, tw-sales-tpex, tw-sales-publication",0.28,-0.00,0.60,6.14
+crowd-clock,0.28,0.00,0.50,6.13
+us-nasdaq-day-book,0.29,0.10,0.50,6.13
+- only crypto-coin-rotation,0.33,0.10,0.50,6.12
+"crypto-big-money-lean, crypto-big-money-lean-ban, crypto-lean-okx, crypto-lean-all-exchanges",0.34,0.10,0.60,6.11
+"crypto-crash-net, crypto-crash-net-all",0.36,0.20,0.50,6.11
+crypto-vol-regime-options,0.39,0.10,0.70,6.10
+"idx-52w-leaders, idx-leaders-five, idx-neural-rank, idx-neural-three, idx-trend-state, idx-rescue-pool, idx-vote-book, idx-nine-do-not-hold, idx-nine-books, idx-vote-early",0.40,0.10,0.80,6.10
+- only us-filing-drift-fresh-hedged,0.53,0.30,0.70,6.05
+"crypto-winner-picker, crypto-winner-picker-ban",0.86,0.40,1.30,5.95
+"us-filing-drift, us-filing-drift-fast, us-filing-drift-fast-hedged, us-filing-drift-fresh-hedged",1.17,0.80,1.60,5.85
+crypto-small-coin-carry,1.78,1.30,2.30,5.65

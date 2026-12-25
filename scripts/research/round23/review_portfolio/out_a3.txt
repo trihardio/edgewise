@@ -1,0 +1,59 @@
+ROUND 23 (10:00): the LSE Data allowance is used up until 08:00 local on 26 December. No LSE downloads today: work with what is on disk. LSE charges the one-minute rows it reads, not the rows it returns. Also: the scratch folder is shared, keep your files in your own subfolder and stop only your own process ids.
+           mean   vol     a     b  plan  years
+f_old      35.5  14.8  18.9  23.8  18.9    4.9
+l_old      50.7  19.3  13.9  28.9  13.9    2.4
+v_old      28.2  18.8  14.7  20.3  14.7   15.9
+t_old      34.6  32.7  17.6  22.3  17.6   15.9
+engineA    29.1  35.9  17.9  17.3  17.3   22.9
+fd_old     21.4   9.7  11.4  16.6  11.4   10.9
+f_net      35.9  14.3  19.1  24.6  19.1    4.9
+l_net      55.7  18.5  15.3  34.9  15.3    2.4
+v_new      27.6  17.9  14.5  20.3  14.5   15.9
+t_new      33.9  26.3  17.3  23.4  17.3   15.9
+desk_new   31.0  10.5  15.4  25.4  15.4   10.9
+flowc      31.4  14.3  16.7  20.1  16.7    4.9
+lean_two   48.5  17.5  13.3  28.8  13.3    2.4
+vote_new1  26.9  18.6  14.2  19.1  14.2   15.9
+three_new  34.7  32.9  17.7  22.5  17.7   15.9
+fresh_d    23.3  10.7  12.2  18.2  12.2   10.9
+engA_x     28.7  35.9  17.6  16.9  16.9   22.9
+fd_x       21.6  10.7  11.5  16.5  11.5   10.9
+f_c        29.5  13.0  15.8  19.3  15.8    4.9
+l_c        49.0  17.3  13.4  29.6  13.4    2.4
+v_c        26.3  17.7  13.9  19.1  13.9   15.9
+t_c        34.1  26.5  17.4  23.6  17.4   15.9
+desk_x     29.8  10.5  14.9  24.2  14.9   10.9
+f_c5       31.8  13.9  16.9  20.8  16.9    4.9
+l_c5       53.6  17.1  14.7  34.3  14.7    2.4
+fd_new     22.7   9.5  11.9  18.0  11.9   10.9
+bills       3.6   0.0   3.6   3.6   3.6   99.0
+
+== steady: plan / bad fall / half
+  round 22 published 13.5 / 25 / 0.01 | corrected as its review 13.2 / 25 / 0.02 | lab's 'six as they run' 13.9 / 24 / 0.00
+  LAB new, round 22 crash reading 17.3 / 23 / 0.00 gain +5.2 (+4.1 to +6.0) | netted, bills 18.4 / 19 / 0.00 gain +9.2 (+7.9 to +10.1)
+  CORRECTED new, round 22 reading 15.8 / 23 / 0.00 gain at same fall +3.7 (+2.6 to +4.5) plain 2.7 | netted, bills 17.1 / 20 / 0.00 gain +7.4 (+6.0 to +8.4) plain 3.9
+    {'yr': 17.1, 'lo': 3.6, 'hi': 31.7, 'fall': 8.8, 'bad': 19.9, 'half': 0.0, 'down': 1.8, 'wm': -4.2, 'wmbad': -11.7, 'hit': 7.8}
+  with trade size fixed at 0.05: 16.3 / 23 / 0.00 | 17.5 / 20 / 0.00
+  double costs: round 22 7.2 / 29 / 0.04 | new 10.3 / 24 / 0.01 | round 22 reading 9.2 / 27 / 0.03
+  one at a time on round 22 corrected: day half +2.1 (+1.2 to +2.8) | desk +1.6 (+1.5 to +1.6) | netted coins, size by January -0.2 (-0.3 to -0.1) size 0.05 +0.3 (+0.3 to +0.5) | Vote +0.0 (-0.0 to +0.1) | Three +0.0 (-0.0 to +0.1)
+  crash reading: live size added up 13.2 / 26 / 0.02 | netted 13.3 / 25 / 0.01 | netted, bills 14.2 / 22 / 0.00 bills over netted +2.0 (+1.7 to +2.3) netted over fixed +0.4 (+0.3 to +0.4)
+
+== aggressive: plan / bad fall / half
+  round 22 published 18.1 / 35 / 0.28 | corrected as its review 17.9 / 35 / 0.32 | lab's 'six as they run' 19.0 / 33 / 0.13
+  LAB new, round 22 crash reading 22.8 / 32 / 0.12 gain +6.6 (+5.3 to +7.5) | netted, bills 24.2 / 29 / 0.06 gain +9.9 (+8.4 to +11.3)
+  CORRECTED new, round 22 reading 20.5 / 33 / 0.18 gain at same fall +3.7 (+2.3 to +4.8) plain 2.6 | netted, bills 21.8 / 30 / 0.07 gain +6.9 (+5.7 to +8.1) plain 4.0
+    {'yr': 21.8, 'lo': 2.4, 'hi': 44.0, 'fall': 11.1, 'bad': 30.0, 'half': 0.1, 'down': 3.1, 'wm': -5.2, 'wmbad': -21.4, 'hit': 16.3}
+  with trade size fixed at 0.05: 21.4 / 33 / 0.16 | 22.8 / 30 / 0.07
+  double costs: round 22 9.9 / 39 / 0.94 | new 13.1 / 34 / 0.29 | round 22 reading 11.8 / 37 / 0.57
+  one at a time on round 22 corrected: day half +2.2 (+1.1 to +3.3) | desk +1.6 (+1.5 to +1.8) | netted coins, size by January -0.2 (-0.3 to -0.0) size 0.05 +0.8 (+0.6 to +0.9) | Vote +0.1 (-0.0 to +0.1) | Three +0.1 (+0.0 to +0.1)
+  crash reading: live size added up 17.9 / 36 / 0.35 | netted 18.2 / 33 / 0.15 | netted, bills 19.0 / 32 / 0.16 bills over netted +1.1 (+0.8 to +1.5) netted over fixed +1.2 (+1.1 to +1.2)
+
+== moonshot: plan / bad fall / half
+  round 22 published 20.0 / 39 / 0.76 | corrected as its review 19.7 / 39 / 0.78 | lab's 'six as they run' 21.0 / 37 / 0.45
+  LAB new, round 22 crash reading 25.2 / 35 / 0.29 gain +7.1 (+5.9 to +7.8) | netted, bills 26.5 / 33 / 0.17 gain +10.3 (+9.1 to +11.9)
+  CORRECTED new, round 22 reading 22.5 / 36 / 0.42 gain at same fall +4.1 (+2.8 to +5.0) plain 2.9 | netted, bills 23.8 / 34 / 0.20 gain +7.2 (+6.1 to +8.7) plain 4.2
+    {'yr': 23.8, 'lo': 1.9, 'hi': 49.3, 'fall': 12.5, 'bad': 33.6, 'half': 0.2, 'down': 3.6, 'wm': -5.9, 'wmbad': -24.3, 'hit': 18.3}
+  with trade size fixed at 0.05: 23.6 / 36 / 0.35 | 24.9 / 34 / 0.19
+  double costs: round 22 10.6 / 43 / 1.83 | new 13.9 / 38 / 0.71 | round 22 reading 12.7 / 41 / 1.27
+  one at a time on round 22 corrected: day half +2.3 (+1.1 to +3.2) | desk +2.1 (+1.8 to +2.4) | netted coins, size by January -0.1 (-0.2 to +0.0) size 0.05 +0.9 (+0.7 to +1.0) | Vote +0.1 (-0.0 to +0.1) | Three +0.1 (-0.1 to +0.2)
+  crash reading: live size added up 19.7 / 40 / 0.92 | netted 20.1 / 36 / 0.42 | netted, bills 20.7 / 36 / 0.39 bills over netted +0.7 (+0.2 to +1.0) netted over fixed +1.5 (+1.2 to +1.6)

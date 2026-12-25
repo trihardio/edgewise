@@ -1,0 +1,24 @@
+"""DRUG NEWS SHORT, both events in one account. A: bad-news morning (bad_news.py), size 1.25% of the account for each of the marks 10/15/20/30% that the opening passes (so 1.25 to 5%): that is the mean of the four thresholds, no pick. B: approval (appr_book.py), 5%.
+Each position is covered by thirds at the close of session 5, 10 and 21. Long XBI for the same amount. -> returns_drug_news_short.csv (the claim), returns_bad_news_short.csv, returns_approval_fade.csv"""
+from appr_book import *; import book
+b = events(); b = b[b.f2 < .5]; a = appr(); a = a[a.f2 < .5]
+def A(**kw): return avg({(x, H): sim(b[b.gap < np.log(x)], H, **kw) for x in THR for H in HOLD})
+def B(**kw): return three(a, **kw)
+def add(x, y): return dict(ret=x["ret"] + y["ret"], g=x["g"] + y["g"], n=x["n"] + y["n"], tr=pd.concat([x["tr"], y["tr"]]))
+if __name__ == "__main__":
+    K2 = dict(cost=2, borrow=2); a1, b1 = A(), B(); a2, b2 = A(**K2), B(**K2); F = add(a1, b1); F2 = add(a2, b2); show("A bad news, mean of 12", a1, a2); show("B approvals", b1, b2); show("A + B, the claim", F, F2); fl = pd.concat([b, a]).sort_values("ent"); show("A + B flat 5% a name", three(fl), three(fl, **K2)); show("claim at twice the size", add(A(w=.1), B(w=.1)), add(A(w=.1, **K2), B(w=.1, **K2)))
+    show("borrow under 25% only", add(avg({(x, H): sim(b[(b.gap < np.log(x)) & (b.f2 < .25)], H) for x in THR for H in HOLD}), three(a[a.f2 < .25]))); rng = np.random.default_rng(5); mm = []
+    for i in range(20): k1, k2 = rng.random(len(b)) > .3, rng.random(len(a)) > .3; mm.append(stats(add(avg({(x, H): sim(b[k1 & (b.gap < np.log(x))], H) for x in THR for H in HOLD}), three(a[k2]))["ret"])["cagr"])
+    print("30% of the shares not to borrow, 20 draws: mean", round(np.mean(mm), 1), "worst", round(min(mm), 1))
+    for nm, r in (("drug_news_short", F["ret"]), ("bad_news_short", a1["ret"]), ("approval_fade", b1["ret"])): pd.DataFrame({"date": days[D0:], "ret": r[D0:]}).to_csv(ME / f"returns_{nm}.csv", index=False)
+    r = F["ret"][D0:]; s = pd.Series(r, pd.to_datetime(days[D0:])); t = three(fl)["tr"]; one = t.groupby(["j", "k"]).agg(net=("net", "mean"), y=("k", lambda x: yr[x.iloc[0]])); i = np.argsort(r)[:4]; print("green days", round(100 * (r[r != 0] > 0).mean()), "weeks", round(100 * (s.resample("W").sum() > 0).mean()), "months", round(100 * (s.resample("ME").sum() > 0).mean()), "worst days", [(str(days[D0:][q]), round(100 * r[q], 1)) for q in i], "skew", round(pd.Series(r).skew(), 1))
+    print("positions", len(one), "days", one.reset_index().k.nunique(), "companies", one.reset_index().j.nunique(), "win", round(100 * (one.net > 0).mean()), "mean", round(100 * one.net.mean(), 2), "sd", round(100 * one.net.std(), 1), "avg R (mean over mean loss)", round(one.net.mean() / -one.net[one.net < 0].mean(), 2), "a year since 2020", round((one.y >= 2020).sum() / 7, 0), "ten best share", round(one.net.nlargest(10).sum() / one.net.sum(), 2)); print("worst positions", (100 * one.net.nsmallest(5)).round(0).tolist())
+    print("without best year", round(min(stats(np.delete(r, np.flatnonzero(yr[D0:] == u)), 0)["cagr"] for u in range(2012, 2027)), 1), "2012-18", round(stats(F["ret"], D0, np.searchsorted(yr, 2019))["cagr"], 1), "2019-26", round(stats(F["ret"], np.searchsorted(yr, 2019))["cagr"], 1)); x = one.net.values
+    for n in (30, 40, 60): m = np.array([rng.choice(x, n).mean() for _ in range(20000)]); z = np.array([rng.choice(x - x.mean(), n).mean() for _ in range(20000)]); print(f"after {n} positions: mean under 0 if the edge is real {100 * (m < 0).mean():.0f}%, over +2% if there is none {100 * (z > .02).mean():.0f}%, under -2% if real {100 * (m < -.02).mean():.0f}%")
+    bk = np.array([(lambda e: 1 - (e / np.maximum.accumulate(e)).min())(np.cumprod(1 + 2 * r[(rng.integers(0, len(r) - 21, 60)[:, None] + np.arange(21)).ravel()])) for _ in range(4000)]); print("5 years at 2x size: chance of a fall over 30%", round(100 * (bk > .3).mean(), 1), "over 50%", round(100 * (bk > .5).mean(), 2))
+    P = RS / "round22/portfolio"; st = lambda v: (lambda e: (100 * (e.iloc[-1] ** (365.25 / (v.index[-1] - v.index[0]).days) - 1), 100 * (1 - e / e.cummax()).max()))((1 + v).cumprod()); s2 = pd.Series(F2["ret"], pd.to_datetime(days))
+    for nm in ("steady", "aggressive", "moonshot"):
+        v = pd.read_csv(P / f"returns_{nm}.csv") if (P / f"returns_{nm}.csv").exists() else None
+        if v is None: continue
+        v = pd.Series(v.iloc[:, 1].values, pd.to_datetime(v.iloc[:, 0])); w = s.reindex(v.index).fillna(0); w2 = s2.reindex(v.index).fillna(0); d0 = st(v)[1]
+        for k in (.5, 1): print(nm, f"+{k}x", [round(q, 1) for q in st(v)], "->", [round(q, 1) for q in st(v + k * w)], "2x costs", [round(q, 1) for q in st(v + k * w2)], "weekly corr", round(v.resample("W").sum().corr(w.resample("W").sum()), 2), "t of the excess", round(w.mean() / w.std() * len(w) ** .5, 1))

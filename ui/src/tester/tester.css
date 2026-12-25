@@ -289,6 +289,7 @@
 .pstrat-cols .label, .pstrat-block .label { padding: 0 var(--s4) var(--s1); }
 .pstrat-block { padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
 .pstrat-block:last-child { border-bottom: 0; }
+.pstrat-block > .more { padding: 0 var(--s4); }
 .pstrat-years, .pstrat-pos, .pstrat-checks { list-style: none; margin: 0; padding: 0; }
 .pstrat-years li { display: grid; grid-template-columns: 40px minmax(0, 1fr) 72px; gap: var(--s3); align-items: center; padding: 3px var(--s4); }
 .pstrat-years b { text-align: right; }

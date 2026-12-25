@@ -1,0 +1,40 @@
+1 forced 32 gone 17 gone by year {2023: 1, 2024: 5, 2025: 9, 2026: 2}
+5 forced 43 gone 90 gone by year {2023: 4, 2024: 14, 2025: 54, 2026: 18}
+2026-02-08 1
+coin    s  p     part      S0      S1      P0      P1     fund  gone  forced
+HANA   gs bn  0.00029 0.03509 0.03449 0.03524 0.03451  0.00030 False   False
+ PTB   gs bn -0.00026 0.00159 0.00168 0.00158 0.00168 -0.00038 False   False
+ LAB   gs bn  0.00013 0.12398 0.12151 0.12432 0.12151  0.00030 False   False
+KITE spot bn  0.00011 0.14720 0.16350 0.14758 0.16375  0.00040 False   False
+2026-02-08 5
+  coin  s  p    part      S0      S1      P0      P1    fund  gone  forced
+   RVV gs bn 0.00967 0.00155 0.00561 0.00143 0.00228 0.00691 False   False
+   RVV gs bn 0.00751 0.00155 0.00561 0.00143 0.00228 0.00691 False   False
+PIPPIN gs bn 0.00007 0.18956 0.28579 0.18983 0.28591 0.00358 False   False
+  HANA gs bn 0.00006 0.03509 0.03449 0.03524 0.03451 0.00030 False   False
+2026-02-09 1
+coin  s  p    part      S0      S1      P0      P1    fund  gone  forced
+ PTB gs bn 0.00040 0.00168 0.00179 0.00168 0.00178 0.00466 False   False
+RAVE gs bn 0.00032 0.35956 0.36200 0.36047 0.36270 0.00338 False   False
+ ARC gs bn 0.00020 0.07575 0.06389 0.07586 0.06398 0.00221 False   False
+RATS gs bn 0.00016 0.00005 0.00005 0.00005 0.00005 0.00111 False   False
+2026-02-09 5
+coin  s  p     part      S0      S1      P0      P1    fund  gone  forced
+ RVV gs bn -0.00570 0.00561 0.00239 0.00228 0.00114 0.03819 False   False
+ RVV gs bn -0.00456 0.00561 0.00239 0.00228 0.00114 0.03819 False   False
+RATS gs bn  0.00007 0.00005 0.00005 0.00005 0.00005 0.00111 False   False
+ PTB gs bn  0.00007 0.00168 0.00179 0.00168 0.00178 0.00466 False   False
+2024-03-01 1
+coin  s  p     part      S0      S1      P0      P1    fund  gone  forced
+ WIF gs by -0.00273 0.82960 1.23720 0.83630 1.24390 0.00758 False    True
+MYRO bs by -0.00251 0.09420 0.14000 0.09450 0.14030 0.00428 False    True
+ONDO gs bn  0.00038 0.42927 0.50447 0.43030 0.50580 0.00558 False   False
+RATS gs bn  0.00024 0.00028 0.00033 0.00028 0.00033 0.00644 False   False
+2024-03-01 5
+coin  s  p     part     S0     S1     P0     P1    fund  gone  forced
+ WIF gs bn -0.00056 0.8296 1.2372 0.8307 1.2405 0.00869 False    True
+ WIF gs by  0.00011 0.8296 1.2372 0.8363 1.2439 0.00758 False   False
+ WIF gs by  0.00011 0.8296 1.2372 0.8363 1.2439 0.00758 False   False
+ WIF gs by  0.00010 0.8296 1.2372 0.8363 1.2439 0.00758 False   False
+gain by coin before costs, points a year: {'EVAA': 0.11, 'BZRX': 0.11, 'SXP': 0.12, 'RVV': 0.16, 'AIA': 0.18, 'LAB': 0.19} {'SOL': -0.23, 'FLM': -0.09, 'BONK': -0.08, 'GRT': -0.08}
+mine minus lab, largest days {'2026-12-20': -0.34, '2021-01-03': 0.21, '2021-01-01': -0.17, '2021-01-06': 0.15, '2021-01-08': 0.12, '2021-01-10': 0.09, '2021-02-05': -0.07, '2021-01-05': 0.06} by year {2021: 0.84, 2022: -0.0, 2023: 0.0, 2024: 0.0, 2025: -0.0, 2026: -0.4}

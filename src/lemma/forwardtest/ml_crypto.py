@@ -43,9 +43,9 @@ FILES = {BOOK: "ml_book.json", PICKER: "ml_picker.json"}
 HALT = {BOOK: 20.0, PICKER: 20.0}  # 1.25 x 13.6 and 14.9 are 17 and 18.6, lifted to 20; frozen 2026-12-22, before the first trade
 JUDGE = None
 TESTED = {
-    BOOK: {"sharpe": 1.93, "year_pct": 21.5, "max_drawdown_pct": 13.6, "window": "2022-01 to 2026-11, plan on 6 to 12% a year",
-           "note": "The reviewer rejects the WIN label: the kinds of model were chosen after seeing these years. With the weaker models "
-                   "put back in the yearly choice the lab's book makes 5.9% a year (Sharpe 0.67). Plan on 6 to 12% a year."},
+    BOOK: {"sharpe": 0.67, "year_pct": 5.9, "max_drawdown_pct": 12.5, "window": "2022-01 to 2026-11, plan on 6 to 12% a year",
+           "note": "The reviewer's figures, with the weaker models put back in the yearly choice. The lab's own 21.5% a year (Sharpe 1.93) "
+                   "came from kinds of model that were chosen after seeing these years. Plan on 6 to 12% a year."},
     PICKER: {"sharpe": 1.53, "year_pct": 23.8, "max_drawdown_pct": 14.9, "window": "2022-01 to 2026-12-21",
              "note": "Lives on a few pumps: 13.1% a year without 2026. The one fresh test, December 1-21, lost 8.6%. Buying the 20 "
                      "wildest small coins did as well as the trees."}}
@@ -365,4 +365,4 @@ def tick(now: float | None = None) -> None:
 
 
 def status() -> list[dict[str, Any]]:
-    return [fb.status(file, name, TESTED[name]) | {"tier": "MOONSHOT", "venue": "crypto"} for name, file in FILES.items()]
+    return [fb.status(file, name, TESTED[name]) | {"tier": "MOONSHOT", "venue": "crypto", "halt_pct": HALT[name]} for name, file in FILES.items()]

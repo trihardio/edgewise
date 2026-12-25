@@ -1,0 +1,121 @@
+family,version,start,sharpe_06_17,sharpe_18_24q1,sharpe_since_apr24,sharpe_all,sharpe_2x
+lead,round 22 as it was (0.72),2018-09-10,nan,0.580,1.007,0.721,0.655
+lead,11 goods China less West 63,2005-10-19,-0.171,0.133,0.439,-0.002,-0.078
+lead,11 goods  yuan taken off,2005-10-19,-0.167,0.459,0.688,0.121,0.040
+lead,11 goods  own usual level taken off,2006-10-16,-0.254,0.508,0.231,0.038,-0.038
+lead,11 goods  China's own move 63,2005-10-19,0.253,0.742,-0.048,0.353,0.293
+lead,11 goods  West's own move; reversed,2005-10-19,-0.496,-0.517,0.299,-0.391,-0.448
+lead,5 metals (never tested) China less West 63,2005-10-19,-0.004,-0.490,0.490,-0.095,-0.278
+lead,5 metals (never tested)  yuan taken off,2005-10-19,-0.061,-0.273,0.449,-0.054,-0.262
+lead,5 metals (never tested)  own usual level taken off,2006-10-16,-0.166,-0.298,0.359,-0.132,-0.309
+lead,5 metals (never tested)  China's own move 63,2005-10-19,0.235,0.012,-0.192,0.110,-0.040
+lead,5 metals (never tested)  West's own move; reversed,2007-06-05,-0.294,-0.365,0.115,-0.260,-0.381
+lead,16 goods China less West 63,2005-10-19,-0.121,-0.079,0.612,-0.018,-0.161
+lead,16 goods  yuan taken off,2005-10-19,-0.132,0.310,0.793,0.114,-0.046
+lead,16 goods  own usual level taken off,2006-10-16,-0.273,0.323,0.380,-0.012,-0.157
+lead,16 goods  China's own move 63,2005-10-19,0.312,0.528,-0.138,0.308,0.197
+lead,16 goods  West's own move; reversed,2005-10-19,-0.511,-0.498,0.301,-0.391,-0.487
+lead,16 goods China less West 21,2005-09-02,-0.187,-0.149,0.612,-0.073,-0.313
+lead,16 goods China less West 42,2005-09-27,-0.178,-0.265,0.629,-0.111,-0.277
+lead,16 goods China less West 84,2005-11-10,-0.006,-0.120,0.205,-0.018,-0.149
+lead,16 goods China less West 126,2005-12-27,-0.174,0.228,-0.328,-0.067,-0.185
+lead,16 goods China less West 252,2006-05-15,-0.004,0.067,-0.026,0.016,-0.074
+why,as round 22: days without a Chinese price out,2018-09-10,nan,0.580,1.007,0.721,0.655
+why, + West's move on Chinese holidays counted,2018-09-04,nan,0.163,0.423,0.247,0.182
+why, + China's move on Western holidays counted,2018-09-10,nan,0.647,1.000,0.765,0.698
+why, + both,2018-09-04,nan,0.267,0.439,0.323,0.257
+why, yuan off; as round 22,2018-09-10,nan,0.802,1.163,0.926,0.857
+why, yuan off; both holiday repairs,2018-09-04,nan,0.430,0.688,0.517,0.444
+fresh,11 round 22's form,2005-10-27,-0.122,0.433,1.007,0.192,0.116
+fresh,11 round 22's form; yuan off,2005-10-27,-0.166,0.866,1.163,0.317,0.238
+fresh,11 the slip alone: West on Chinese holidays,2005-10-19,0.154,0.913,0.335,0.420,0.368
+fresh,11 the slip alone; 250 days,2006-05-31,0.062,0.524,0.514,0.270,0.230
+fresh,5 metals round 22's form,2005-10-27,-0.113,-0.253,0.901,-0.034,-0.227
+fresh,5 metals round 22's form; yuan off,2005-10-27,-0.172,0.158,0.681,0.040,-0.171
+fresh,5 metals the slip alone: West on Chinese holidays,2007-07-19,-0.162,0.359,0.194,0.051,-0.042
+fresh,5 metals the slip alone; 250 days,2007-07-19,-0.096,0.321,-0.549,-0.016,-0.063
+fresh,16 round 22's form,2005-10-27,-0.156,0.287,1.314,0.164,0.017
+fresh,16 round 22's form; yuan off,2005-10-27,-0.202,0.814,1.332,0.307,0.148
+fresh,16 the slip alone: West on Chinese holidays,2005-10-19,0.110,0.906,0.316,0.385,0.302
+fresh,16 the slip alone; 250 days,2006-05-31,0.035,0.558,0.270,0.229,0.175
+fresh,other 14 Western goods: Chinese holidays 63,2005-10-14,0.301,0.352,-0.464,0.223,0.096
+luck,11 yuan off,2005-10-19,-0.167,0.459,0.688,0.121,0.040
+luck,11 yuan; VAT and tariffs off,2005-10-19,-0.150,0.406,0.472,0.088,0.006
+luck,11 seven look-backs,2005-09-02,-0.140,0.435,0.287,0.079,0.004
+luck,16 yuan off,2005-10-19,-0.132,0.310,0.793,0.114,-0.046
+luck,16 yuan; VAT and tariffs off,2005-10-19,-0.118,0.268,0.629,0.087,-0.072
+luck,16 seven look-backs,2005-09-02,-0.082,0.443,0.446,0.131,-0.013
+shares,China move 1 days; fill lag 1,2005-08-23,0.048,-0.461,-0.120,-0.119,-1.166
+shares,China move 1 days; fill lag 2,2005-08-24,-0.967,-0.866,-0.608,-0.897,-1.948
+shares,China move 5 days; fill lag 1,2005-08-23,0.366,0.759,-0.111,0.427,0.154
+shares,China move 5 days; fill lag 2,2005-08-24,0.328,0.608,-0.498,0.316,0.043
+shares,China move 21 days; fill lag 1,2005-09-01,0.223,0.886,0.677,0.460,0.341
+shares,China move 63 days; fill lag 1,2005-10-18,0.579,0.484,0.597,0.552,0.474
+shares,China move 126 days; fill lag 1,2005-12-23,0.184,0.091,0.847,0.225,0.161
+shares,less own move 1 days; fill lag 1,2006-01-04,-0.431,-0.449,0.191,-0.368,-1.536
+shares,less own move 1 days; fill lag 2,2006-01-05,-1.072,-0.943,-1.081,-1.033,-2.224
+shares,less own move 5 days; fill lag 1,2006-01-06,-0.082,0.655,-0.106,0.134,-0.221
+shares,less own move 5 days; fill lag 2,2006-01-09,-0.204,0.420,-0.541,-0.055,-0.409
+shares,less own move 21 days; fill lag 1,2006-01-25,-0.361,1.214,0.776,0.243,0.079
+shares,less own move 63 days; fill lag 1,2006-03-13,0.043,0.069,0.382,0.086,-0.030
+shares,less own move 126 days; fill lag 1,2006-05-18,0.058,0.269,-0.495,0.071,-0.027
+shares,China; 21 63 126 together,2005-09-01,0.425,0.614,0.829,0.519,0.436
+shares,  filled a day later,2005-09-02,0.367,0.529,0.754,0.452,0.369
+shares,  filled a week later,2005-09-09,0.270,0.334,0.907,0.353,0.270
+shares,share's own trend; same days,2006-01-24,0.395,-0.003,0.229,0.261,0.167
+shares,China; ranked: long some; short others,2005-09-01,0.200,0.709,0.938,0.422,0.247
+shares,own trend; ranked,2006-01-24,0.133,-0.755,-0.975,-0.225,-0.399
+shares,Western goods as the signal,2005-08-31,0.222,0.347,0.097,0.242,0.145
+shares,one number: average of all Chinese goods,2005-09-01,0.501,0.391,0.196,0.424,0.338
+shares,China less the average of all Chinese goods,2005-09-01,-0.027,0.356,1.269,0.205,0.064
+shares,version (5; 0),2005-08-23,0.366,0.759,-0.111,0.427,0.154
+shares,version (5; 1),2005-08-23,0.337,0.735,-0.227,0.366,-0.123
+shares,version (10; 0),2005-08-23,0.270,0.917,-0.110,0.413,0.238
+shares,version (10; 1),2005-08-23,0.040,1.009,-0.420,0.219,-0.100
+shares,version (21; 0),2005-09-01,0.223,0.886,0.677,0.460,0.341
+shares,version (21; 1),2005-09-01,0.069,0.922,0.558,0.326,0.102
+shares,version (42; 0),2005-09-26,0.536,0.687,0.686,0.595,0.506
+shares,version (42; 1),2005-09-26,0.081,0.556,1.043,0.307,0.134
+shares,version (63; 0),2005-10-18,0.579,0.484,0.597,0.552,0.474
+shares,version (63; 1),2005-10-18,0.172,0.422,1.119,0.345,0.186
+shares,version (126; 0),2005-12-23,0.184,0.091,0.847,0.225,0.161
+shares,version (126; 1),2005-12-23,0.444,0.450,0.672,0.469,0.332
+shares,version (252; 0),2006-05-12,0.196,0.492,-0.272,0.228,0.173
+shares,version (252; 1),2006-05-12,-0.116,0.653,0.668,0.157,0.044
+micro,small contracts,1995-01-05,0.829,0.417,0.487,0.721,0.646
+micro,small contracts; no gasoline and heating oil (thin micro market),1995-01-05,0.756,0.474,0.275,0.663,0.588
+micro,small contracts 20000,2005-01-03,0.650,0.609,0.270,0.592,0.541
+micro,small contracts 40000,2005-01-03,0.773,0.561,0.444,0.676,0.617
+micro,small contracts 100000,2005-01-03,0.828,0.463,0.375,0.670,0.602
+micro,small contracts; no gasoline and heating oil (thin micro market) 20000,2005-01-03,0.572,0.573,0.074,0.512,0.460
+micro,small contracts; no gasoline and heating oil (thin micro market) 40000,2005-01-03,0.709,0.444,0.388,0.597,0.537
+micro,small contracts; no gasoline and heating oil (thin micro market) 100000,2005-01-03,0.673,0.411,0.007,0.523,0.456
+robust,book 30000 band 0.5,2005-01-03,0.744,0.530,0.502,0.657,0.590
+robust,book 30000 band 0.6,2005-01-03,0.582,0.542,0.717,0.586,0.531
+robust,book 30000 band 0.75,2005-01-03,0.537,0.463,0.763,0.541,0.495
+robust,book 30000 band 1.0,2005-01-03,0.451,0.544,0.181,0.447,0.405
+robust,book 35000 band 0.5,2005-01-03,0.757,0.463,0.421,0.636,0.566
+robust,book 35000 band 0.6,2005-01-03,0.703,0.378,0.571,0.597,0.540
+robust,book 35000 band 0.75,2005-01-03,0.547,0.692,0.675,0.599,0.549
+robust,book 35000 band 1.0,2005-01-03,0.429,0.636,0.578,0.498,0.456
+robust,book 40000 band 0.5,2005-01-03,0.804,0.579,0.332,0.687,0.618
+robust,book 40000 band 0.6,2005-01-03,0.773,0.561,0.444,0.676,0.617
+robust,book 40000 band 0.75,2005-01-03,0.646,0.710,0.495,0.646,0.594
+robust,book 40000 band 1.0,2005-01-03,0.574,0.621,0.589,0.587,0.542
+robust,book 45000 band 0.5,2005-01-03,0.699,0.534,0.573,0.638,0.567
+robust,book 45000 band 0.6,2005-01-03,0.708,0.528,0.589,0.644,0.582
+robust,book 45000 band 0.75,2005-01-03,0.657,0.419,0.425,0.564,0.509
+robust,book 45000 band 1.0,2005-01-03,0.569,0.679,0.518,0.592,0.545
+robust,book 50000 band 0.5,2005-01-03,0.718,0.526,0.552,0.646,0.572
+robust,book 50000 band 0.6,2005-01-03,0.696,0.568,0.495,0.636,0.573
+robust,book 50000 band 0.75,2005-01-03,0.638,0.421,0.368,0.547,0.490
+robust,book 50000 band 1.0,2005-01-03,0.599,0.637,0.560,0.604,0.555
+robust,book 55000 band 0.5,2005-01-03,0.658,0.480,0.546,0.596,0.522
+robust,book 55000 band 0.6,2005-01-03,0.671,0.556,0.481,0.616,0.554
+robust,book 55000 band 0.75,2005-01-03,0.694,0.379,0.307,0.563,0.505
+robust,book 55000 band 1.0,2005-01-03,0.607,0.414,0.508,0.542,0.489
+robust,book 60000 band 0.5,2005-01-03,0.716,0.610,0.325,0.641,0.567
+robust,book 60000 band 0.6,2005-01-03,0.646,0.511,0.357,0.573,0.509
+robust,book 60000 band 0.75,2005-01-03,0.715,0.380,0.023,0.544,0.485
+robust,book 60000 band 1.0,2005-01-03,0.621,0.496,0.537,0.576,0.523
+china,14 goods open to foreigners,2019-07-17,nan,0.571,0.322,0.483,0.418

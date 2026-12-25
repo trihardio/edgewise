@@ -1,0 +1,1476 @@
+# When a paper account has passed, and when it is dropped (round 23), written before the results. Read by src/lemma/forwardtest/paper_rules.py.
+# Made by scripts/research/round23/wire_pass_drop.py from the lab's table: change the table, not this file.
+# planned_pct: % a year to plan on, above the account's market. fall_pct: a fall from its top that ends it at once. checks: on that day a result at or
+# under ends_pct ends it, one at or over keeps_pct keeps it, and in between it stays on paper. luck_passes_pct: how many of 100 accounts without an
+# edge pass as well. years_alone: how long this account alone needs to prove its planned return (999: more than a lifetime).
+accounts:
+  crypto-flow-book-v2:
+    ledger: flow_v2
+    planned_pct: 16.3
+    fall_pct: 20.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -9.1
+      keeps_pct: 18.8
+    - day: '2027-06-30'
+      ends_pct: -7.5
+      keeps_pct: 20.0
+    - day: '2027-12-31'
+      ends_pct: -1.2
+      keeps_pct: 18.9
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 6.8
+  crypto-flow-machine:
+    ledger: flow_machine
+    planned_pct: 12.4
+    fall_pct: 20.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -12.1
+      keeps_pct: 18.8
+    - day: '2027-06-30'
+      ends_pct: -11.1
+      keeps_pct: 21.4
+    - day: '2027-12-31'
+      ends_pct: -6.6
+      keeps_pct: 19.7
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 13.4
+  crypto-listing-short-2:
+    ledger: listing_short
+    planned_pct: 13.4
+    fall_pct: 44.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -23.0
+      keeps_pct: 35.7
+    - day: '2027-06-30'
+      ends_pct: -23.5
+      keeps_pct: 37.0
+    - day: '2027-12-31'
+      ends_pct: -20.8
+      keeps_pct: 33.4
+    needs: {}
+    luck_passes_pct: 10.8
+    years_alone: 26.5
+  crypto-winner-picker:
+    ledger: ml_picker
+    planned_pct: 6.4
+    fall_pct: 20.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -12.9
+      keeps_pct: 26.1
+    - day: '2027-06-30'
+      ends_pct: -15.6
+      keeps_pct: 26.4
+    - day: '2027-12-31'
+      ends_pct: -15.1
+      keeps_pct: 24.9
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 45.0
+  crypto-ml-book:
+    ledger: ml_book
+    planned_pct: 3.5
+    fall_pct: 20.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.2
+      keeps_pct: 13.1
+    - day: '2027-06-30'
+      ends_pct: -8.8
+      keeps_pct: 13.4
+    - day: '2027-12-31'
+      ends_pct: -8.6
+      keeps_pct: 12.7
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 59.8
+  crypto-hlp-vault:
+    ledger: hlp_vault
+    planned_pct: 4.9
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -2.5
+      keeps_pct: 12.3
+    - day: '2027-06-30'
+      ends_pct: -3.4
+      keeps_pct: 11.3
+    - day: '2027-12-31'
+      ends_pct: -4.1
+      keeps_pct: 8.2
+    needs: {}
+    luck_passes_pct: 9.2
+    years_alone: 20.6
+  crypto-vol-regime-options:
+    ledger: vol_regime
+    planned_pct: 7.8
+    fall_pct: 25.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -14.9
+      keeps_pct: 26.8
+    - day: '2027-06-30'
+      ends_pct: -17.5
+      keeps_pct: 29.3
+    - day: '2027-12-31'
+      ends_pct: -17.4
+      keeps_pct: 26.4
+    needs:
+      trades: 12
+    luck_passes_pct: 10.9
+    years_alone: 50.9
+  crypto-coin-rotation:
+    ledger: coin_rotation
+    planned_pct: 2.0
+    fall_pct: 56.0
+    market: BTC-USD
+    beta: 0.4
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -33.3
+      keeps_pct: 47.9
+    - day: '2027-06-30'
+      ends_pct: -38.8
+      keeps_pct: 50.2
+    - day: '2027-12-31'
+      ends_pct: -43.5
+      keeps_pct: 47.0
+    needs: {}
+    luck_passes_pct: 11.0
+    years_alone: 999.0
+  crypto-coin-rotation-trend:
+    ledger: coin_rotation_trend
+    planned_pct: 2.4
+    fall_pct: 61.0
+    market: BTC-USD
+    beta: 0.56
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -32.7
+      keeps_pct: 44.8
+    - day: '2027-06-30'
+      ends_pct: -38.4
+      keeps_pct: 50.7
+    - day: '2027-12-31'
+      ends_pct: -43.7
+      keeps_pct: 46.7
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 999.0
+  crypto-failed-bounce-short:
+    ledger: bounce_short
+    planned_pct: 4.7
+    fall_pct: 36.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.5
+      keeps_pct: 20.4
+    - day: '2027-06-30'
+      ends_pct: -14.6
+      keeps_pct: 22.2
+    - day: '2027-12-31'
+      ends_pct: -13.4
+      keeps_pct: 20.9
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 97.6
+  crypto-unlock-jump-short:
+    ledger: unlock_short
+    planned_pct: 2.5
+    fall_pct: 20.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -11.8
+      keeps_pct: 27.2
+    - day: '2027-06-30'
+      ends_pct: -13.1
+      keeps_pct: 24.9
+    - day: '2027-12-31'
+      ends_pct: -13.4
+      keeps_pct: 21.0
+    needs: {}
+    luck_passes_pct: 10.6
+    years_alone: 345.6
+  crypto-venue-fade:
+    ledger: venue_fade
+    planned_pct: 4.1
+    fall_pct: 32.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -14.2
+      keeps_pct: 20.6
+    - day: '2027-06-30'
+      ends_pct: -14.8
+      keeps_pct: 21.5
+    - day: '2027-12-31'
+      ends_pct: -14.6
+      keeps_pct: 19.7
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 111.0
+  crypto-cascade-rebound:
+    ledger: cascade_rebound
+    planned_pct: 5.5
+    fall_pct: 40.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.7
+      keeps_pct: 24.2
+    - day: '2027-06-30'
+      ends_pct: -15.0
+      keeps_pct: 25.4
+    - day: '2027-12-31'
+      ends_pct: -13.7
+      keeps_pct: 20.9
+    needs:
+      trades: 5
+    luck_passes_pct: 10.8
+    years_alone: 135.5
+  us-leveraged-engine-a:
+    ledger: us_engine_a
+    planned_pct: 10.3
+    fall_pct: 52.0
+    market: SPY
+    beta: 1.3
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -23.9
+      keeps_pct: 33.2
+    - day: '2027-06-30'
+      ends_pct: -25.2
+      keeps_pct: 36.4
+    - day: '2027-12-31'
+      ends_pct: -23.3
+      keeps_pct: 33.7
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 63.8
+  us-leveraged-engine-b:
+    ledger: us_engine_b
+    planned_pct: 13.8
+    fall_pct: 53.0
+    market: SPY
+    beta: 1.12
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -20.3
+      keeps_pct: 29.7
+    - day: '2027-06-30'
+      ends_pct: -20.6
+      keeps_pct: 32.4
+    - day: '2027-12-31'
+      ends_pct: -16.1
+      keeps_pct: 32.3
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 30.8
+  us-discount-snapback:
+    ledger: us_discount
+    planned_pct: 3.5
+    fall_pct: 64.0
+    market: SPY
+    beta: 1.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -10.0
+      keeps_pct: 13.9
+    - day: '2027-06-30'
+      ends_pct: -11.2
+      keeps_pct: 15.4
+    - day: '2027-12-31'
+      ends_pct: -10.8
+      keeps_pct: 14.5
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 110.9
+  us-lockup-fade:
+    ledger: lockup_fade
+    planned_pct: 0.0
+    fall_pct: 30.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.6
+      keeps_pct: 12.0
+    - day: '2027-06-30'
+      ends_pct: -9.0
+      keeps_pct: 12.2
+    - day: '2027-12-31'
+      ends_pct: -9.8
+      keeps_pct: 9.9
+    needs:
+      trades: 12
+    luck_passes_pct: 10.6
+    years_alone: 999.0
+  us-insider-scorecard:
+    ledger: insider_score
+    planned_pct: 0.0
+    fall_pct: 53.0
+    market: SPY
+    beta: 0.57
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -15.1
+      keeps_pct: 20.7
+    - day: '2027-06-30'
+      ends_pct: -17.8
+      keeps_pct: 21.7
+    - day: '2027-12-31'
+      ends_pct: -19.5
+      keeps_pct: 20.7
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 999.0
+  idx-52w-leaders:
+    ledger: idx_leaders
+    planned_pct: 20.9
+    fall_pct: 42.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -25.7
+      keeps_pct: 38.8
+    - day: '2027-06-30'
+      ends_pct: -24.6
+      keeps_pct: 42.8
+    - day: '2027-12-31'
+      ends_pct: -15.8
+      keeps_pct: 40.0
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 10.1
+  idx-leaders-five:
+    ledger: idx_leaders_five
+    planned_pct: 21.2
+    fall_pct: 51.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -35.1
+      keeps_pct: 59.6
+    - day: '2027-06-30'
+      ends_pct: -36.9
+      keeps_pct: 65.3
+    - day: '2027-12-31'
+      ends_pct: -30.8
+      keeps_pct: 58.4
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 19.3
+  idx-neural-rank:
+    ledger: idx_neural_rank
+    planned_pct: 19.7
+    fall_pct: 38.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -19.2
+      keeps_pct: 36.2
+    - day: '2027-06-30'
+      ends_pct: -20.6
+      keeps_pct: 38.6
+    - day: '2027-12-31'
+      ends_pct: -15.1
+      keeps_pct: 34.3
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 10.1
+  idx-neural-three:
+    ledger: idx_neural_three
+    planned_pct: 20.7
+    fall_pct: 51.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -35.3
+      keeps_pct: 62.1
+    - day: '2027-06-30'
+      ends_pct: -39.4
+      keeps_pct: 67.3
+    - day: '2027-12-31'
+      ends_pct: -37.1
+      keeps_pct: 59.5
+    needs: {}
+    luck_passes_pct: 10.7
+    years_alone: 23.6
+  idx-trend-state:
+    ledger: idx_trend_state
+    planned_pct: 11.9
+    fall_pct: 29.0
+    market: ^JKSE
+    beta: 0.35
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -16.2
+      keeps_pct: 23.6
+    - day: '2027-06-30'
+      ends_pct: -15.4
+      keeps_pct: 25.4
+    - day: '2027-12-31'
+      ends_pct: -11.7
+      keeps_pct: 24.0
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 16.5
+  idx-rescue-pool:
+    ledger: idx_rescue
+    planned_pct: 6.3
+    fall_pct: 39.0
+    market: ^JKSE
+    beta: 0.43
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -19.3
+      keeps_pct: 25.1
+    - day: '2027-06-30'
+      ends_pct: -21.1
+      keeps_pct: 26.8
+    - day: '2027-12-31'
+      ends_pct: -18.9
+      keeps_pct: 26.0
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 54.4
+  idx-event-book:
+    ledger: idx_events
+    planned_pct: 8.9
+    fall_pct: 30.0
+    market: ^JKSE
+    beta: 0.38
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -14.2
+      keeps_pct: 32.1
+    - day: '2027-06-30'
+      ends_pct: -14.5
+      keeps_pct: 35.9
+    - day: '2027-12-31'
+      ends_pct: -10.9
+      keeps_pct: 37.1
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 21.7
+  crypto-crash-net:
+    ledger: crash_net
+    planned_pct: 3.5
+    fall_pct: 60.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -4.6
+      keeps_pct: 9.5
+    - day: '2027-06-30'
+      ends_pct: -5.1
+      keeps_pct: 9.2
+    - day: '2027-12-31'
+      ends_pct: -5.0
+      keeps_pct: 7.8
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 29.7
+  crypto-weekend-snapback:
+    ledger: weekend_snapback
+    planned_pct: 11.0
+    fall_pct: 16.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -22.7
+      keeps_pct: 27.2
+    - day: '2027-06-30'
+      ends_pct: -23.9
+      keeps_pct: 31.3
+    - day: '2027-12-31'
+      ends_pct: -18.8
+      keeps_pct: 32.0
+    needs:
+      weekends: 26
+    luck_passes_pct: 11.4
+    years_alone: 35.6
+  crypto-small-coin-carry:
+    ledger: small_coin_carry
+    planned_pct: 4.5
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -3.6
+      keeps_pct: 5.0
+    - day: '2027-06-30'
+      ends_pct: -2.1
+      keeps_pct: 5.1
+    - day: '2027-12-31'
+      ends_pct: 0.0
+      keeps_pct: 4.9
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 4.3
+  crypto-as-one-seller:
+    ledger: as_one_seller
+    planned_pct: 2.8
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -4.3
+      keeps_pct: 8.3
+    - day: '2027-06-30'
+      ends_pct: -3.7
+      keeps_pct: 8.0
+    - day: '2027-12-31'
+      ends_pct: -3.0
+      keeps_pct: 6.5
+    needs: {}
+    luck_passes_pct: 10.6
+    years_alone: 42.0
+  crypto-miner-all:
+    ledger: miner_all
+    planned_pct: 7.3
+    fall_pct: 17.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -11.8
+      keeps_pct: 21.9
+    - day: '2027-06-30'
+      ends_pct: -13.0
+      keeps_pct: 23.7
+    - day: '2027-12-31'
+      ends_pct: -12.0
+      keeps_pct: 20.4
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 35.9
+  idx-vote-book:
+    ledger: idx_vote
+    planned_pct: 16.2
+    fall_pct: 28.0
+    market: ^JKSE
+    beta: 0.34
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -17.9
+      keeps_pct: 33.2
+    - day: '2027-06-30'
+      ends_pct: -17.4
+      keeps_pct: 36.0
+    - day: '2027-12-31'
+      ends_pct: -12.4
+      keeps_pct: 32.1
+    needs: {}
+    luck_passes_pct: 10.7
+    years_alone: 7.9
+  idx-quarter-opener:
+    ledger: idx_quarter_opener
+    planned_pct: 9.2
+    fall_pct: 21.0
+    market: ^JKSE
+    beta: 0.36
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -10.6
+      keeps_pct: 24.9
+    - day: '2027-06-30'
+      ends_pct: -11.2
+      keeps_pct: 25.4
+    - day: '2027-12-31'
+      ends_pct: -9.9
+      keeps_pct: 21.5
+    needs: {}
+    luck_passes_pct: 10.5
+    years_alone: 24.1
+  us-winter-shield:
+    ledger: us_winter_shield
+    planned_pct: 2.9
+    fall_pct: 27.0
+    market: SPY
+    beta: 0.46
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -9.8
+      keeps_pct: 13.1
+    - day: '2027-06-30'
+      ends_pct: -11.1
+      keeps_pct: 14.2
+    - day: '2027-12-31'
+      ends_pct: -11.0
+      keeps_pct: 13.4
+    needs: {}
+    luck_passes_pct: 11.0
+    years_alone: 97.5
+  us-snapback-shield:
+    ledger: us_snapback_shield
+    planned_pct: 2.4
+    fall_pct: 27.0
+    market: SPY
+    beta: 0.42
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.3
+      keeps_pct: 11.9
+    - day: '2027-06-30'
+      ends_pct: -9.0
+      keeps_pct: 12.9
+    - day: '2027-12-31'
+      ends_pct: -8.9
+      keeps_pct: 12.2
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 100.2
+  crypto-team-fund-exit:
+    ledger: team_fund_exit
+    planned_pct: 6.0
+    fall_pct: 28.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -18.1
+      keeps_pct: 20.2
+    - day: '2027-06-30'
+      ends_pct: -20.7
+      keeps_pct: 19.6
+    - day: '2027-12-31'
+      ends_pct: -23.4
+      keeps_pct: 15.0
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 104.3
+  crypto-kickoff-short:
+    ledger: kickoff_short
+    planned_pct: 8.6
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.1
+      keeps_pct: 21.9
+    - day: '2027-06-30'
+      ends_pct: -9.1
+      keeps_pct: 21.9
+    - day: '2027-12-31'
+      ends_pct: -8.1
+      keeps_pct: 19.5
+    needs:
+      trades: 12
+    luck_passes_pct: 10.7
+    years_alone: 16.5
+  tw-sales-main:
+    ledger: tw_sales_main
+    planned_pct: 9.9
+    fall_pct: 77.0
+    market: ^TWII
+    beta: 0.9
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -18.0
+      keeps_pct: 27.8
+    - day: '2027-06-30'
+      ends_pct: -19.7
+      keeps_pct: 29.5
+    - day: '2027-12-31'
+      ends_pct: -18.1
+      keeps_pct: 28.1
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 38.8
+  tw-sales-tpex:
+    ledger: tw_sales_tpex
+    planned_pct: 1.3
+    fall_pct: 53.0
+    market: ^TWII
+    beta: 1.12
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -21.4
+      keeps_pct: 28.1
+    - day: '2027-06-30'
+      ends_pct: -24.9
+      keeps_pct: 30.0
+    - day: '2027-12-31'
+      ends_pct: -25.9
+      keeps_pct: 28.8
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 999.0
+  crypto-big-money-lean:
+    ledger: big_money_lean
+    planned_pct: 11.7
+    fall_pct: 26.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -22.3
+      keeps_pct: 31.2
+    - day: '2027-06-30'
+      ends_pct: -22.6
+      keeps_pct: 33.7
+    - day: '2027-12-31'
+      ends_pct: -20.1
+      keeps_pct: 32.5
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 37.8
+  crypto-upgrade-fade:
+    ledger: upgrade_fade
+    planned_pct: 5.3
+    fall_pct: 25.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -19.4
+      keeps_pct: 21.7
+    - day: '2027-06-30'
+      ends_pct: -19.6
+      keeps_pct: 25.2
+    - day: '2027-12-31'
+      ends_pct: -18.6
+      keeps_pct: 24.5
+    needs:
+      trades: 12
+    luck_passes_pct: 11.4
+    years_alone: 146.3
+  crypto-prize-fade:
+    ledger: prize_fade
+    planned_pct: 4.1
+    fall_pct: 27.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -22.5
+      keeps_pct: 29.1
+    - day: '2027-06-30'
+      ends_pct: -26.9
+      keeps_pct: 28.9
+    - day: '2027-12-31'
+      ends_pct: -30.4
+      keeps_pct: 24.9
+    needs:
+      trades: 12
+    luck_passes_pct: 11.3
+    years_alone: 267.9
+  us-filing-drift:
+    ledger: us_filing_drift
+    planned_pct: 6.5
+    fall_pct: 26.0
+    market: SPY
+    beta: 0.48
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.2
+      keeps_pct: 14.5
+    - day: '2027-06-30'
+      ends_pct: -9.0
+      keeps_pct: 16.1
+    - day: '2027-12-31'
+      ends_pct: -7.1
+      keeps_pct: 15.3
+    needs: {}
+    luck_passes_pct: 11.4
+    years_alone: 31.0
+  watched-winners:
+    ledger: watched_winners
+    planned_pct: 5.1
+    fall_pct: 21.0
+    market: SPY
+    beta: 0.35
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -12.0
+      keeps_pct: 22.8
+    - day: '2027-06-30'
+      ends_pct: -14.0
+      keeps_pct: 23.9
+    - day: '2027-12-31'
+      ends_pct: -13.9
+      keeps_pct: 21.0
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 63.4
+  us-auction-clock:
+    ledger: auction_clock
+    planned_pct: 3.0
+    fall_pct: 21.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -10.6
+      keeps_pct: 12.9
+    - day: '2027-06-30'
+      ends_pct: -11.5
+      keeps_pct: 14.9
+    - day: '2027-12-31'
+      ends_pct: -10.6
+      keeps_pct: 15.2
+    needs: {}
+    luck_passes_pct: 11.4
+    years_alone: 163.1
+  crowd-clock:
+    ledger: crowd_clock
+    planned_pct: 4.9
+    fall_pct: 32.0
+    market: SPY
+    beta: 0.49
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -11.2
+      keeps_pct: 18.2
+    - day: '2027-06-30'
+      ends_pct: -12.7
+      keeps_pct: 19.4
+    - day: '2027-12-31'
+      ends_pct: -11.7
+      keeps_pct: 18.2
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 84.7
+  crypto-shared-coin-account:
+    ledger: shared_coins
+    planned_pct: 7.4
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -4.2
+      keeps_pct: 8.0
+    - day: '2027-06-30'
+      ends_pct: -3.7
+      keeps_pct: 9.0
+    - day: '2027-12-31'
+      ends_pct: -1.0
+      keeps_pct: 8.6
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 7.2
+  crypto-big-money-lean-ban:
+    ledger: big_money_lean_ban
+    planned_pct: 12.8
+    fall_pct: 21.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -18.6
+      keeps_pct: 31.5
+    - day: '2027-06-30'
+      ends_pct: -17.5
+      keeps_pct: 37.8
+    - day: '2027-12-31'
+      ends_pct: -10.5
+      keeps_pct: 39.3
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 27.6
+  crypto-flow-book-v2-ban:
+    ledger: flow_v2_ban
+    planned_pct: 16.7
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -9.2
+      keeps_pct: 18.7
+    - day: '2027-06-30'
+      ends_pct: -7.5
+      keeps_pct: 20.2
+    - day: '2027-12-31'
+      ends_pct: -1.1
+      keeps_pct: 19.0
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 6.5
+  crypto-winner-picker-ban:
+    ledger: ml_picker_ban
+    planned_pct: 7.0
+    fall_pct: 18.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -15.1
+      keeps_pct: 29.1
+    - day: '2027-06-30'
+      ends_pct: -15.8
+      keeps_pct: 32.2
+    - day: '2027-12-31'
+      ends_pct: -11.8
+      keeps_pct: 32.8
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 41.9
+  us-pump-echo:
+    ledger: pump_echo
+    planned_pct: 18.9
+    fall_pct: 15.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -37.3
+      keeps_pct: 56.4
+    - day: '2027-06-30'
+      ends_pct: -42.7
+      keeps_pct: 65.2
+    - day: '2027-12-31'
+      ends_pct: -36.9
+      keeps_pct: 63.0
+    needs:
+      trades: 30
+    luck_passes_pct: 11.5
+    years_alone: 43.0
+  crypto-lean-okx:
+    ledger: lean_okx
+    planned_pct: 14.3
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -17.6
+      keeps_pct: 28.3
+    - day: '2027-06-30'
+      ends_pct: -17.5
+      keeps_pct: 31.2
+    - day: '2027-12-31'
+      ends_pct: -12.6
+      keeps_pct: 30.7
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 17.0
+  crypto-calm-bulls:
+    ledger: calm_bulls
+    planned_pct: 3.5
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -9.5
+      keeps_pct: 24.0
+    - day: '2027-06-30'
+      ends_pct: -11.1
+      keeps_pct: 22.4
+    - day: '2027-12-31'
+      ends_pct: -12.2
+      keeps_pct: 18.5
+    needs: {}
+    luck_passes_pct: 10.4
+    years_alone: 94.1
+  us-filing-drift-fast:
+    ledger: us_filing_drift_fast
+    planned_pct: 8.8
+    fall_pct: 40.0
+    market: SPY
+    beta: 0.45
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -9.1
+      keeps_pct: 18.0
+    - day: '2027-06-30'
+      ends_pct: -9.7
+      keeps_pct: 19.7
+    - day: '2027-12-31'
+      ends_pct: -7.0
+      keeps_pct: 17.7
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 18.0
+  us-filing-drift-fast-hedged:
+    ledger: us_filing_drift_fast_hedged
+    planned_pct: 10.8
+    fall_pct: 25.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.0
+      keeps_pct: 17.3
+    - day: '2027-06-30'
+      ends_pct: -8.0
+      keeps_pct: 18.7
+    - day: '2027-12-31'
+      ends_pct: -4.3
+      keeps_pct: 16.7
+    needs: {}
+    luck_passes_pct: 10.9
+    years_alone: 10.1
+  crypto-reopen-fade:
+    ledger: reopen_fade
+    planned_pct: 7.3
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -11.7
+      keeps_pct: 23.1
+    - day: '2027-06-30'
+      ends_pct: -13.5
+      keeps_pct: 24.3
+    - day: '2027-12-31'
+      ends_pct: -13.2
+      keeps_pct: 21.1
+    needs:
+      trades: 12
+    luck_passes_pct: 11.0
+    years_alone: 40.1
+  idx-nine-do-not-hold:
+    ledger: idx_ban
+    planned_pct: 15.1
+    fall_pct: 17.0
+    market: ^JKSE
+    beta: 0.29
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.1
+      keeps_pct: 23.0
+    - day: '2027-06-30'
+      ends_pct: -12.2
+      keeps_pct: 26.0
+    - day: '2027-12-31'
+      ends_pct: -6.2
+      keeps_pct: 23.7
+    needs: {}
+    luck_passes_pct: 11.1
+    years_alone: 5.9
+  idx-nine-books:
+    ledger: idx_nine
+    planned_pct: 11.7
+    fall_pct: 20.0
+    market: ^JKSE
+    beta: 0.4
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -12.9
+      keeps_pct: 21.3
+    - day: '2027-06-30'
+      ends_pct: -12.8
+      keeps_pct: 23.7
+    - day: '2027-12-31'
+      ends_pct: -8.4
+      keeps_pct: 21.8
+    needs: {}
+    luck_passes_pct: 10.8
+    years_alone: 10.3
+  tw-sales-publication:
+    ledger: tw_publication
+    planned_pct: 9.5
+    fall_pct: 38.0
+    market: ^TWII
+    beta: 0.76
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.2
+      keeps_pct: 20.7
+    - day: '2027-06-30'
+      ends_pct: -14.1
+      keeps_pct: 22.8
+    - day: '2027-12-31'
+      ends_pct: -11.1
+      keeps_pct: 21.7
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 24.8
+  crypto-weekend-snapback-exits:
+    ledger: weekend_snapback_exits
+    planned_pct: 4.3
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.0
+      keeps_pct: 19.8
+    - day: '2027-06-30'
+      ends_pct: -15.0
+      keeps_pct: 21.4
+    - day: '2027-12-31'
+      ends_pct: -14.4
+      keeps_pct: 20.4
+    needs:
+      weekends: 26
+    luck_passes_pct: 11.4
+    years_alone: 147.2
+  crypto-weekend-snapback-late:
+    ledger: weekend_snapback_late
+    planned_pct: 2.6
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -6.7
+      keeps_pct: 10.8
+    - day: '2027-06-30'
+      ends_pct: -7.8
+      keeps_pct: 11.5
+    - day: '2027-12-31'
+      ends_pct: -7.3
+      keeps_pct: 11.0
+    needs:
+      weekends: 26
+    luck_passes_pct: 11.1
+    years_alone: 79.0
+  us-nasdaq-day-book:
+    ledger: nq_day_book
+    planned_pct: 9.0
+    fall_pct: 15.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -7.1
+      keeps_pct: 12.8
+    - day: '2027-06-30'
+      ends_pct: -7.1
+      keeps_pct: 14.1
+    - day: '2027-12-31'
+      ends_pct: -4.7
+      keeps_pct: 12.2
+    needs: {}
+    luck_passes_pct: 11.0
+    years_alone: 11.0
+  crypto-coin-pick-book:
+    ledger: coin_pick_book
+    planned_pct: 11.6
+    fall_pct: 28.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -19.6
+      keeps_pct: 27.8
+    - day: '2027-06-30'
+      ends_pct: -21.0
+      keeps_pct: 32.5
+    - day: '2027-12-31'
+      ends_pct: -17.4
+      keeps_pct: 29.6
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 30.2
+  crypto-venue-fade-all:
+    ledger: venue_fade_all
+    planned_pct: 6.1
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -8.3
+      keeps_pct: 16.2
+    - day: '2027-06-30'
+      ends_pct: -8.7
+      keeps_pct: 16.5
+    - day: '2027-12-31'
+      ends_pct: -7.8
+      keeps_pct: 14.3
+    needs: {}
+    luck_passes_pct: 11.0
+    years_alone: 25.2
+  crypto-crash-net-all:
+    ledger: crash_net_all
+    planned_pct: 5.9
+    fall_pct: 67.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -5.4
+      keeps_pct: 13.4
+    - day: '2027-06-30'
+      ends_pct: -6.0
+      keeps_pct: 13.1
+    - day: '2027-12-31'
+      ends_pct: -5.0
+      keeps_pct: 10.8
+    needs: {}
+    note: 'Waits for crashes: also needs one real crash day (net filled in 5+ coins) before any real money'
+    luck_passes_pct: 10.7
+    years_alone: 13.9
+  idx-vote-early:
+    ledger: idx_vote_early
+    planned_pct: 17.2
+    fall_pct: 21.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.7
+      keeps_pct: 28.1
+    - day: '2027-06-30'
+      ends_pct: -12.7
+      keeps_pct: 29.8
+    - day: '2027-12-31'
+      ends_pct: -6.6
+      keeps_pct: 27.6
+    needs: {}
+    luck_passes_pct: 10.8
+    years_alone: 5.4
+  crypto-lean-all-exchanges:
+    ledger: lean_all
+    planned_pct: 9.8
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.7
+      keeps_pct: 21.3
+    - day: '2027-06-30'
+      ends_pct: -14.2
+      keeps_pct: 23.6
+    - day: '2027-12-31'
+      ends_pct: -11.2
+      keeps_pct: 22.0
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 22.8
+  crypto-gate-crowd-book:
+    ledger: gate_crowd
+    planned_pct: 7.5
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.0
+      keeps_pct: 25.5
+    - day: '2027-06-30'
+      ends_pct: -13.1
+      keeps_pct: 30.5
+    - day: '2027-12-31'
+      ends_pct: -7.5
+      keeps_pct: 32.4
+    needs: {}
+    luck_passes_pct: 11.2
+    years_alone: 45.3
+  us-filing-drift-fresh-hedged:
+    ledger: us_filing_drift_fresh_hedged
+    planned_pct: 10.9
+    fall_pct: 15.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -6.1
+      keeps_pct: 16.5
+    - day: '2027-06-30'
+      ends_pct: -6.1
+      keeps_pct: 17.0
+    - day: '2027-12-31'
+      ends_pct: -2.5
+      keeps_pct: 14.8
+    needs: {}
+    luck_passes_pct: 10.8
+    years_alone: 7.4
+  crypto-coin-desk:
+    ledger: coin_desk
+    planned_pct: 19.6
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -7.1
+      keeps_pct: 15.4
+    - day: '2027-06-30'
+      ends_pct: -4.4
+      keeps_pct: 18.4
+    - day: '2027-12-31'
+      ends_pct: 4.1
+      keeps_pct: 18.8
+    needs: {}
+    note: Also needs a Sharpe over 1 and not to be behind 56% Flow Book v2 and 44% Big Money Lean on 30 June 2027 (over 3 points behind drops it)
+    luck_passes_pct: 11.4
+    years_alone: 5.0
+  idx-vote-book-band:
+    ledger: idx_vote_band
+    planned_pct: 16.8
+    fall_pct: 22.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -13.8
+      keeps_pct: 28.8
+    - day: '2027-06-30'
+      ends_pct: -13.2
+      keeps_pct: 30.1
+    - day: '2027-12-31'
+      ends_pct: -8.0
+      keeps_pct: 27.8
+    needs: {}
+    note: Also needs a turnover of at most 80% of IDX Vote Book, One Session Sooner, and to be at most 3 points behind it, by 30 June 2027
+    luck_passes_pct: 10.7
+    years_alone: 5.4
+  idx-neural-six:
+    ledger: idx_neural_six
+    planned_pct: 20.3
+    fall_pct: 40.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -22.5
+      keeps_pct: 38.8
+    - day: '2027-06-30'
+      ends_pct: -22.3
+      keeps_pct: 41.4
+    - day: '2027-12-31'
+      ends_pct: -15.6
+      keeps_pct: 39.2
+    needs: {}
+    note: Also needs a turnover of at most two thirds of Neural Three's, and a fall no deeper, by 31 December 2027
+    luck_passes_pct: 11.1
+    years_alone: 11.1
+  idx-recovery-all:
+    ledger: idx_recovery
+    planned_pct: 8.2
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -7.8
+      keeps_pct: 17.8
+    - day: '2027-06-30'
+      ends_pct: -8.1
+      keeps_pct: 18.2
+    - day: '2027-12-31'
+      ends_pct: -6.1
+      keeps_pct: 15.1
+    needs: {}
+    note: 'Waits in cash: also needs two recoveries of the Jakarta market to have been traded, and a result over rupiah bills'
+    luck_passes_pct: 10.8
+    years_alone: 9.0
+  us-nasdaq-day-half:
+    ledger: nq_day_half
+    planned_pct: 4.7
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -4.0
+      keeps_pct: 8.7
+    - day: '2027-06-30'
+      ends_pct: -4.3
+      keeps_pct: 9.2
+    - day: '2027-12-31'
+      ends_pct: -3.2
+      keeps_pct: 7.8
+    needs: {}
+    note: Also needs real fills that cost at most 2 cents a share a side over 60 sessions
+    luck_passes_pct: 10.8
+    years_alone: 15.5
+  us-nasdaq-day-shares:
+    ledger: nq_day_shares
+    planned_pct: 7.7
+    fall_pct: 15.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -6.7
+      keeps_pct: 11.4
+    - day: '2027-06-30'
+      ends_pct: -6.7
+      keeps_pct: 12.5
+    - day: '2027-12-31'
+      ends_pct: -4.4
+      keeps_pct: 11.1
+    needs: {}
+    note: Also needs to be at most 3 points a year behind the Nasdaq Day Book on 31 December 2027
+    luck_passes_pct: 11.1
+    years_alone: 14.7
+  fx-fix-clock:
+    ledger: fix_clock
+    planned_pct: 0.9
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -1.5
+      keeps_pct: 2.0
+    - day: '2027-06-30'
+      ends_pct: -1.6
+      keeps_pct: 2.3
+    - day: '2027-12-31'
+      ends_pct: -1.2
+      keeps_pct: 2.2
+    needs: {}
+    note: Also needs a measured dollar-yen round trip, spread and commission, of at most 0.015% on 31 March 2027
+    luck_passes_pct: 11.5
+    years_alone: 29.0
+  us-desk:
+    ledger: us_desk
+    planned_pct: 13.7
+    fall_pct: 15.0
+    less_bills: true
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -5.8
+      keeps_pct: 15.6
+    - day: '2027-06-30'
+      ends_pct: -4.7
+      keeps_pct: 16.2
+    - day: '2027-12-31'
+      ends_pct: 0.5
+      keeps_pct: 14.6
+    needs: {}
+    note: Also needs 200 or more Report Day trades that average over +0.20% after costs by 30 June 2027
+    luck_passes_pct: 10.8
+    years_alone: 4.9
+  crypto-small-coin-carry-five:
+    ledger: small_coin_carry_five
+    planned_pct: 5.3
+    fall_pct: 15.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -3.2
+      keeps_pct: 5.4
+    - day: '2027-06-30'
+      ends_pct: -1.7
+      keeps_pct: 5.4
+    - day: '2027-12-31'
+      ends_pct: 0.8
+      keeps_pct: 5.1
+    needs: {}
+    note: Also needs to be level with or ahead of Small Coin Carry by 30 June 2027, and over Treasury bills for 2027
+    luck_passes_pct: 10.7
+    years_alone: 2.0
+  whole-plan:
+    ledger: whole_plan
+    planned_pct: 20.3
+    fall_pct: 30.0
+    less_bills: false
+    checks:
+    - day: '2027-03-31'
+      ends_pct: -7.3
+      keeps_pct: 18.2
+    - day: '2027-06-30'
+      ends_pct: -4.8
+      keeps_pct: 19.1
+    - day: '2027-12-31'
+      ends_pct: 3.4
+      keeps_pct: 18.4
+    needs: {}
+    note: 'Also needs US Desk and Nasdaq Day Half to pass their own checks: they carry most of the gain over the plan of round 22'
+    luck_passes_pct: 10.9
+    years_alone: 3.4

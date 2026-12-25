@@ -1,0 +1,27 @@
+ranked on the 1st of month 1 | gain a year 2.87 | one 31.9 1.87 14.7 two 35.7 2.03 12.0 | [['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 2 | gain a year 3.12 | one 31.6 1.85 14.7 two 35.7 2.03 12.0 | [['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 3 | gain a year 2.65 | one 32.2 1.87 14.7 two 35.7 2.03 12.0 | [['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 4 | gain a year 1.97 | one 33.0 1.88 14.7 two 35.7 2.03 12.0 | [['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 5 | gain a year 2.08 | one 32.9 1.86 14.7 two 35.7 2.03 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 6 | gain a year 2.36 | one 32.5 1.87 14.7 two 35.6 2.02 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt']]
+ranked on the 1st of month 7 | gain a year 1.85 | one 33.1 1.84 14.7 two 35.7 2.03 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt']]
+ranked on the 1st of month 8 | gain a year 1.39 | one 33.6 1.87 14.6 two 35.6 2.02 12.0 | [['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 9 | gain a year 1.5 | one 33.3 1.84 14.7 two 35.5 2.02 12.0 | [['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt']]
+ranked on the 1st of month 10 | gain a year 1.3 | one 33.8 1.85 14.7 two 35.7 2.03 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt']]
+ranked on the 1st of month 11 | gain a year 2.53 | one 32.3 1.88 14.7 two 35.7 2.03 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend', 'trend+vt']]
+ranked on the 1st of month 12 | gain a year 1.94 | one 33.1 1.93 14.7 two 35.6 2.02 12.0 | [['trend', 'trend+vt'], ['trend', 'trend+vt'], ['trend+vt', 'trend'], ['trend+vt', 'trend'], ['trend', 'trend+vt'], ['trend+vt', 'trend']]
+mean over the 12 pick days 2.13
+T_blind_t1.5 gain a year 3.06 t 2.42 one 31.5 two 35.5 1.96 11.5
+T_blind_top10 gain a year 1.73 t 1.73 one 30.4 two 32.7 1.96 16.1
+T_blind_top20 gain a year 2.88 t 2.71 one 30.4 two 34.2 2.01 14.1
+T_blind_allsigns gain a year 3.96 t 2.37 one 25.8 two 30.7 1.65 15.0
+T_grid10 gain a year 2.61 t 1.74 one 33.1 two 36.5 2.08 9.5
+T_v2 gain a year 2.49 t 2.17 one 38.8 two 42.2 2.42 11.4
+2022 33 facts kept
+2023 30 facts kept
+2024 30 facts kept
+2025 34 facts kept
+2026 37 facts kept
+rebuilt base against the lab's list: mean daily gross difference 0.0
+rebuilt base, one {'cagr': np.float64(31.9), 'sharpe': np.float64(1.87), 'dd': np.float64(14.7), 'vol': np.float64(15.4), 'nobest': np.float64(28.0), 'years': '22:+5.0 23:+35.0 24:+43.0 25:+48.3 26:+29.8'}
+rebuilt base, two {'cagr': np.float64(35.7), 'sharpe': np.float64(2.03), 'dd': np.float64(12.0), 'vol': np.float64(15.7), 'nobest': np.float64(30.9), 'years': '22:+10.0 23:+39.0 24:+47.0 25:+56.1 26:+27.9'}

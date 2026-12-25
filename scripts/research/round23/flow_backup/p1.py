@@ -1,0 +1,12 @@
+"""What would carry the crypto part beside the Flow Book: quick mixes of return series (not netted), equal swings from the past 120 days, judged by round 22's plan."""
+from p0 import *
+X = pd.read_parquet(D / "y1.parquet"); f = R["flowc"]; g = lambda k: X[k]["2022-01-15":]
+L2 = X["live: B+G and G on OKX"]["2023-11":], X["live: B+G and G on OKX|2x"]["2023-11":]; LY = X["same, Bybit crowd for B"]["2023-11":], X["same, Bybit crowd for B|2x"]["2023-11":]; FY = g("fade Bybit crowd"), g("fade Bybit crowd|2x"); B_ = {"fadeY": FY, "leanY": LY, "miner": (R["miner"].dropna(), R2["miner"].dropna()), "picker": (R["picker"].dropna(), R2["picker"].dropna()), "gate": (R["gate"].dropna(), R2["gate"].dropna())}
+for k, (a, b) in B_.items(): c = a["2022":].index.intersection(f.dropna().index); s = line(k, a["2022":], b["2022":]); print("     with Flow: daily", round(a[c].corr(f[c]), 2), "weekly", round(a[c].resample("W").sum().corr(f[c].resample("W").sum()), 2), "on Flow's worst 60 days", round(100 * a[c][f[c].nsmallest(60).index].mean(), 2), "% against", round(100 * f[c].nsmallest(60).mean(), 2))
+def mix(ks, tv=.15):
+    a, b = (pd.DataFrame({k: B_[k][i] for k in ks}) for i in (0, 1)); v = a.rolling(120, min_periods=60).std().shift(1); w = (1 / v).where(a.notna()); w = w.div(w.sum(axis=1), axis=0); x, y = (w * a).sum(axis=1), (w * b).sum(axis=1); k = (tv / 365 ** .5 / x.rolling(120, min_periods=60).std().shift(1)).clip(upper=2.); ok = k.notna(); return (x * k)[ok], (y * k)[ok]
+M_ = {"crowd (fadeY leanY)": ("fadeY", "leanY"), "+gate": ("fadeY", "leanY", "gate"), "+gate miner": ("fadeY", "leanY", "gate", "miner"), "all five": tuple(B_)}; menus = {}
+for i, (k, ks) in enumerate(M_.items()):
+    a, b = mix(ks); line(k + " at 15%", a, b); add(f"mix{i}", a, b, g=1.2); menus |= {f"mix{i} for lean": [f"mix{i}" if n == "lean_two" else n for n in M.N6], f"mix{i} for flow": [f"mix{i}" if n == "flowc" else n for n in M.N6]}
+add("leanY", *LY); add("fadeY", *FY); add("lean2h", *L2); menus |= {"lean2 (this span)": ["lean2h" if n == "lean_two" else n for n in M.N6], "leanY for lean": ["leanY" if n == "lean_two" else n for n in M.N6], "fadeY for lean": ["fadeY" if n == "lean_two" else n for n in M.N6]}
+q, T, D_ = judge(menus, fcs=(2.,)); print(T.loc[["flowc", "lean_two", "lean2h", "leanY", "fadeY"] + [f"mix{i}" for i in range(4)], ["years", "mean", "vol", "a", "b", "plan"]].round(3).to_string()); judge(menus, zero=("flowc",), fcs=(2.,), D=D_)

@@ -1,0 +1,54 @@
+cash in the model 0.04 | books (own money, bills in): mean, swings, plan %
+            years  mean   vol    a    b  plan
+pair_half     7.4   9.3   5.2  5.9  6.5   5.9
+pair_full     7.4  14.7  10.5  7.8  9.1   7.8
+pair_10       7.4  14.7  10.5  7.8  9.1   7.8
+mix_only     31.9   9.4   7.6  6.5  7.0   6.5
+china_only    7.4   7.9   5.8  5.2  4.3   4.3
+mix_funds    14.9   7.3   8.8  5.5  3.6   3.6
+weekly correlation with the six:
+            flowc  lean_two  vote_new1  three_new  engineA  fresh_d
+pair_half    0.02      0.08       0.01      -0.01     0.05     0.04
+pair_full    0.02      0.08       0.01      -0.01     0.05     0.04
+pair_10      0.02      0.08       0.01      -0.01     0.05     0.04
+mix_only     0.02      0.11       0.02      -0.02     0.09    -0.01
+china_only   0.01      0.01      -0.00       0.01    -0.02     0.08
+mix_funds    0.06      0.04       0.03      -0.03     0.18     0.02
+crypto 1x: six books: 44.4 a year, fall 8.6, plan 13.2, bad case 24.8, 2x costs 35.9
+   own money  pair_half   tested  38.5 fall 10.1 plan  11.8 bad 23.0 | added -0.8 | tested gain at equal swings -0.9 (-2.8 to 1.0) t -0.8
+   own money  pair_full   tested  40.1 fall 10.0 plan  12.3 bad 23.4 | added -0.4 | tested gain at equal swings -0.3 (-2.3 to 1.7) t -0.3
+   own money  pair_10     tested  40.2 fall 10.0 plan  12.2 bad 23.2 | added -0.4 | tested gain at equal swings -0.3 (-2.3 to 1.7) t -0.3
+   own money  mix_only    tested  38.8 fall 10.4 plan  11.9 bad 23.2 | added -0.8 | tested gain at equal swings -0.7 (-2.7 to 1.2) t -0.6
+   own money  china_only  tested  38.2 fall  9.7 plan  11.4 bad 23.0 | added -1.2 | tested gain at equal swings -1.3 (-3.2 to 0.5) t -1.2
+   own money  mix_funds   tested  39.2 fall 10.8 plan  11.3 bad 23.8 | added -1.6 | tested gain at equal swings -0.6 (-2.7 to 1.4) t -0.6
+   on top 0.2 pair_half   tested  45.8 fall  8.4 plan  13.6 bad 24.8 2x 37.0 | added +0.4 | gain +0.7 (-0.0 to 1.4) t 1.4
+   on top 0.4 pair_half   tested  47.2 fall  8.6 plan  14.0 bad 25.2 2x 38.1 | added +0.6 | gain +1.0 (-0.4 to 2.3) t 1.0
+   on top 0.8 pair_half   tested  50.1 fall  9.6 plan  14.7 bad 26.3 2x 40.2 | added +0.9 | gain +0.2 (-2.5 to 2.8) t 0.1
+   on top 0.2 pair_full   tested  47.2 fall  8.6 plan  14.0 bad 25.2 2x 38.1 | added +0.6 | gain +1.0 (-0.4 to 2.3) t 1.0
+   on top 0.4 pair_full   tested  50.1 fall  9.6 plan  14.8 bad 26.2 2x 40.2 | added +1.0 | gain +0.2 (-2.5 to 2.8) t 0.1
+   on top 0.8 pair_full   tested  55.8 fall 12.5 plan  16.2 bad 30.2 2x 44.3 | added +0.8 | gain -4.2 (-8.9 to 0.4) t -1.3
+   on top 0.2 mix_only    tested  46.2 fall  8.9 plan  13.7 bad 25.1 2x 37.3 | added +0.4 | gain +0.7 (-0.3 to 1.7) t 1.0
+   on top 0.4 mix_only    tested  48.0 fall  9.8 plan  14.2 bad 25.9 2x 38.7 | added +0.6 | gain +0.4 (-1.6 to 2.3) t 0.2
+   on top 0.8 mix_only    tested  51.6 fall 12.2 plan  15.1 bad 28.2 2x 41.4 | added +0.6 | gain -2.7 (-6.3 to 0.9) t -1.1
+   on top 0.2 mix_funds   tested  46.6 fall  9.3 plan  13.0 bad 25.6 2x 37.7 | added -0.5 | gain +0.7 (-0.5 to 1.9) t 0.9
+   on top 0.4 mix_funds   tested  48.8 fall 10.9 plan  12.8 bad 27.2 2x 39.5 | added -1.2 | gain +0.0 (-2.3 to 2.3) t -0.0
+   on top 0.8 mix_funds   tested  53.3 fall 14.3 plan  12.2 bad 31.8 2x 43.2 | added -2.8 | gain -4.0 (-8.0 to 0.2) t -1.6
+crypto 2x: six books: 61.1 a year, fall 9.6, plan 18.0, bad case 34.4, 2x costs 49.4
+   own money  pair_half   tested  54.7 fall 11.0 plan  16.4 bad 32.4 | added -0.8 | tested gain at equal swings -1.8 (-3.7 to -0.0) t -1.7
+   own money  pair_full   tested  56.4 fall 10.9 plan  17.0 bad 32.8 | added -0.4 | tested gain at equal swings -1.0 (-2.9 to 0.9) t -0.9
+   own money  pair_10     tested  56.4 fall 10.9 plan  17.0 bad 32.7 | added -0.3 | tested gain at equal swings -1.0 (-2.9 to 0.9) t -0.9
+   own money  mix_only    tested  55.2 fall 11.3 plan  16.6 bad 32.7 | added -0.7 | tested gain at equal swings -1.6 (-3.6 to 0.3) t -1.4
+   own money  china_only  tested  54.3 fall 10.6 plan  16.2 bad 32.4 | added -1.0 | tested gain at equal swings -2.1 (-3.9 to -0.3) t -2.0
+   own money  mix_funds   tested  55.5 fall 11.7 plan  16.0 bad 33.2 | added -1.6 | tested gain at equal swings -1.5 (-3.5 to 0.4) t -1.3
+   on top 0.2 pair_half   tested  62.5 fall  9.4 plan  18.4 bad 34.4 2x 50.5 | added +0.4 | gain +0.8 (0.1 to 1.4) t 1.6
+   on top 0.4 pair_half   tested  63.9 fall  9.6 plan  18.8 bad 34.6 2x 51.5 | added +0.7 | gain +1.3 (-0.1 to 2.6) t 1.3
+   on top 0.8 pair_half   tested  66.7 fall 10.6 plan  19.5 bad 35.4 2x 53.6 | added +1.1 | gain +1.2 (-1.5 to 3.8) t 0.7
+   on top 0.2 pair_full   tested  63.9 fall  9.6 plan  18.8 bad 34.7 2x 51.5 | added +0.7 | gain +1.3 (-0.1 to 2.6) t 1.3
+   on top 0.4 pair_full   tested  66.7 fall 10.6 plan  19.6 bad 35.4 2x 53.6 | added +1.2 | gain +1.2 (-1.5 to 3.8) t 0.7
+   on top 0.8 pair_full   tested  72.4 fall 13.0 plan  21.2 bad 38.2 2x 57.7 | added +1.5 | gain -1.9 (-6.8 to 2.8) t -0.5
+   on top 0.2 mix_only    tested  62.9 fall  9.8 plan  18.4 bad 34.6 2x 50.8 | added +0.3 | gain +0.9 (-0.1 to 1.8) t 1.2
+   on top 0.4 mix_only    tested  64.7 fall 10.8 plan  19.0 bad 35.2 2x 52.2 | added +0.7 | gain +1.0 (-1.0 to 2.9) t 0.7
+   on top 0.8 mix_only    tested  68.3 fall 13.1 plan  19.9 bad 37.0 2x 54.9 | added +0.8 | gain -1.0 (-4.7 to 2.7) t -0.4
+   on top 0.2 mix_funds   tested  63.2 fall 10.3 plan  17.8 bad 35.2 2x 51.2 | added -0.5 | gain +0.9 (-0.3 to 2.1) t 1.2
+   on top 0.4 mix_funds   tested  65.4 fall 11.8 plan  17.6 bad 36.4 2x 53.0 | added -1.1 | gain +0.7 (-1.5 to 3.0) t 0.5
+   on top 0.8 mix_funds   tested  69.9 fall 15.2 plan  17.2 bad 39.6 2x 56.6 | added -2.5 | gain -2.2 (-6.4 to 2.1) t -0.8

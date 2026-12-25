@@ -1,0 +1,27 @@
+ROUND 23 (10:00): the LSE Data allowance is used up until 08:00 local on 26 December. No LSE downloads today: work with what is on disk. LSE charges the one-minute rows it reads, not the rows it returns. Also: the scratch folder is shared, keep your files in your own subfolder and stop only your own process ids.
+
+== steady: base 16.9 / 20 / 0.00 | plans {'f_c': 15.8, 'l_c': 13.4, 'v_c': 13.9, 't_c': 17.4, 'engA_x': 16.9, 'desk_x': 14.9, 'dayh': 4.7, 'bills': 3.6}
+  half the edge 8.9 / 25 / 0.01 | crash every 5 years 15.5 / 23 / 0.00 | crash 1.5 times 16.5 / 24 / 0.00 | the same, bills not protected (loss may pass the exchange money) 16.5 / 24 / 0.00 | exchange 4% 16.4 / 20 / 0.00
+  every crash hits stocks 16.5 / 22 / 0.00 | and IDX and US lose 10% more that day 15.8 / 27 / 0.03 | means err together 16.9 / 20 / 0.01
+  round 22 corrected with that 10% 12.1 / 33 / 0.25
+  day half off in a March 2020 16.4 / 23 / 0.00 | day half planned from 2023-26 only 16.3 / 20 / 0.00 | from its last year 15.5 / 21 / 0.00 | nothing 14.9 / 21 / 0.00 | no day half 15.3 / 21 / 0.00
+  Flow nothing 13.4 / 21 / 0.00 | desk at cash 13.3 / 22 / 0.01 | desk and day half fail 11.4 / 23 / 0.01 | Flow cut like the others 15.7 / 20 / 0.00
+  half on exchanges / bills at 2.5% 16.7 / 20 / 0.00 | margin 50% overnight-style on the day half (31.9, 0.95) | small companies 100% (29.8, 0.88)
+
+== aggressive: base 21.7 / 30 / 0.07 | plans {'f_c': 15.8, 'l_c': 13.4, 'v_c': 13.9, 't_c': 17.4, 'engA_x': 16.9, 'desk_x': 14.9, 'dayh': 4.7, 'bills': 3.6}
+  half the edge 10.2 / 35 / 0.36 | crash every 5 years 19.0 / 35 / 0.27 | crash 1.5 times 21.1 / 35 / 0.25 | the same, bills not protected (loss may pass the exchange money) 20.8 / 39 / 0.71 | exchange 4% 21.0 / 30 / 0.08
+  every crash hits stocks 21.3 / 32 / 0.13 | and IDX and US lose 10% more that day 20.7 / 38 / 0.89 | means err together 21.6 / 31 / 0.05
+  round 22 corrected with that 10% 16.9 / 44 / 2.45
+  day half off in a March 2020 21.3 / 34 / 0.19 | day half planned from 2023-26 only 21.1 / 30 / 0.09 | from its last year 20.3 / 31 / 0.09 | nothing 19.7 / 31 / 0.10 | no day half 20.1 / 31 / 0.09
+  Flow nothing 14.0 / 32 / 0.14 | desk at cash 18.1 / 32 / 0.14 | desk and day half fail 16.3 / 33 / 0.20 | Flow cut like the others 19.0 / 31 / 0.10
+  half on exchanges / bills at 2.5% 21.5 / 30 / 0.07 | margin 50% overnight-style on the day half (31.9, 0.95) | small companies 100% (29.8, 0.88)
+
+== moonshot: base 23.7 / 34 / 0.16 | plans {'f_c': 15.8, 'l_c': 13.4, 'v_c': 13.9, 't_c': 17.4, 'engA_x': 16.9, 'desk_x': 14.9, 'dayh': 4.6, 'bills': 3.6}
+  half the edge 10.7 / 39 / 0.87 | crash every 5 years 20.6 / 39 / 0.68 | crash 1.5 times 22.8 / 40 / 0.68 | the same, bills not protected (loss may pass the exchange money) 22.6 / 44 / 1.69 | exchange 4% 22.8 / 34 / 0.18
+  every crash hits stocks 23.2 / 36 / 0.39 | and IDX and US lose 10% more that day 22.6 / 42 / 1.51 | means err together 23.5 / 34 / 0.23
+  round 22 corrected with that 10% 18.6 / 48 / 3.84
+  day half off in a March 2020 23.2 / 37 / 0.55 | day half planned from 2023-26 only 23.0 / 34 / 0.17 | from its last year 22.4 / 34 / 0.17 | nothing 21.7 / 35 / 0.21 | no day half 21.9 / 35 / 0.27
+  Flow nothing 14.9 / 36 / 0.34 | desk at cash 19.2 / 36 / 0.39 | desk and day half fail 17.4 / 37 / 0.53 | Flow cut like the others 20.6 / 34 / 0.18
+  half on exchanges / bills at 2.5% 23.6 / 34 / 0.16 | margin 50% overnight-style on the day half (58.9, 0.83) | small companies 100% (53.2, 0.66)
+
+crash loss at 1x, live book, % of the coin money: middle, 95%, most {'added': {0.5: 25.8, 0.95: 33.6, 1.0: 41.3}, 'net': {0.5: 21.7, 0.95: 29.4, 1.0: 35.5}} | 2x over what stands there (60%, less 3% of positions) 11.8 % of days; 2.25x over 70% 8.6 ; 1x over 50% 0.0

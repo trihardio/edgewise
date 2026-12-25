@@ -50,7 +50,7 @@ def live(monkeypatch, i):
     p = Panel(META[i])
     monkeypatch.setattr(sc, "perp_days", lambda v, sym, start: p.rows(p.perp[v], "hcq", sym, start))
     monkeypatch.setattr(sc, "spot_days", lambda v, sym, start: p.rows(p.spot[v], "cq", sym, start))
-    monkeypatch.setattr(sc, "stamps", p.stamps)
+    monkeypatch.setattr(sc, "stamps", lambda *a: p.stamps(*a))   # a plain function: the five-version account rebinds its names
     return p
 
 

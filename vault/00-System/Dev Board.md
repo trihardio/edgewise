@@ -81,11 +81,18 @@ tags: [system, dev]
 ## Next
 - [ ] Next rounds: a proposed map with a theme for rounds 23 to 26: [[2026-12-25 Map of the next rounds]]. Its six habits are in the `round` skill (D-251); the themes are not approved yet
 - [ ] Build the Report Vote Book (IDX, round 21) before the March 2027 reports.
+- [ ] Round 23 (D-252): read `scripts/research/round23/results/next.md` before planning round 24; `dropped.md` beside it holds what failed.
+- [x] Round 23: The Whole Plan adds up the six core accounts on paper (read only, D-252). Still open: one account that really trades all six together, which would also test evening-out and top-ups.
+- [ ] Round 23, before any real money: ask the broker for the margin on ten current small-company picks; at 100% the plan loses 0.1 to 0.7 points a year. Keep 8% of the US money free of margin.
+- [ ] Round 23: cut the paper menu to about 30 accounts, one per bet. Choosing one book per bet from the past made 2.6 points a year more at equal swings; the twins go first (`scripts/research/round23/one_account/`). Rassam decides.
+- [ ] Round 23: build the daily idx.id report reader for the weak-earnings warning before the March 2027 filing season; it could replace the planned Report Vote Book.
+- [ ] Round 23: run the frozen US Desk rule once on October to December 2026 when the SEC publishes that quarter (expected January 2027).
+- [ ] Round 23: any IDX rights issue on weak days lost 18% in 60 sessions (56 cases, t -5.2). Test it as a do-not-hold mark from the first notice.
 - [ ] Round 22, long shots not built (D-247): Strongest Few (Nasdaq, needs no ranking before 126 sessions of the same company), IDX Opening Range Break v4 (needs a change in the rule engine), Report Day and Report Week, Overlooked Results hedged, China Commodity Ranks, TruEV Early Bird, Neural Three on five weekdays. Numbers in [[2026-12-25 Strategies round 22]].
-- [ ] Round 22, first lead for the next round: put **both lean accounts in one account** on paper. The reviewer let it hold at 59.0% a year, Sharpe 2.65, worst fall 13.0% (moonshot size). Inside the portfolio at double size it added about 0.5 points a year, and Lean All Exchanges, which is on paper, took off about 0.5 (`scripts/research/round22/portfolio/report.md`).
-- [ ] Round 22: read `scripts/research/round22/results/next.md` before planning round 23: 127 ideas the labs and reviewers left untested. `dropped.md` beside it holds the 239 that failed.
+- [x] Done in round 23 (Coin Desk). Round 22, first lead for the next round: put **both lean accounts in one account** on paper. The reviewer let it hold at 59.0% a year, Sharpe 2.65, worst fall 13.0% (moonshot size). Inside the portfolio at double size it added about 0.5 points a year, and Lean All Exchanges, which is on paper, took off about 0.5 (`scripts/research/round22/portfolio/report.md`).
+- [x] Round 22: read `scripts/research/round22/results/next.md` before planning round 23: 127 ideas the labs and reviewers left untested. `dropped.md` beside it holds the 239 that failed.
 - [ ] Round 22: the Opening and Overnight Auction Pairs and the Echo Book need pre-market prices and real auction fills every morning; no free source was found.
-- [ ] Round 22: Big Money Lean trades every coin to its exact target each day. A band the size of the costs turned 29.5% a year into 40.6% at doubled costs (`flow_book.trade_to`); test it on a copy beside the live account.
+- [x] Done in round 23 (Coin Desk trades with a cost-sized gap). Round 22: Big Money Lean trades every coin to its exact target each day. A band the size of the costs turned 29.5% a year into 40.6% at doubled costs (`flow_book.trade_to`); test it on a copy beside the live account.
 - [ ] Round 22: Unlock Jump Short as the average of its 80 versions made 16.0% a year against 8.2% for the January pick, not proven (t 1.5). A copy beside the live account would settle it.
 - [ ] Round 22: `flow_book.MIN_COINS` lets a day trade with up to 5% of the coins unread; on 23 December that cost about $28. Retry the missing coins before trading.
 - [ ] 31 March 2027, with the ML refit: train Filing Drift again on the table with the dead companies in and without the input `m_turn` (`scripts/research/round22/review_us_dead/build.py`, `fit.py`). The live code still uses round 20's models.
@@ -169,6 +176,7 @@ tags: [system, dev]
 
 
 ## Done
+- [x] Round 23 (2026-12-25, D-252): 16 labs, 26 claims reviewed; nine paper accounts and The Whole Plan; pass and drop lines on every account; weak-earnings warning for IDX stocks. [[2026-12-25 Strategies round 23]]
 - [x] 2026-12-25: Bar replay starts wherever you press, also on a drawn line or with a drawing tool chosen (D-250)
 - [x] Videos of every loading and waiting animation, 2026-12-25: seven clips and one with all of them (3.5 minutes), in `Lemma animations` in Rassam's Movies folder, not in the repo. Filmed from the real components on a separate page; no app file changed
 - [x] Every strategy in a drop-down with a search box, a picture while the scan runs, and the faults two hunts through every screen and two reviews found (D-250), 2026-12-25: gold and USDJPY sizes in Plan, decimal commas, replay that showed the future, market holidays, tested strategies called untested, run times in the Desk history

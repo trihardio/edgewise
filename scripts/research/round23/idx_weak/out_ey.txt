@@ -1,0 +1,43 @@
+7221 reports {2019: 363, 2020: 595, 2021: 1007, 2022: 1059, 2023: 1013, 2024: 812, 2025: 1040, 2026: 1332} cut between losers and the rest: 20% yield by year {2019: 0.002, 2020: -0.029, 2021: -0.012, 2022: 0.0, 2023: 0.002, 2024: 0.002, 2025: 0.0, 2026: -0.003} share of losses in the lowest fifth 0.89
+rescue flagged share of the pool-days since 2021 0.036
+events flagged share of the pool-days since 2021 0.044
+trend flagged share of the pool-days since 2021 0.036
+leaders10 flagged share of the pool-days since 2021 0.036
+leaders5 flagged share of the pool-days since 2021 0.036
+neural10 flagged share of the pool-days since 2021 0.036
+neural3 flagged share of the pool-days since 2021 0.036
+vote flagged share of the pool-days since 2021 0.036
+opener flagged share of the pool-days since 2021 0.036
+  rescue                          28.4 to  36.5 (+8.1) Sh 1.42 to 1.69 fall 31.1 to 31.0 t +2.0 | +5.8 +23.2 +1.3 +0.7 +8.7 -2.4
+  events                          30.8 to  33.1 (+2.3) Sh 2.01 to 2.21 fall 30.0 to 23.1 t +1.5 | +0.0 +0.0 -0.1 +0.0 -0.4 +8.9
+  trend                           26.3 to  32.6 (+6.3) Sh 1.31 to 1.41 fall 22.9 to 29.0 t +2.1 | +2.0 +2.5 +5.7 +7.5 +13.9 +0.7
+  leaders10                       89.4 to  89.2 (-0.2) Sh 2.95 to 2.88 fall 23.0 to 24.1 t +0.0 | -7.7 +0.6 +0.7 -13.1 +10.9 +8.7
+  leaders5                        92.0 to 127.5 (+35.5) Sh 2.20 to 2.67 fall 39.2 to 41.5 t +2.6 | +104.5 +3.4 -6.2 +8.3 -6.9 -0.3
+  neural10                        37.5 to  40.7 (+3.1) Sh 1.75 to 1.81 fall 27.3 to 24.2 t +1.0 | +14.3 +4.1 +0.8 +0.0 -4.4 -0.5
+  neural3                         56.5 to  56.8 (+0.4) Sh 1.38 to 1.39 fall 42.7 to 43.5 t +0.0 | -3.5 -0.0 -11.6 -0.9 -4.4 +21.9
+  vote                            66.3 to  67.7 (+1.4) Sh 2.99 to 3.03 fall 22.2 to 22.1 t +0.8 | +2.7 +1.5 -1.1 -3.3 +2.0 +3.3
+  opener                          16.4 to  20.0 (+3.6) Sh 0.99 to 1.16 fall 16.9 to 18.4 t +1.2 | +2.0 +0.8 +0.9 +13.5 +8.2 -7.1
+== nine
+  vote of 15                      48.7 to  54.9 (+6.2) Sh 2.85 to 3.08 fall 16.3 to 14.6 t +3.2 | +13.3 +4.0 -1.1 +1.4 +3.1 +3.7
+  no new purchase only            48.7 to  51.4 (+2.7) Sh 2.85 to 2.95 fall 16.3 to 15.4 t +2.0 | -0.2 +2.7 +0.3 +3.1 +2.6 +2.1
+  three sessions late             48.7 to  54.3 (+5.6) Sh 2.85 to 3.06 fall 16.3 to 14.9 t +3.1 | +12.7 +4.4 -0.9 +0.1 +2.7 +3.1
+  2x costs                        39.5 to  44.7 (+5.3) Sh 2.37 to 2.59 fall 19.0 to 16.3 t +3.0 | +13.0 +5.1 -2.2 +1.2 +1.2 +3.9
+  on top of the live list         53.7 to  58.5 (+4.7) Sh 3.06 to 3.23 fall 14.7 to 16.3 t +2.4 | +13.3 +3.8 -1.7 -1.7 +7.8 -3.3
+  on top, 2x costs                44.2 to  48.5 (+4.4) Sh 2.60 to 2.77 fall 15.7 to 17.2 t +2.3 | +13.0 +3.7 -1.9 -2.1 +8.2 -3.0
+  each version, points a year: {'0.1|20': np.float32(2.5), '0.1|40': np.float32(3.7), '0.1|60': np.float32(3.4), '0.1|90': np.float32(2.6), '0.1|0': np.float32(5.0), '0.2|20': np.float32(2.9), '0.2|40': np.float32(4.3), '0.2|60': np.float32(6.0), '0.2|90': np.float32(5.0), '0.2|0': np.float32(6.9), '0.3|20': np.float32(4.8), '0.3|40': np.float32(10.0), '0.3|60': np.float32(11.5), '0.3|90': np.float32(9.9), '0.3|0': np.float32(14.3)}
+  picks {2022: '0.3|60', 2023: '0.3|60', 2024: '0.3|0', 2025: '0.2|90', 2026: '0.1|0'}
+  picked each January, from 2022  42.9 to  43.5 (+0.6) Sh 2.72 to 2.76 fall 16.3 to 15.3 t +0.3 | +6.3 -3.2 -3.4 +1.6 +0.8
+  vote, from 2022                 42.9 to  46.1 (+3.2) Sh 2.72 to 2.83 fall 16.3 to 14.6 t +2.0 | +4.0 -1.1 +1.4 +3.1 +3.7
+  twins 40: gain mean +4.1 sd 2.6 best +10.1, Sharpe mean +0.18 best +0.39; vote beats 78% on return, 62% on Sharpe
+== eight, without Leaders Five
+  vote of 15                      43.5 to  47.0 (+3.5) Sh 2.72 to 2.85 fall 14.8 to 15.0 t +2.2 | +1.9 +4.1 -0.4 +0.6 +4.3 +4.2
+  no new purchase only            43.5 to  46.6 (+3.1) Sh 2.72 to 2.84 fall 14.8 to 14.5 t +2.8 | +0.2 +2.6 +1.2 +0.8 +5.8 +2.4
+  three sessions late             43.5 to  47.0 (+3.5) Sh 2.72 to 2.85 fall 14.8 to 15.0 t +2.2 | +3.5 +4.2 -0.2 -0.4 +4.1 +3.6
+  2x costs                        34.7 to  37.6 (+2.8) Sh 2.24 to 2.37 fall 18.5 to 17.0 t +1.9 | +1.4 +4.6 -1.6 +0.3 +3.3 +4.4
+  on top of the live list         46.9 to  49.1 (+2.2) Sh 2.87 to 2.94 fall 14.8 to 15.0 t +1.3 | +1.9 +3.8 -1.2 -1.9 +9.1 -2.9
+  on top, 2x costs                38.0 to  39.8 (+1.8) Sh 2.41 to 2.47 fall 16.6 to 16.0 t +1.1 | +1.4 +3.3 -1.5 -2.3 +9.5 -2.6
+  each version, points a year: {'0.1|20': np.float32(-0.3), '0.1|40': np.float32(1.0), '0.1|60': np.float32(0.7), '0.1|90': np.float32(0.3), '0.1|0': np.float32(2.4), '0.2|20': np.float32(0.3), '0.2|40': np.float32(1.6), '0.2|60': np.float32(3.4), '0.2|90': np.float32(2.9), '0.2|0': np.float32(4.5), '0.3|20': np.float32(2.5), '0.3|40': np.float32(7.4), '0.3|60': np.float32(8.1), '0.3|90': np.float32(6.5), '0.3|0': np.float32(9.8)}
+  picks {2022: '0.3|60', 2023: '0.3|60', 2024: '0.3|0', 2025: '0.3|0', 2026: '0.3|0'}
+  picked each January, from 2022  37.8 to  42.8 (+4.9) Sh 2.56 to 2.75 fall 14.8 to 14.8 t +1.6 | +6.9 -1.2 -2.1 +6.5 +7.4
+  vote, from 2022                 37.8 to  41.4 (+3.5) Sh 2.56 to 2.70 fall 14.8 to 13.1 t +2.3 | +4.1 -0.4 +0.6 +4.3 +4.2
+  twins 40: gain mean +1.0 sd 2.2 best +5.8, Sharpe mean +0.05 best +0.26; vote beats 90% on return, 78% on Sharpe

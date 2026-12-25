@@ -1,0 +1,49 @@
+ROUND 23, all builders and checkers (09:15): the scratch folder is shared. Keep your files in your own subfolder, stop only your own process ids, never pkill by file name. A run of live.py there around 09:11 may have been stopped or its files replaced: run it again if you used it.
+heavy: 2 jobs are running, waiting for a turn
+desk against its reviewer's file: biggest day gap 0.000000 days 4005
+v_new against its reviewer's file: biggest day gap 0.007822 days 5832
+t_new against its reviewer's file: biggest day gap 0.000000 days 5832
+
+year by year, old file of round 22 against this round's old form (same rule)
+flowc {2022: 9, 2023: 27, 2024: 43, 2025: 63, 2026: 39} | f_old {2022: 17, 2023: 59, 2024: 40, 2025: 57, 2026: 33} | corr at -1, 0, +1 days [-0.01, 0.74, 0.14]
+lean_two {2024: 10, 2025: 57, 2026: 80} | l_old {2024: 8, 2025: 59, 2026: 89} | corr at -1, 0, +1 days [-0.01, 0.93, -0.01]
+vote_new1 {2022: 5, 2023: 18, 2024: 25, 2025: 213, 2026: 25} | v_old {2022: 6, 2023: 19, 2024: 28, 2025: 218, 2026: 29} | corr at -1, 0, +1 days [0.15, 1.0, 0.15]
+three_new {2022: 56, 2023: 18, 2024: 10, 2025: 316, 2026: 40} | t_old {2022: 56, 2023: 17, 2024: 10, 2025: 316, 2026: 40} | corr at -1, 0, +1 days [0.07, 1.0, 0.07]
+fresh_d {2022: 29, 2023: 33, 2024: 41, 2025: 49, 2026: 34} | fd_old {2022: 33, 2023: 22, 2024: 28, 2025: 28, 2026: 26} | corr at -1, 0, +1 days [0.02, 0.79, 0.05]
+f_net {2022: 18, 2023: 56, 2024: 45, 2025: 59, 2026: 31} vs f_old {2022: 17, 2023: 59, 2024: 40, 2025: 57, 2026: 33} corr 0.99
+l_net {2024: 9, 2025: 72, 2026: 98} vs l_old {2024: 8, 2025: 59, 2026: 89} corr 0.99
+f_chain {2022: 18, 2023: 56, 2024: 40, 2025: 55, 2026: 26} vs f_net {2022: 18, 2023: 56, 2024: 45, 2025: 59, 2026: 31} corr 0.98
+v_new {2022: 9, 2023: 16, 2024: 27, 2025: 197, 2026: 35} vs v_old {2022: 6, 2023: 19, 2024: 28, 2025: 218, 2026: 29} corr 0.98
+t_new {2022: 35, 2023: 29, 2024: 17, 2025: 228, 2026: 51} vs t_old {2022: 56, 2023: 17, 2024: 10, 2025: 316, 2026: 40} corr 0.94
+desk_new {2022: 47, 2023: 34, 2024: 34, 2025: 31, 2026: 39} vs fd_old {2022: 33, 2023: 22, 2024: 28, 2025: 28, 2026: 26} corr 0.9
+desk_new {2022: 47, 2023: 34, 2024: 34, 2025: 31, 2026: 39} vs desk {2022: 48, 2023: 34, 2024: 33, 2025: 28, 2026: 38} corr 0.99
+
+== steady: biggest weight gap to accounts.json 0.0000, day half cut on 0.3% of weekdays, mean 1.0; daily gap to the lab's file 0.00000
+  lab  {'yr': np.float64(53.6), 'sr': np.float64(4.73), 'dd': np.float64(6.1), 'wm': np.float64(-1.8), 'exbest': np.float64(42.3), 'years': '+37 +42 +39 +107 +47'} 
+  mine {'yr': np.float64(53.6), 'sr': np.float64(4.73), 'dd': np.float64(6.1), 'wm': np.float64(-1.8), 'exbest': np.float64(42.3), 'years': '+37 +42 +39 +107 +47'} 
+  2x   {'yr': np.float64(44.7), 'sr': np.float64(4.08), 'dd': np.float64(6.2), 'wm': np.float64(-2.5), 'exbest': np.float64(34.6), 'years': '+29 +35 +32 +92 +39'} 
+  paid monthly 53.5 
+  six as they run {'yr': np.float64(43.5), 'sr': np.float64(4.02), 'dd': np.float64(6.8), 'wm': np.float64(-2.3), 'exbest': np.float64(31.2), 'years': '+22 +33 +29 +104 +39'} 
+  round 22 {'yr': np.float64(44.3), 'sr': np.float64(4.14), 'dd': np.float64(7.8), 'wm': np.float64(-2.0), 'exbest': np.float64(30.7), 'years': '+18 +29 +34 +112 +40'}
+  weights moved by random future data: 0.0
+  green {'day': 60.4, 'run_day': 9, 'week': 74.4, 'run_week': 4, 'month': 88.1, 'run_month': 2, 'weekday': 60.7, 'weekend': 59.5}
+
+== aggressive: biggest weight gap to accounts.json 0.0000, day half cut on 0.3% of weekdays, mean 1.0; daily gap to the lab's file 0.00000
+  lab  {'yr': np.float64(74.3), 'sr': np.float64(4.6), 'dd': np.float64(6.7), 'wm': np.float64(-3.0), 'exbest': np.float64(59.9), 'years': '+41 +63 +53 +144 +80'} 
+  mine {'yr': np.float64(74.3), 'sr': np.float64(4.6), 'dd': np.float64(6.7), 'wm': np.float64(-3.0), 'exbest': np.float64(59.9), 'years': '+41 +63 +53 +144 +80'} 
+  2x   {'yr': np.float64(62.1), 'sr': np.float64(4.01), 'dd': np.float64(6.9), 'wm': np.float64(-3.8), 'exbest': np.float64(49.4), 'years': '+32 +52 +44 +123 +68'} 
+  paid monthly 73.5 
+  six as they run {'yr': np.float64(62.3), 'sr': np.float64(3.99), 'dd': np.float64(7.9), 'wm': np.float64(-3.7), 'exbest': np.float64(47.8), 'years': '+25 +55 +41 +134 +68'} 
+  round 22 {'yr': np.float64(61.1), 'sr': np.float64(4.06), 'dd': np.float64(9.6), 'wm': np.float64(-3.4), 'exbest': np.float64(44.7), 'years': '+20 +37 +49 +145 +74'}
+  weights moved by random future data: 0.0
+  green {'day': 60.1, 'run_day': 9, 'week': 74.8, 'run_week': 4, 'month': 91.5, 'run_month': 1, 'weekday': 60.3, 'weekend': 59.3}
+
+== moonshot: biggest weight gap to accounts.json 0.0000, day half cut on 18.2% of weekdays, mean 0.96; daily gap to the lab's file 0.00000
+  lab  {'yr': np.float64(84.2), 'sr': np.float64(4.52), 'dd': np.float64(7.2), 'wm': np.float64(-3.3), 'exbest': np.float64(68.7), 'years': '+45 +73 +61 +160 +93'} 
+  mine {'yr': np.float64(84.2), 'sr': np.float64(4.52), 'dd': np.float64(7.2), 'wm': np.float64(-3.3), 'exbest': np.float64(68.7), 'years': '+45 +73 +61 +160 +93'} 
+  2x   {'yr': np.float64(69.9), 'sr': np.float64(3.93), 'dd': np.float64(7.6), 'wm': np.float64(-4.2), 'exbest': np.float64(56.3), 'years': '+34 +60 +50 +136 +79'} 
+  paid monthly 83.0 
+  six as they run {'yr': np.float64(70.6), 'sr': np.float64(3.95), 'dd': np.float64(7.7), 'wm': np.float64(-4.3), 'exbest': np.float64(55.0), 'years': '+28 +64 +47 +148 +80'} 
+  round 22 {'yr': np.float64(69.6), 'sr': np.float64(4.04), 'dd': np.float64(9.4), 'wm': np.float64(-3.9), 'exbest': np.float64(51.6), 'years': '+22 +43 +57 +163 +87'}
+  weights moved by random future data: 0.0
+  green {'day': 60.1, 'run_day': 9, 'week': 72.9, 'run_week': 4, 'month': 91.5, 'run_month': 1, 'weekday': 60.5, 'weekend': 59.1}

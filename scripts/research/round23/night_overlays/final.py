@@ -1,0 +1,13 @@
+"""Writes returns_overlooked_third_on_margin.csv (what the overlay adds, a share of the US money, after financing) and the account with and without it; prints the numbers of the report."""
+import sys; sys.dont_write_bytecode=True
+from over import *
+z=1/3; F={c:make("over5",z,cost=c,dayfirst=.1,careful=1) for c in (1.,2.)}; m=(yr>=2016)&(np.arange(T)<LAST_T); own={c:make("over5",1.,cost=c,careful=1,spread=0.,cap=9.) for c in (1.,2.)}
+def full(x,n):
+    r=pd.Series(x[m],DI[m]); e=(1+r).cumprod(); y=len(r)/252; g=lambda f:(r+1).groupby(r.index.to_period(f)).prod()-1; print(n,"year %.1f sharpe %.2f fall %.1f"%(100*(e.iloc[-1]**(1/y)-1),r.mean()/r.std()*252**.5,100*(1-e/e.cummax().clip(lower=1)).max()),"| green d/w/m",*[round(100*float((q[q!=0]>0).mean())) for q in (r,g("W"),g("M"))],"worst day",round(100*r.min(),2),"| exbest",round(100*((1+r[r.index.year!=g("Y").idxmax().year]).prod()**(252/(r.index.year!=g("Y").idxmax().year).sum())-1),1),"|",*[round(100*v,1) for v in g("Y")]); return r
+r=full(F[1.]["ret"],"overlay, share of the US money 1x"); full(F[2.]["ret"],"2x"); q=F[1.]; print("stocks mean/max",q["L"][m].mean().round(3),q["L"][m].max().round(2),"borrowed mean",q["bor"][m].mean().round(3),"cut on % days",(100*(q["k"][m]<.999).mean()).round(1))
+for y0 in (2016,2022): k=m&(yr>=y0); print("per dollar in stocks a year since",y0,round(252e2*q["ret"][k].mean()/q["L"][k].mean(),1))
+en=fr("round22/review_refill/returns_engine_a_one_account.csv"); dk=US.desk_new_1.reindex(DI).fillna(0).values; us=WE*en+WD*dk; full(us,"US account without"); full(us+q["ret"],"US account with"); dk2=US.desk_new_2.reindex(DI).fillna(0).values; full(WE*en+WD*dk2,"2x without"); full(WE*en+WD*dk2+F[2.]["ret"],"2x with")
+pd.DataFrame(dict(date=DI[m].strftime("%Y-%m-%d"),ret=r.values.round(8))).to_csv(O/"returns_overlooked_third_on_margin.csv",index=False); pd.DataFrame(dict(date=DI[m].strftime("%Y-%m-%d"),ret=(us+q["ret"])[m].round(8))).to_csv(O/"returns_us_account_with_overlooked.csv",index=False)
+j=np.load(O/"data/luck.npz"); ro=[float(make("over5",z,dayfirst=.1,shuffle=i)["ret"][m].mean()*252e2) for i in range(20)]; print("same exposure, shuffled rank: mean %.2f best %.2f against %.2f (auction cost)"%(np.mean(ro),max(ro),make("over5",z,dayfirst=.1,auc=1)["ret"][m].mean()*252e2))
+for lag in (0,):
+    b=pd.Series(np.where(m,q["ret"],0),DI); w=b["2016":].resample("W").sum(); d=pd.Series(dk,DI)["2016":].resample("W").sum(); print("weekly link with the desk",round(w.corr(d),2),"SPY",round(w.corr(pd.Series(spy,DI)["2016":].resample("W").sum()),2),"IWM",round(w.corr(pd.Series(iwm,DI)["2016":].resample("W").sum()),2))

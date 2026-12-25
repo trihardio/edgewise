@@ -1,0 +1,20 @@
+heavy: 2 jobs are running, waiting for a turn
+                                       episodes  mean %  won %  a year  Sharpe
+most fallen of the 30 biggest 0.25 10      64.0    2.19  59.38    7.70    0.40
+dividend payers               0.25 20      43.0    2.06  62.79    4.70    0.38
+                                   40      29.0    3.24  65.52    4.67    0.36
+                                   10      64.0    1.06  64.06    4.03    0.34
+                              0.30 60      34.0    2.85  58.82    5.26    0.33
+                              0.15 60       9.0    5.08  66.67    2.87    0.27
+                              0.10 40       6.0    6.87  66.67    2.32    0.27
+most fallen of the 30 biggest 0.15 20      13.0    7.48  69.23    4.17    0.27
+dividend payers               0.15 20      13.0    3.72  69.23    2.36    0.26
+                              0.20 20      21.0    2.01  57.14    2.55    0.25
+                              0.15 40       9.0    4.83  66.67    2.39    0.24
+                              0.20 40      16.0    2.51  62.50    2.50    0.22
+versions 60 above zero 42                                mean %  a year  Sharpe
+dividend payers                  2.30    2.23    0.20
+most fallen of the 30 biggest    0.81    0.14    0.02
+most traded                      0.71    0.49    0.04
+picked each January: over bills -0.4 a year, Sharpe -0.02 | -0 -10 -0 -0 -15 +6 -20 -2 +9 +2 +6 -1 +19
+mean of all: over bills -0.4 a year, Sharpe -0.03 | +2 +2 +5 +1 -4 -2 -22 -0 +3 +2 +0 +8 +1

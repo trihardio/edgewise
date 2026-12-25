@@ -1,0 +1,4 @@
+"""Adds the session reports (accepted 09:00 to 15:30, bought at that close) to the fetch list -> data/fetch_sess.parquet"""
+from rdlib import *
+E = cand(); ls = set(pd.read_parquet(H.parents[1] / "round22/ndx_stocks_in_play/data/pairs.parquet", columns=["symbol"]).symbol); q = E[E.pm & (E.mn < 930) & (E.mc >= 5e8) & (E.hsc < .005) & (E.px >= 2) & (E.age < 3) & (E.e0 > 0) & (E.e0 < T - 1) & ((E.z > .95) | (E.s > .98) | (E.g > .98))].copy()
+q["d0"] = days[q.e0]; q["day"] = days[q.e0 + 1]; q["ls"] = q.sym.astype(str).str.replace("-", ".", regex=False); q = q[(q.day >= "2017-01-05")]; print("same day as acceptance", (q.d0 == q.et.dt.normalize()).mean(), len(q), q.ls.isin(ls).sum(), "after Feb 2026", (q.day >= "2026-03-01").sum()); q[q.ls.isin(ls)][["row", "j", "e0", "d0", "day", "ls", "et", "mn", "eve", "late", "z", "s", "g", "mc", "hsc"]].to_parquet(H / "data/fetch_sess.parquet")

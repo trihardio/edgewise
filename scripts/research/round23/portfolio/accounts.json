@@ -1,0 +1,104 @@
+{
+ "steady": {
+  "money": {
+   "coins": 0.346,
+   "idx": 0.282,
+   "us": 0.372
+  },
+  "units": {
+   "f_net": 0.1998,
+   "l_net": 0.146,
+   "v_new": 0.1688,
+   "t_new": 0.1131,
+   "engineA": 0.0801,
+   "desk_new": 0.2922,
+   "dayh": 0.3723
+  },
+  "coin_size": 1.0,
+  "us_size": 1.0,
+  "kept_on_exchanges": 0.5,
+  "total": 1.0,
+  "rupiah_a_year": 61.9,
+  "if_rupiah_falls_20": -5.6,
+  "half_the_edge": {
+   "yr": 10.7,
+   "bad": 23.0,
+   "half": 0.0
+  },
+  "monthly_paid": 46.8,
+  "free": 46.7,
+  "crash_loss": 7.7,
+  "crash_loss_added": 9.5,
+  "margin_most": 0.75,
+  "day_half_cut": 0.3,
+  "smallest_vote_usd": 32228
+ },
+ "aggressive": {
+  "money": {
+   "coins": 0.346,
+   "idx": 0.282,
+   "us": 0.372
+  },
+  "units": {
+   "f_net": 0.3996,
+   "l_net": 0.292,
+   "v_new": 0.1688,
+   "t_new": 0.1131,
+   "engineA": 0.0801,
+   "desk_new": 0.2922,
+   "dayh": 0.3723
+  },
+  "coin_size": 2.0,
+  "us_size": 1.0,
+  "kept_on_exchanges": 0.6,
+  "total": 1.35,
+  "rupiah_a_year": 83.7,
+  "if_rupiah_falls_20": -5.6,
+  "half_the_edge": {
+   "yr": 12.4,
+   "bad": 33.1,
+   "half": 0.2
+  },
+  "monthly_paid": 66.4,
+  "free": 67.0,
+  "crash_loss": 15.3,
+  "crash_loss_added": 18.9,
+  "margin_most": 0.75,
+  "day_half_cut": 0.3,
+  "smallest_vote_usd": 32228
+ },
+ "moonshot": {
+  "money": {
+   "coins": 0.346,
+   "idx": 0.282,
+   "us": 0.372
+  },
+  "units": {
+   "f_net": 0.4495,
+   "l_net": 0.3285,
+   "v_new": 0.1688,
+   "t_new": 0.1131,
+   "engineA": 0.1001,
+   "desk_new": 0.3653,
+   "dayh": 0.3723
+  },
+  "coin_size": 2.25,
+  "us_size": 1.25,
+  "kept_on_exchanges": 0.7,
+  "total": 1.53,
+  "rupiah_a_year": 94.2,
+  "if_rupiah_falls_20": -5.6,
+  "half_the_edge": {
+   "yr": 12.9,
+   "bad": 37.4,
+   "half": 0.7
+  },
+  "monthly_paid": 75.8,
+  "free": 76.7,
+  "crash_loss": 17.2,
+  "crash_loss_added": 21.3,
+  "margin_most": 0.94,
+  "day_half_cut": 18.5,
+  "smallest_vote_usd": 32228
+ }
+}

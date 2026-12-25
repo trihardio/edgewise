@@ -6443,3 +6443,25 @@ improve on those visualizations because right now they look like terrible".
   account in advance, check shared data before the labs start, average all versions by default. Each round copies them into its `BRIEF.md`, because the labs do not read the skill.
 - **Why:** round 22 checked 16 new books against the whole portfolio and only 2 added anything. The numbers behind each habit are in [[2026-12-25 Map of the next rounds]].
 - **Not a limit:** they are defaults, so D-221 stands: no caps on ideas, versions or parameters. The themes for rounds 23 to 26 are still a proposal.
+
+## D-252 · Round 23 closed: new paper accounts, a written pass and drop line for every account, and a plan of about 21.7% a year (2026-12-25)
+- **Asked (Rassam, 2026-12-25):** start round 23 as soon as the other tabs are done, finish by 15:00 the same day, better performance and better everything, with as many subagents as needed.
+- **Result:** 16 labs, 75,784 versions, 26 claims: 15 held, 11 weaker, none broke. Numbers and verdicts in [[2026-12-25 Strategies round 23]], dropped ideas in [[2026-12-25 Round 23 dropped ideas]]. The whole account is planned at 16.9, 21.7 and 23.6% a year (steady, aggressive,
+  moonshot) with a bad-case fall of 20, 30 and 34%. Round 22: 13.0, 17.6 and 19.5% with 25, 35 and 39%. About 1.3 points of the gain are a better count of a crash and interest on spare money.
+- **On paper, each on its own account:** Coin Desk, US Desk, Nasdaq Day Half, Nasdaq Day Book in shares, IDX Vote Book with the wide band, Neural Three averaged over six, Recovery Leaders averaged over 128, Fix Clock, and Small Coin Carry with its best five settings.
+  The originals keep running beside them.
+- **The Whole Plan** (`whole_plan.py`) places no orders and adds up the six accounts of the aggressive plan every day from 28 December. A fall of 30% ends it; the lab's first idea of 38% could hardly be reached. New shares each January (`config/round23/whole_plan.json`).
+- **New in the app:** every paper account shows what result keeps it and what ends it, checked on 31 March, 30 June and 31 December 2027 (`config/paper_rules.yaml`). IDX stocks with weak quarterly earnings carry a warning.
+- **Choices made by the lead, each easy to reverse:**
+  - Theme: keep more of what is earned (cheaper trading, smaller crash losses, averages), and only then new bets.
+  - Neural Three averaged over six stops at a 40% fall and not 32%, because one of its versions fell 31.5% in the test and a closer stop would end a sound book.
+  - Fix Clock buys at 08:30 Tokyo in 2027, not 08:00: the measured spread at 08:00 costs 2 hundredths of a percent more than the test assumed. Earlier years of the test are unchanged.
+  - The US Desk's card says to plan on 15% a year, not the tested 34.5%.
+  - Not on paper: Lean with both crowds, Backup Book, Day Picks, Fix Clock at three times the size, Overlooked Results on idle margin, the Fall Alarm, Miner All with three bands, Drug News Short and Commodity Mix in small contracts. They add nothing to the whole account or fail at double costs.
+- **Repaired in what already ran:** Leveraged Engines A and B could not book a day for which Yahoo left out the adjusted close; the Screener's open-interest reads made Flow Book v2 and Flow Machine up to 22 minutes late;
+  a waiting stock order that was sized again kept its old amount; the price check did not know the 10% limit of the IDX watch board; ML Book's card showed 21.5% a year where its reviewer measured 5.9%.
+- **Open, for Rassam:** should a paper account that hits its stop keep running, marked "no real money"? 27 of the 68 older accounts have a stop that would close a sound book with more than a 10% chance a year
+  (`scripts/research/round23/paper_gap_2/stops.csv`). No stop was changed.
+- **Dated work:** 1 to 4 January 2027: run `scripts/research/round23/wire_fix_clock.py` again, `wire_small_coin_carry_five.py` (`days`, then `picks`), and the yearly pick of Flow Machine's layers. 19 to 22 March 2027: check that the Nasdaq share accounts booked their dividend. 31 March, 30 June and
+  31 December 2027: pass and drop checks; on 31 March end Fix Clock if a USDJPY round trip costs over 1.5 hundredths of a percent on average. 30 June 2027: judge Coin Desk and the US Desk. 31 July 2027: judge the
+  weak-earnings warning. January 2028: new yearly settings for US Desk, both Nasdaq share accounts, Fix Clock, Neural Three averaged over six and Small Coin Carry best five (that one stops looking after its prices from 1 January 2028 until the pick is made).

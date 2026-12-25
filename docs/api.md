@@ -435,6 +435,13 @@ CLI for the bots: `python -m lemma onchain transfers|flows|smart|stables|crowd|l
 for the last session; neither is an error. An account whose file cannot be read has `state: "unreadable"`, its `error` and no figures.
 `green` (`forwardtest/green_days.py`): `days`, `weeks` and `months` as `[green, all]` over the last 90 days the account keeps, leaving out days on which nothing
 moved; `early` under `need` (20) days; `plan`: the share to plan on for each, in percent, from `config/round22/green_plan.json`, or null without a planned figure.
+`plan` (`forwardtest/paper_rules.py`): where the account stands against its pass and drop rules, or null without an entry in `config/paper_rules.yaml`
+(remade with `scripts/research/round23/wire_pass_drop.py`). It only reports. `state`: `early` (too few days, trades or weekends; `enough` has `[so far, needed]`
+of each), `waiting` (its index is not read yet, or its index or its own days stop more than 5 days short), `on_plan`, `below` (today at or under `line_pct`, its end line, drawn straight from one check to the next) or `ended`, with `why` `fall` or `check`.
+`result_pct` is the account's result less `beta` x its `market`, and less Treasury bills when `less_bills`. `checks`: `day`, `ends_pct`, `keeps_pct`, and once
+the day has passed `result_pct` and `verdict` (`ended`, `kept`, `open`, or `early` when it had too little to judge). The first check that ends or keeps it stands.
+`split` (Coin Desk, else null): `on_exchanges`, `in_bills`, `bill_rate_pct` a year, `interest` so far, and `top_up`, the money asked for from the bills
+and not there yet.
 
 ### Forward-testing bot: `GET /api/forward-bot?market=`, `PUT /api/forward-bot?market=` `{"running"?, "every_min"?, "kinds"?}`
 `market`: `crypto` (the default) or `idx`; any other is a 422. Each market is its own bot with its own play, pause,
@@ -800,10 +807,14 @@ and target. They are never the record of the setup beside them. `coin_order` / `
 The Home quote panel (`ui/src/home/QuotePanel.tsx`), computed from about 420 days of **daily bars only**, the same
 free data the chart loads (`src/lemma/data/snapshot.py`). There is no order book, running trade, broker or
 foreign-flow data: those need a paid exchange feed. Cached 60 s.
-- `avoid` (US only, else null): the do-not-hold list for small companies (`src/lemma/data/do_not_hold.py`): `{as_of, known, reasons, fell, middle_pct,
+- `avoid` (US and IDX, else null). US: the do-not-hold list for small companies (`src/lemma/data/do_not_hold.py`): `{as_of, known, reasons, fell, middle_pct,
   worse}`. `as_of` is the list's date, `known` the newest reason's, `fell` how many of 100 such stocks fell over the next half year in the test,
   `middle_pct` the middle result. The list is `config/round22/us_do_not_hold.csv`, remade by hand with `scripts/research/round22/wire_do_not_hold.py`;
   an entry lapses by itself. The same `avoid` is on `/api/research/pack` and `/api/symbol-details`.
+  IDX: a weak latest quarter (`src/lemma/data/weak_quarter.py`): `{as_of, known, report, yield_pct}`. `known` is the day the report went up on
+  idx.id, `yield_pct` its quarter's profit times four in percent of the market value that day, `as_of` the session it was last worked out on (once
+  a day). It is also on `/api/stock/analysis`, on the rows of `/api/screener/scan`, `/api/screener/scan/{job_id}` and `/api/screener/today`, and on
+  the picks of the newest `/api/brief`. It is read when the route is asked, and it removes or reorders nothing.
 - `stats`: the last daily bar against the one before. `lots` is IDX only (volume ÷ lot size). `value_est` is
   volume × typical price, an estimate. `avg_volume_20` covers the 20 sessions before the last bar; `rel_volume`
   is the last bar's volume against it (a session still trading reads low). `atr_14` uses Wilder smoothing.

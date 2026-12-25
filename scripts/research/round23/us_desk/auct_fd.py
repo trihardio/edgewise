@@ -1,0 +1,7 @@
+"""The opening auction of Filing Drift's own small companies: largest print of the first 40 seconds against the first print; how much money changes hands there."""
+import glob; from acct import *
+b = pd.concat([pd.read_parquet(f) for f in glob.glob(str(H / "data/ticks/fd_old_*.parquet"))]); f = pd.read_parquet(H / "data/fetch_fd.parquet").set_index("row"); o = []; none = (H / "data/ticks/none_fd_old.csv"); nn = len(none.read_text().split()) if none.exists() else 0
+for r, x in b[b.s >= .9].sort_values(["row", "s"]).groupby("row"): k = x["size"].values.argmax(); o.append(dict(row=r, first=x.price.values[0], auc=x.price.values[k], at=x.s.values[k] - 1, size=x["size"].values[k] * x.price.values[k], tot=(x["size"] * x.price).sum()))
+q = pd.DataFrame(o).set_index("row").join(f[["hc", "sc", "mc"]]); q["slip"] = q.auc / q["first"] - 1; t = lambda v: f"{1e4 * v.mean():+.1f} bps (median {1e4 * v.median():+.1f}, t {v.mean() / v.std() * len(v) ** .5:.1f}, n {len(v)}, over 3%: {(v.abs() > .03).sum()})"
+print("asked", len(q) + nn, "no trade in 40 seconds", nn); print("auction against first print", t(q.slip)); print("dollars in the largest print, quantiles 10 25 50 75", q["size"].quantile([.1, .25, .5, .75]).round(0).tolist(), "charged a side now %.0f bps" % (1e4 * q.hc.mean()))
+for lo, hi in ((5e7, 1.5e8), (1.5e8, 3e8), (3e8, 2e9)): v = q[(q.mc >= lo) & (q.mc < hi)]; print(f"  ${lo / 1e6:.0f}m to {hi / 1e6:.0f}m", t(v.slip), "median auction $%.0f" % v["size"].median())

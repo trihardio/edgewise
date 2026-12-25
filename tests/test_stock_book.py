@@ -121,12 +121,31 @@ def test_a_fall_past_the_price_limit_is_a_data_fault_not_a_loss():
         sb.advance(b, L, at("2026-12-16", 19))
 
 
+def test_a_watch_board_fall_of_ten_percent_is_real_and_does_not_freeze_the_account():
+    f = {"A.JK": bars([[1000] * 4, [1000] * 4, [900] * 4, [900] * 4])}  # under the 7% limit of the main board
+    b = book(f, {"2026-12-14": [{"sym": "A.JK", "at": "open", "buy": 0.1}]})
+    L = run(b, *[at(d, 19) for d in ("2026-12-14", "2026-12-15", "2026-12-16")])
+    assert L["positions"]["A.JK"]["price"] == 900
+
+
 def test_a_target_is_a_share_of_the_account_at_the_opening_prices():
     f = {"A": bars([[100] * 4, [100] * 4, [120] * 4, [120] * 4]), "B": bars([[100] * 4] * 4)}
     half = [{"sym": s, "at": "open", "to": 0.5} for s in "AB"]
     b = book(f, {"2026-12-14": half, "2026-12-15": half}, venue="us")
     L = run(b, *[at(d, 19, "us") for d in ("2026-12-14", "2026-12-15", "2026-12-16")])
     assert L["positions"]["A"]["weight"] == pytest.approx(0.5, abs=1e-3)  # not 0.545: A opened 20% higher
+
+
+def test_a_waiting_target_forgets_the_old_sale_when_the_price_has_fallen_below_it():
+    f = {"A": bars([[100] * 4, [100] * 4, [100] * 4, [60] * 4]).assign(volume=[1e6, 1e6, 0, 1e6])}  # nobody trades on Wednesday
+    b = book(f, {"2026-12-14": [{"sym": "A", "at": "open", "to": 0.5}], "2026-12-15": [{"sym": "A", "at": "open", "to": 0.45}]}, venue="us")
+    L = run(b, at("2026-12-14", 19, "us"), at("2026-12-15", 19, "us"))
+    before = L["positions"]["A"]["qty"]
+    sb.advance(b, L, at("2026-12-16", 19, "us"))
+    assert L["orders"] and L["orders"][0]["waits"]
+    sb.advance(b, L, at("2026-12-17", 19, "us"))
+    assert not L["trades"] and L["positions"]["A"]["qty"] > before
+    assert L["positions"]["A"]["weight"] == pytest.approx(0.45, abs=2e-3)
 
 
 def test_a_closing_book_may_decide_until_just_before_the_close():
@@ -185,6 +204,36 @@ def test_one_name_that_kept_the_day_does_not_stop_the_repair(monkeypatch):
     monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(download=download))
     got = sb.yahoo(["SPY", "IWM", "KEPT"], days[0])
     assert got["SPY"]["close"].tolist() == [10.5, 11.4, 10.5] and got["KEPT"]["close"].tolist() == [10.5] * 3
+
+
+@pytest.mark.parametrize(("lost", "want"), [("2026-12-24", 100.0), ("2026-12-23", 99.0)])
+def test_a_rebuilt_day_has_an_adjusted_close(monkeypatch, lost, want):
+    """24 December 2026: SPY's close was rebuilt but its adjusted close stayed empty, and both Leveraged Engines stopped."""
+    days = pd.DatetimeIndex(["2026-12-22", "2026-12-23", "2026-12-24"])
+    cols = ["Open", "High", "Low", "Close", "Adj Close", "Volume", "Dividends", "Stock Splits"]
+    daily = pd.DataFrame([[100.0, 100.0, 100.0, 100.0, 99.0, 1e6, 0.0, 0.0], [100.0, 100.0, 100.0, 100.0, 99.0, 1e6, 0.0, 0.0],
+                          [100.0, 100.0, 100.0, 100.0, 100.0, 1e6, 1.0, 0.0]], days, cols)  # 1 dollar paid on the 24th
+    daily.loc[lost, ["Close", "Adj Close"]] = float("nan")
+    hourly = pd.DataFrame([[100.0, 100.0, 100.0, 100.0, 5e5, 0.0, 0.0]], pd.DatetimeIndex([f"{lost} 17:30"], tz="UTC"), [c for c in cols if c != "Adj Close"])
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(
+        download=lambda syms, **kw: pd.concat({s: hourly if kw.get("interval") == "1h" else daily for s in syms}, axis=1)))
+    assert sb.yahoo(["SPY"], days[0])["SPY"]["adj close"][lost] == pytest.approx(want)
+
+
+@pytest.mark.parametrize(("quoted", "want"), [("2026-12-24 18:00", 38.77), ("2026-12-28 21:00", 39.91)])
+def test_a_day_without_its_last_hour_closes_at_the_quote(monkeypatch, quoted, want):
+    """24 December 2026, a half day: the hourly bars ended at 12:30 and SOXL was booked at 39.91, not 38.77. A quote of a later day is no help."""
+    days = pd.DatetimeIndex(["2026-12-23", "2026-12-24"])
+    cols = ["Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
+    daily = pd.DataFrame([[36.5, 40.2, 36.4, 40.05, 1e6, 0.0, 0.0], [39.45, float("nan"), float("nan"), float("nan"), float("nan"), 0.0, 0.0]], days, cols)
+    hourly = pd.DataFrame([[39.45, 40.5, 39.4, 40.08, 5e5, 0.0, 0.0], [40.08, 40.1, 39.8, 39.91, 5e5, 0.0, 0.0]],
+                          pd.DatetimeIndex(["2026-12-24 15:30", "2026-12-24 16:30"], tz="UTC"), cols)
+    quote = {"regularMarketPrice": 38.77, "regularMarketTime": int(pd.Timestamp(quoted, tz="UTC").timestamp())}
+    monkeypatch.setitem(sys.modules, "yfinance", SimpleNamespace(
+        download=lambda syms, **kw: pd.concat({s: hourly if kw.get("interval") == "1h" else daily for s in syms}, axis=1),
+        Ticker=lambda s: SimpleNamespace(get_history_metadata=lambda: quote)))
+    bar = sb.yahoo(["SOXL"], days[0])["SOXL"].loc["2026-12-24"]
+    assert bar["close"] == want and bar["low"] <= bar["close"] <= bar["high"]
 
 
 def test_new_york_closes_early_before_christmas():

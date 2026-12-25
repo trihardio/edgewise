@@ -1,3 +1,4 @@
 .dnh { padding: var(--s2) var(--s4) var(--s3); border-bottom: 1px solid var(--line); background: var(--hover); line-height: 1.5; color: var(--text-2); animation: fade-in var(--dur-pane) var(--ease); }
+.rep-card .dnh { padding: 0; border: 0; background: none; } /* the card has its own edge */
 .dnh b { font-weight: 600; color: var(--text-1); }
 .dnh ul { display: grid; gap: 2px; padding-left: 1.1em; list-style: disc; }

@@ -1,0 +1,17 @@
+heavy: 2 jobs are running, waiting for a turn
+scripts/research/round23/idx_weak/hedge.py:7: RuntimeWarning: Mean of empty slice
+  base = [k for k in P if not k.startswith("report")]; A = np.stack([np.nan_to_num(P[k] - .5) for k in base], -1); y = pd.DataFrame(fw).where(pool).to_numpy("float32"); tgt = y - np.nanmean(y, 1, keepdims=True); sc = np.full((T, N), np.nan, "float32")
+EIDO 2010-05-07 2026-12-24 4185 flat days by year {2010: 4, 2011: 3, 2012: 5, 2013: 2, 2014: 0, 2015: 2, 2016: 0, 2017: 3, 2018: 3, 2019: 3, 2020: 4, 2021: 3, 2022: 6, 2023: 3, 2024: 2, 2025: 4, 2026: 5}
+index on weak days, a year {2011: 10, 2012: 8, 2013: -5, 2014: 7, 2015: -6, 2016: 14, 2017: 12, 2018: 7, 2019: 6, 2020: -21, 2021: 9, 2022: 3, 2023: 4, 2024: -3, 2025: -5, 2026: -29} EIDO {2011: 38, 2012: 9, 2013: -20, 2014: 11, 2015: -3, 2016: 25, 2017: 14, 2018: 9, 2019: 18, 2020: -22, 2021: 14, 2022: 3, 2023: 8, 2024: -23, 2025: -9, 2026: -35}
+ridge                    10 hedged, over dollar bills -12.5 a year Sh -0.67 | -14 -2 -38 -14 -10 -19 -29 -23 -12 -18 -24 +7 +6 +16
+ridge                    20 hedged, over dollar bills -13.2 a year Sh -0.74 | -12 -2 -35 -16 -11 -23 -33 -22 -9 -18 -18 +4 +2 +10
+years with a dividend    10 hedged, over dollar bills  -8.4 a year Sh -0.46 | +6 -12 -15 -6 -11 -26 -11 -6 -15 -12 -17 +7 -9 +11
+years with a dividend    20 hedged, over dollar bills -10.2 a year Sh -0.58 | +2 -7 -26 -12 -13 -28 -13 -8 -18 -14 -21 +5 -3 +14
+low move per rupiah      10 hedged, over dollar bills -11.1 a year Sh -0.63 | +4 +1 -25 -14 -10 -8 -25 -22 -15 -15 -21 +4 -6 -4
+low move per rupiah      20 hedged, over dollar bills -12.4 a year Sh -0.70 | -7 -1 -19 -16 -12 -20 -35 -10 -16 -14 -27 +8 -5 +3
+turnover                 10 hedged, over dollar bills -11.1 a year Sh -0.57 | -0 +2 -31 -10 -11 -15 -45 -12 -10 -12 -10 +5 -5 -1
+turnover                 20 hedged, over dollar bills -13.2 a year Sh -0.68 | -7 +0 -21 -12 -9 -19 -46 -9 -13 -22 -26 +11 +2 -11
+state-owned              10 hedged, over dollar bills -12.6 a year Sh -0.67 | -20 +8 -39 +2 -9 -26 -27 -15 -1 -17 -24 +1 -2 -5
+state-owned              20 hedged, over dollar bills -13.7 a year Sh -0.76 | -9 +1 -33 -1 -8 -25 -26 -14 -12 -23 -27 -5 -2 -6
+random                   10 hedged, over dollar bills -40.2 a year Sh -2.20 | -38 -9 -58 -20 -13 -50 -60 -52 -24 -61 -70 -40 -19 -47
+random                   20 hedged, over dollar bills -39.3 a year Sh -2.20 | -30 -9 -53 -26 -14 -45 -63 -51 -20 -66 -75 -31 -17 -47

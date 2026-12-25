@@ -1,0 +1,7 @@
+"""Unlock Jump Short: the version held now, and the jump chosen each January with all five horizons held (no size of jump picked by eye)."""
+exec(open("scripts/research/round23/all_versions/unlock.py", encoding="utf-8").read().split("out = {}")[0])
+C = lambda r: r["2022":]; now = acct([(30, .2, 30, "alt")]); show("the version held in 2027, fixed", C(now), C(acct([(30, .2, 30, "alt")], 2.))); lv = acct(top(1))
+fam = lambda y: max((.1, .15, .2, .3), key=lambda j: float(np.mean([past(max(y, 2022))[(n, j, 30, "alt")] for n in (14, 21, 30, 45, 60)])))
+print({y: fam(y) for y in range(2022, 2028)}); r = acct(lambda y: [(n, fam(y), 30, "alt") for n in (14, 21, 30, 45, 60)]); r2 = acct(lambda y: [(n, fam(y), 30, "alt") for n in (14, 21, 30, 45, 60)], 2.)
+go("unlock_short", "five horizons, jump chosen each January", 5, C(r), C(r2)); print("minus live, t:", *map(float, diff_t(C(r), C(lv)))); r5 = acct([(n, .2, 30, "alt") for n in (14, 21, 30, 45, 60)]); print("five at 20% minus the version held now, t:", *map(float, diff_t(C(r5), C(now))))
+W = {g: Wv[g] for g in Gd}; a = sum(W.values()) / 80; m = idx.year >= 2022; f = lambda x: (x[m].max(1).max().round(3), x[m].sum(1).max().round(3), (np.abs(np.diff(x[m], axis=0)) > 1e-3).sum(1).mean().round(2)); print("largest coin, largest sum, orders a day over 0.1%: live version", f(W[(30, .2, 30, 'alt')]), "five", f(sum(W[(n, .2, 30, 'alt')] for n in (14, 21, 30, 45, 60)) / 5), "all 80", f(a))

@@ -1,0 +1,13 @@
+family,versions,result
+"night after late selling on 20 foreign index funds and 4 US funds, hourly bars",24,"10 of 20 markets positive, mix net -0.15"
+"first book in shares, by account size and fee",12,QQQ alone 2020-24
+"smallest order x size x fee, QQQ alone",60,theta.csv
+"night: where to buy and sell, QQQ and SPY",38,0.92 to 1.41
+"smallest order x size x fee x half, two funds",140,sizes.csv
+"one fund or two, QQQ or QQQM, x size x smallest order",252,small.csv
+late orders and double costs,36,late.csv
+final rule and its neighbours,57,claim.txt
+signals from Binance's perpetual (with two buggy runs),9,signal_source.txt
+"portfolio: sizes, own money or on top",60,"port_13500.csv, port_100000.csv"
+frozen pieces on SMH and GLD,10,extra.txt
+SMH as a third market,15,chips.txt

@@ -4,6 +4,7 @@
 // Nothing here places or simulates an order: the plan table is the plan, the position box on the chart is a drawing.
 import { CircleCheck, CircleX } from 'lucide-react'
 import type { Brief, BriefPick, BriefPickAnalysis, BriefPickStrategy, BriefStock, BriefStrategyRow, BriefTier, Grade } from '../api'
+import { DoNotHold } from '../components/DoNotHold'
 import { Info, More } from '../components/ui'
 import '../tester/tester.css' // .ts-grade, the Tester's grade box
 import { fmtNum, fmtPrice } from '../lib/format'
@@ -121,6 +122,7 @@ export function PickCard({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
           <Chip tone={flowTone(p.flow_label)}>{p.flow_label}</Chip>
         </span>
       </header>
+      {p.avoid ? <DoNotHold d={p.avoid} /> : null}
       {p.analysis ? <p className="bf-verdict selectable"><b>{p.analysis.verdict}</b></p> : null}
       {chart ? (
         <BriefChart candles={chart.candles} ma20={chart.ma20_line} ma50={chart.ma50_line} ma200={chart.ma200_line} shapes={chart.drawings}
@@ -184,7 +186,7 @@ function PickRow({ p, stock }: { p: BriefPick; stock?: BriefStock }) {
   const pl = p.plan, rank = pickRank(p)
   return (
     <Row label={`${p.ticker} pick`} head={<>
-      <span className="bf-row-id"><b>{p.ticker}</b><span className="mute bf-ellipsis">{p.name}</span></span>
+      <span className="bf-row-id"><b>{p.ticker}</b><span className="mute bf-ellipsis">{p.name}</span>{p.avoid ? <Chip tone="warn">Weak quarter</Chip> : null}</span>
       <span>{p.fired == null ? null : <Chip tone={p.fired ? 'up' : 'warn'}>{p.fired ? 'Entry on' : `Setting up ${p.met}/${p.total}`}</Chip>}</span>
       <span className="mute" title={rank?.title}>{p.strategy ? `Grade ${p.strategy.grade ?? 'none'}` : 'No strategy'}{rank?.grade ? `, ranked ${rank.grade}` : ''}</span>
       <span className="num"><small>Stop</small> {fmtPrice(p.symbol, pl.stop)}</span>

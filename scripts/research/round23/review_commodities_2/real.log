@@ -1,0 +1,10 @@
+heavy: 2 jobs are running, waiting for a turn
+days repaired since April 2024, first day of the later contract {'CRUDE_W': (22, '2021-06'), 'HEATOIL': (33, '2022-11'), 'GASOILINE': (39, '2022-11'), 'GAS_US': (25, '2021-06'), 'GOLD': (4, '2021-06'), 'COPPER': (22, '2021-12'), 'CORN': (26, '2023-12'), 'WHEAT': (22, '2024-07'), 'SOYBEAN': (23, '2023-11'), 'SOYMEAL': (34, '2023-12'), 'SOYOIL': (28, '2023-12')}
+weekly corr fund against front {'CRUDE_W': 0.84, 'HEATOIL': 0.89, 'GASOILINE': 0.92, 'GAS_US': 0.9, 'GOLD': 0.98, 'COPPER': 0.97, 'CORN': 0.91, 'WHEAT': 0.96, 'SOYBEAN': 0.91, 'SOYMEAL': 0.94, 'SOYOIL': 0.96}
+front minus fund, % a year {'CRUDE_W': -18.3, 'HEATOIL': -6.6, 'GASOILINE': -8.0, 'GAS_US': -2.9, 'GOLD': 2.2, 'COPPER': 5.8, 'CORN': 3.6, 'WHEAT': 7.6, 'SOYBEAN': 0.8, 'SOYMEAL': -1.1, 'SOYOIL': 4.1}
+11 goods, since April 2024, 28 runs mean Sharpe: funds, fronts [0.4  0.25]
+9 goods, since April 2024, 28 runs mean Sharpe: funds, fronts [0.33 0.19]
+small 40k against round 22 no curve day 0.68 week 0.71
+small 40k against round 22 17 funds day 0.52 week 0.58
+trades 231 days with a position {'CRUDE_W': 4, 'HEATOIL': 0, 'GASOILINE': 3, 'GAS_US': 43, 'GOLD': 67, 'COPPER': 5, 'CORN': 87, 'WHEAT': 82, 'SOYBEAN': 66, 'SOYMEAL': 81, 'SOYOIL': 76} contracts mean when held {'CRUDE_W': 1.0, 'HEATOIL': nan, 'GASOILINE': 1.0, 'GAS_US': 1.1, 'GOLD': 1.3, 'COPPER': 1.0, 'CORN': 2.4, 'WHEAT': 1.9, 'SOYBEAN': 1.2, 'SOYMEAL': 1.5, 'SOYOIL': 1.5}
+Sharpe of the 40k run, blocks of 6 months, 5 to 95% [0.3  1.02] one-year loss chance 0.3
